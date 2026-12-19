@@ -1,0 +1,159 @@
+import { describe, expect, it } from "vitest";
+import { parseCsv } from "./csv";
+import { parseItemCsv } from "./item-import";
+import { normalize, slugify } from "./normalize";
+import { filterItems, type ListItem } from "./search";
+
+describe("normalize", () => {
+  it.each([
+    ["Olympus Wings", "olympus wings"],
+    ["  Grey   Evil-Beanie!! ", "grey evil beanie"],
+    ["PB&J", "pb j"],
+    ["Café", "cafe"],
+    ["🔥Moon🔥", "moon"],
+  ])("%s -> %s", (input, expected) => {
+    expect(normalize(input)).toBe(expected);
+  });
+
+  it("slugify makes URL-safe slugs", () => {
+    expect(slugify("Shattered Clear Visor")).toBe("shattered-clear-visor");
+  });
+});
+
+describe("parseCsv", () => {
+  it("handles quotes, escaped quotes, commas in fields and CRLF", () => {
+    const text = 'name,note\r\n"Wings, Gold","say ""hi"""\r\nMoon,\r\n';
+    expect(parseCsv(text)).toEqual([
+      ["name", "note"],
+      ["Wings, Gold", 'say "hi"'],
+      ["Moon", ""],
+    ]);
+  });
+
+  it("strips a BOM and drops blank lines", () => {
+    expect(parseCsv("\uFEFFa,b\n\n1,2\n\n")).toEqual([
+      ["a", "b"],
+      ["1", "2"],
+    ]);
+  });
+});
+
+const item = (name: string, value: number, category = "emotes", aliases: string[] = []): ListItem => ({
+  slug: slugify(name),
+  name,
+  category,
+  value,
+  demand: null,
+  existCount: null,
+  aliases: aliases.map(normalize),
+});
+
+const items: ListItem[] = [
+  item("Olympus Wings", 40, "wings", ["olymp wings"]),
+  item("Gold Wings", 8, "wings"),
+  item("PBNJ", 9, "emotes", ["pbjt", "pb and j"]),
+  item("Griddy", 5),
+  item("Moon", 12),
+  item("Invisible Sturdy", 17, "emotes", ["invis sturdy"]),
+];
+
+const names = (list: ListItem[]) => list.map((i) => i.name);
+
+describe("filterItems", () => {
+  it("finds items by abbreviated word prefixes", () => {
+    expect(names(filterItems(items, { query: "olymp wings" }))).toEqual(["Olympus Wings"]);
+    expect(names(filterItems(items, { query: "invis" }))).toEqual(["Invisible Sturdy"]);
+  });
+
+  it("finds items by alias", () => {
+    expect(names(filterItems(items, { query: "Pbjt" }))).toEqual(["PBNJ"]);
+  });
+
+  it("ranks exact and prefix matches above word matches", () => {
+    // "wings" is a word in both wing items; neither name starts with it, so tie -> higher value first.
+    expect(names(filterItems(items, { query: "wings" }))).toEqual(["Olympus Wings", "Gold Wings"]);
+    expect(names(filterItems(items, { query: "gold" }))).toEqual(["Gold Wings"]);
+  });
+
+  it("filters by category and value range like 'an emote under 9'", () => {
+    expect(names(filterItems(items, { category: "emotes", maxValue: 9 }))).toEqual(["PBNJ", "Griddy"]);
+    expect(names(filterItems(items, { minValue: 12, maxValue: 17 }))).toEqual(["Invisible Sturdy", "Moon"]);
+  });
+
+  it("returns everything sorted by value when there is no query", () => {
+    expect(filterItems(items, {}).map((i) => i.value)).toEqual([40, 17, 12, 9, 8, 5]);
+  });
+
+  it("returns nothing for a query that matches no word", () => {
+    expect(filterItems(items, { query: "xyz" })).toEqual([]);
+  });
+});
+
+describe("parseItemCsv", () => {
+  const categories = ["emotes", "wings"];
+
+  it("parses valid rows with aliases, demand and exist count", () => {
+    const csv = [
+      "name,category,value,demand,exist_count,aliases",
+      "Olympus Wings,Wings,40,5,47,Olymp Wings|olympus|Olympus Wings",
+      "Griddy,emotes,5,,,",
+    ].join("\n");
+    const result = parseItemCsv(csv, categories);
+    expect(result).toEqual({
+      ok: true,
+      rows: [
+        {
+          slug: "olympus-wings",
+          name: "Olympus Wings",
+          category: "wings",
+          value: 40,
+          demand: 5,
+          existCount: 47,
+          aliases: ["olymp wings", "olympus"], // the name itself is dropped
+        },
+        { slug: "griddy", name: "Griddy", category: "emotes", value: 5, demand: null, existCount: null, aliases: [] },
+      ],
+    });
+  });
+
+  it("rejects the whole file and reports every bad line", () => {
+    const csv = [
+      "name,category,value,demand,exist_count,aliases",
+      "Moon,emotes,abc,,,",
+      "Hang,hats,15,,,",
+      "Griddy,emotes,5,9,,",
+    ].join("\n");
+    const result = parseItemCsv(csv, categories);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors).toHaveLength(3);
+      expect(result.errors[0]).toMatch(/Line 2, value/);
+      expect(result.errors[1]).toMatch(/Line 3: unknown category "hats"/);
+      expect(result.errors[2]).toMatch(/Line 4, demand/);
+    }
+  });
+
+  it("rejects an alias shared by two items and duplicate names", () => {
+    const csv = [
+      "name,category,value,demand,exist_count,aliases",
+      "Gold Wings,wings,8,,,gw",
+      "Green Wings,wings,3,,,gw",
+      "Gold Wings,wings,9,,,",
+    ].join("\n");
+    const result = parseItemCsv(csv, categories);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors).toEqual([
+        'Line 3: "gw" is already used by "Gold Wings".',
+        'Line 4: "Gold Wings" appears more than once.',
+      ]);
+    }
+  });
+
+  it("rejects an empty file", () => {
+    expect(parseItemCsv("name,category,value\n", categories)).toEqual({
+      ok: false,
+      errors: ["The file has no data rows."],
+    });
+  });
+});
