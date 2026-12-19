@@ -1,3 +1,4 @@
+import { fuzzyWordMatch } from "./fuzzy";
 import { normalize } from "./normalize";
 
 /** The shape the value list needs. Kept minimal so it is cheap to send to the browser. */
@@ -20,13 +21,14 @@ export type ItemFilter = {
 
 /**
  * How well one item matches a normalized query. 0 = no match.
- *   3: query equals the name or an alias exactly ("pbnj")
- *   2: name or alias starts with the query ("olymp" -> "olympus wings")
- *   1: every query word is the start of some word in one term ("olymp wings", "wings olymp")
+ *   4: query equals the name or an alias exactly ("pbnj")
+ *   3: name or alias starts with the query ("olymp" -> "olympus wings")
+ *   2: every query word is the start of some word in one term ("stur", "wings olymp")
+ *   1: same, but some words only match with a small typo ("olympis", "invsible")
  *
  * Why word-prefix matching: traders abbreviate by chopping words ("olymp", "invis"),
- * so prefix-per-word covers most real searches without a fuzzy library.
- * Typos ("scsne") are handled later by the paste parser's fuzzy matcher (milestone 3).
+ * so no alias is needed for those. Typo matches rank last, so a correctly spelled
+ * match always wins over a "close enough" one.
  */
 export function matchScore(item: ListItem, normalizedQuery: string): number {
   if (!normalizedQuery) return 1;
@@ -35,16 +37,22 @@ export function matchScore(item: ListItem, normalizedQuery: string): number {
 
   let best = 0;
   for (const term of terms) {
-    if (term === normalizedQuery) return 3;
+    if (term === normalizedQuery) return 4;
     if (term.startsWith(normalizedQuery)) {
-      best = Math.max(best, 2);
+      best = Math.max(best, 3);
       continue;
     }
     const termWords = term.split(" ");
-    const allWordsMatch = queryWords.every((q) =>
-      termWords.some((t) => t.startsWith(q)),
-    );
-    if (allWordsMatch) best = Math.max(best, 1);
+    let usedTypo = false;
+    const allWordsMatch = queryWords.every((q) => {
+      if (termWords.some((t) => t.startsWith(q))) return true;
+      if (termWords.some((t) => fuzzyWordMatch(q, t))) {
+        usedTypo = true;
+        return true;
+      }
+      return false;
+    });
+    if (allWordsMatch) best = Math.max(best, usedTypo ? 1 : 2);
   }
   return best;
 }

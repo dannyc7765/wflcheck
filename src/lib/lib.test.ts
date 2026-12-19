@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseCsv } from "./csv";
+import { editDistance } from "./fuzzy";
 import { parseItemCsv } from "./item-import";
 import { normalize, slugify } from "./normalize";
 import { filterItems, type ListItem } from "./search";
@@ -86,6 +87,77 @@ describe("filterItems", () => {
 
   it("returns nothing for a query that matches no word", () => {
     expect(filterItems(items, { query: "xyz" })).toEqual([]);
+  });
+});
+
+describe("filterItems without aliases (name only)", () => {
+  // No aliases on purpose: proves prefix, partial-word and typo matching come from the name.
+  const plain: ListItem[] = [
+    item("Olympus Wings", 40, "wings"),
+    item("Invisible Sturdy", 17),
+    item("Moon", 12),
+    item("Hang", 15),
+    item("Griddy", 5),
+  ];
+  const search = (query: string) => names(filterItems(plain, { query }));
+
+  it.each([
+    ["oly", "Olympus Wings"],
+    ["olymp", "Olympus Wings"],
+    ["OLYMPUS", "Olympus Wings"],
+    ["olymp wi", "Olympus Wings"],
+    ["wings oly", "Olympus Wings"], // word order doesn't matter
+  ])("prefix %s -> %s", (query, expected) => {
+    expect(search(query)).toEqual([expected]);
+  });
+
+  it.each([
+    ["stur", "Invisible Sturdy"], // start of the second word
+    ["sturdy", "Invisible Sturdy"],
+    ["inv stu", "Invisible Sturdy"],
+  ])("partial word %s -> %s", (query, expected) => {
+    expect(search(query)).toEqual([expected]);
+  });
+
+  it.each([
+    ["olympis", "Olympus Wings"], // wrong letter
+    ["olimp", "Olympus Wings"], // typo + abbreviation
+    ["invsible", "Invisible Sturdy"], // missing letter
+    ["sturyd", "Invisible Sturdy"], // swapped letters
+    ["griddyy", "Griddy"], // extra letter
+    ["olympis wngs", "Olympus Wings"], // typos in two words
+  ])("small typo %s -> %s", (query, expected) => {
+    expect(search(query)).toEqual([expected]);
+  });
+
+  it("does not allow typos in very short words", () => {
+    expect(search("mon")).toEqual([]); // 3 letters: too short to guess "moon"
+    expect(search("han")).toEqual(["Hang"]); // still fine as a prefix
+  });
+
+  it("does not match words that are too different", () => {
+    expect(search("olympia wings")).toEqual([]); // 2 edits from "olympus"; 7-letter words allow 1
+    expect(search("omega")).toEqual([]);
+    expect(search("xyz")).toEqual([]);
+  });
+
+  it("ranks a correctly spelled match above a typo match", () => {
+    const list = [item("Moan", 1), item("Moon", 12)];
+    // "moan" is exact for Moan and a 1-letter typo for Moon.
+    expect(names(filterItems(list, { query: "moan" }))).toEqual(["Moan", "Moon"]);
+  });
+});
+
+describe("editDistance", () => {
+  it.each([
+    ["olympus", "olympus", 0],
+    ["olympis", "olympus", 1],
+    ["sturyd", "sturdy", 1], // a swap counts as one edit
+    ["invsible", "invisible", 1],
+    ["kitten", "sitting", 3],
+    ["", "abc", 3],
+  ])("%s vs %s = %i", (a, b, expected) => {
+    expect(editDistance(a, b)).toBe(expected);
   });
 });
 

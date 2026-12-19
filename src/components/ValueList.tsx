@@ -117,7 +117,7 @@ export function ValueList({
       </ul>
 
       {results.length === 0 && (
-        <p className="py-6 text-center opacity-70">No items match. Try fewer letters or clear the filters.</p>
+        <p className="py-6 text-center opacity-70">No items found. It may not be in the list yet.</p>
       )}
     </div>
   );
