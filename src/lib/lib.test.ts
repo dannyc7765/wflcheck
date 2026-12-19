@@ -150,6 +150,22 @@ describe("parseItemCsv", () => {
     }
   });
 
+  it("accepts a file without the optional columns", () => {
+    const result = parseItemCsv("name,category,value\nMoon,emotes,12\n", categories);
+    expect(result).toEqual({
+      ok: true,
+      rows: [{ slug: "moon", name: "Moon", category: "emotes", value: 12, demand: null, existCount: null, aliases: [] }],
+    });
+  });
+
+  it("gives readable messages for bad numbers", () => {
+    const result = parseItemCsv("name,category,value,demand\nMoon,emotes,x,9\n", categories);
+    expect(result).toEqual({
+      ok: false,
+      errors: ["Line 2, value: must be a number", "Line 2, demand: must be a whole number from 1 to 5"],
+    });
+  });
+
   it("rejects an empty file", () => {
     expect(parseItemCsv("name,category,value\n", categories)).toEqual({
       ok: false,

@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import { getGames } from "@/db/queries";
+import { ImportForm } from "./ImportForm";
+
+export const metadata: Metadata = {
+  title: "Admin",
+  robots: { index: false, follow: false },
+};
+
+export default async function AdminPage() {
+  const games = await getGames();
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold">Admin: import items</h1>
+      <p className="text-sm opacity-80">
+        CSV columns: <code>name, category, value, demand, exist_count, aliases</code>. Separate aliases
+        with <code>|</code>. The whole file is checked first; if any line is wrong, nothing is imported.
+      </p>
+      <ImportForm gameSlugs={games.map((g) => g.slug)} />
+    </div>
+  );
+}

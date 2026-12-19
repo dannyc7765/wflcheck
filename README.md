@@ -1,0 +1,47 @@
+# Trade Values
+
+A free trade-value site for NFL Universe Football (NFLU). It has no login and collects no personal data. The full product plan is in [PLAN.md](PLAN.md).
+
+**Status:** Milestone 1, a searchable value list with seeded values.
+
+## Stack
+- Next.js 16 (App Router, Cache Components) and TypeScript, on Vercel
+- Postgres on Neon, accessed through Drizzle ORM
+- Tailwind CSS
+- Vitest for tests
+
+## Local development
+```bash
+npm install
+cp .env.example .env        # then fill in DATABASE_URL and ADMIN_TOKEN
+npm run db:migrate          # create tables
+npm run db:setup            # create the games from data/games/*.json
+npm run db:import -- nflu data/nflu-items.sample.csv
+npm run dev                 # http://localhost:3000
+npm test
+```
+
+## Item CSV format
+```
+name,category,value,demand,exist_count,aliases
+Olympus Wings,wings,40,5,47,olymp wings|olympus
+```
+- `demand` (1–5), `exist_count` and `aliases` are optional.
+- Separate aliases with `|`.
+- `category` must be one of the categories in `data/games/<game>.json`.
+- The whole file is validated first. If any line is wrong, nothing is imported.
+
+You can import a CSV in two ways:
+- the hidden `/admin` page, which refreshes the live site immediately
+- `npm run db:import`, after which the live site refreshes within a day
+
+## How caching works (why a traffic spike is cheap)
+- All public reads go through the functions in `src/db/queries.ts`, which are marked `"use cache"`.
+- Their results are baked into prerendered pages and served from Vercel's CDN, so visitors almost never reach the database.
+- An admin import calls `updateTag()`, so the affected pages rebuild on their next visit.
+
+## Changing the database schema
+1. Edit `src/db/schema.ts`.
+2. Run `npm run db:generate`, which writes a SQL migration to `drizzle/`.
+3. Run `npm run db:migrate`.
+4. Commit the migration.

@@ -10,20 +10,34 @@ import { normalize, slugify } from "./normalize";
  * a half-imported list (some values new, some old) is worse than no import.
  */
 
+// Optional columns may be blank or missing entirely from the file.
 const optionalInt = (min: number, max: number) =>
   z
     .string()
+    .default("")
     .transform((s) => (s === "" ? null : Number(s)))
-    .pipe(z.number().int().min(min).max(max).nullable());
+    .pipe(
+      z
+        .number({ error: `must be a whole number from ${min} to ${max}` })
+        .int(`must be a whole number from ${min} to ${max}`)
+        .min(min, `must be a whole number from ${min} to ${max}`)
+        .max(max, `must be a whole number from ${min} to ${max}`)
+        .nullable(),
+    );
 
 const rowSchema = z.object({
-  name: z.string().min(1, "name is required"),
-  category: z.string().min(1, "category is required"),
+  name: z.string({ error: "name is required" }).min(1, "name is required"),
+  category: z.string({ error: "category is required" }).min(1, "category is required"),
   value: z
-    .string()
+    .string({ error: "value is required" })
     .min(1, "value is required")
     .transform(Number)
-    .pipe(z.number().finite().min(0, "value must be 0 or more")),
+    .pipe(
+      z
+        .number({ error: "must be a number" }) // NaN from Number("abc") fails here
+        .refine(Number.isFinite, "must be a number")
+        .refine((n) => n >= 0, "must be 0 or more"),
+    ),
   demand: optionalInt(1, 5),
   exist_count: optionalInt(0, 10_000_000),
   aliases: z.string().default(""),
