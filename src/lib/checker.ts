@@ -7,10 +7,15 @@ import { parseTrade, type ParserIndex, type Phrase } from "./parser";
  * the text that was checked, and each check gets fresh row keys.
  */
 
+/**
+ * The "Try:" buttons. Discord-style posts that use only priced items, so each one
+ * ends in a real verdict (checker.test.ts fails otherwise). One shows a typo fix and
+ * the last one (kept last: the e2e test relies on it) makes the user pick.
+ */
 export const EXAMPLES = [
-  "trading grey evil + void spark for olymp wings",
-  "W or L smith knicks olympus wings and void delacies for la and flow state",
-  "zeus thunder + 2x griddy for moon",
+  "W/L my lava and dont care skate for his moon",
+  "grey evil 4 neighbourly hang",
+  "ts zeus thunder + muscles lf moon",
 ];
 
 /** A parsed phrase plus what the user did to it. `key` is unique per check. */
