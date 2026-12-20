@@ -682,8 +682,8 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - The rule only fires when the longer phrase fits real items, so a post that says "black" alone still gets the item Black.
 - **Tradeoffs:** an extra fuzzy pass after each exact match. That's a few hundred comparisons per post, which isn't noticeable.
 
-## 32. PROPOSED: "community estimate" for a few top-traded items with no auction sales
-*Status: proposal only, not built. Waiting for approval. Would extend #18 without reversing it.*
+## 32. Community estimate for a few top-traded items with no auction sales (accepted, deferred)
+*Status: **accepted, deferred to Release 2** (Dec 20, 2026). It needs trade-report data (M4) to source the estimates, so nothing is built yet. Extends #18 without reversing it. The approval answers at the end of this entry override the proposal text where they differ.*
 
 **Problem.** Many of the most-traded items have no RAP at all: Olympus Wings, Smith Knicks, Flow State, Griddy, PBNJ and the Valk items. Today the verdict leaves them out with a warning, so a trade built around them gets no verdict. That is exactly the trade people most want checked.
 
@@ -718,3 +718,7 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - Which items exactly? "Valk" matches five items (#29). Is it OG Valk, Sparkle Time Valkyrie, or both? "Griddy" may be the old entry or Injured Griddy (Custom).
   - Is 2 sources / 30 days right, or should it be stricter?
   - Should the "Including community estimates" box give a lean at all, or only show the ranges?
+- **Approval answers (Dec 20, 2026):**
+  1. **Items:** Olympus Wings, Smith Knicks, Flow State, Griddy, PBNJ, OG Valk. The Custom items (Injured Griddy, Sparkle Time Valkyrie) are skipped.
+  2. **Source rule:** 2+ different posters within 30 days. **Never use a single seller's claims about their own item.**
+  3. **No lean.** The "Including community estimates" box shows the ranges only. The verdict stays RAP-only.

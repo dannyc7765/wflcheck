@@ -252,6 +252,7 @@ Run once a day for each item X, using **yesterday's published values** for all o
 ### Release 2: trade data (right after launch)
 5. **M4 — Trade reports.** Report API, Turnstile, fingerprint, rate limits, dedupe, the admin review queue, and a "Report this trade" button in the calculator and the checker. Reports are stored but don't change values yet. The privacy page is updated **before** this goes live.
 6. **M5 — Valuation engine.** The engine (tested), daily cron, Seeded / Blended / Trade-based labels, damping, anomaly flags, and the full methodology page.
+7. **Community estimates** (DECISIONS.md #32, accepted and deferred). This is a labeled coin range for Olympus Wings, Smith Knicks, Flow State, Griddy, PBNJ and OG Valk, built from comparable trades in the M4 reports. Each needs 2+ different posters within 30 days, and a seller's claims about their own item never count. It lives in its own `community_estimates` table and shows as a separate badge plus an "Including community estimates" box with the ranges only. There's no lean, the verdict and share card stay RAP-only, and an estimate is retired once the item gets a real RAP.
 
 ## 9. Biggest risks
 **Technical**
