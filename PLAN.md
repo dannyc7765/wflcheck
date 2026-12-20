@@ -5,7 +5,7 @@ NFL Universe Football (NFLU) players trade cosmetics, and everyone quotes values
 
 What you've decided so far: you'll hand-build the seed list, the stack is TypeScript + Next.js, you'll buy a custom domain, and you'll contact the Discord mods at launch.
 
-**Status (Dec 20, 2026):** milestone 1 is live at https://wflcheck.com. A 512-item catalog built from in-game screenshots is ready to import, and it replaces the 5 sample items. **Values are now RAP**, the game's own average auction sale in coins. Community values were too thin to launch on (9 items, one seller); see docs/DECISIONS.md #18. Delivery is split into two releases (see §8): the public launch comes after the calculator and the paste checker, and trade reports plus the valuation engine follow as release 2. The reasons for each technical choice are in [docs/DECISIONS.md](docs/DECISIONS.md).
+**Status (Dec 20, 2026):** milestone 1 is live at https://wflcheck.com. The 512-item catalog built from in-game screenshots is live (imported Dec 20, 2026), replacing the 5 sample items. "Griddy" and "Invisible Sturdy" stay as unpriced items until their in-game cards are found. **Values are now RAP**, the game's own average auction sale in coins. Community values were too thin to launch on (9 items, one seller); see docs/DECISIONS.md #18. Delivery is split into two releases (see §8): the public launch comes after the calculator and the paste checker, and trade reports plus the valuation engine follow as release 2. The reasons for each technical choice are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ---
 
