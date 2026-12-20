@@ -64,7 +64,7 @@ What you've decided so far: you'll hand-build the seed list, the stack is TypeSc
 | **Vercel Web Analytics** (page views only) | Cookieless, no personal data, so it's COPPA-friendly | 50k events/month on Hobby; custom events need Pro |
 | **Own usage counters** (`usage_counts` table) | Counts calculator uses, paste checks and shares per day, since custom events aren't on Hobby; stores no per-person data | Anyone could inflate them; fine for private stats |
 | **In-house fuzzy matcher** (no Fuse.js) | Only a few hundred items; about 100 lines, fully testable, and a strong interview story | You maintain it yourself |
-| **No Redis** | Rate limits live in a Postgres table, since report volume is low | Slower than Redis, but irrelevant at this scale |
+| **No Redis** | Report rate limits (release 2) live in a Postgres table, since report volume is low; the usage counters use a per-instance in-memory limit (DECISIONS.md #24) | Slower than Redis, but irrelevant at this scale |
 
 ## 4. Data model and architecture (plain language)
 

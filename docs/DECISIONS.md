@@ -497,3 +497,27 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Tradeoffs:**
   - One extra tap (Check) compared with live parsing.
   - Corrections apply to this check only. Learning new aliases from them is deliberately out of scope (PLAN §2).
+
+## 24. Usage counters wired up; the usage route is rate-limited in memory, not in Postgres
+*Launch (counters and rate limit)*
+
+- **Decision:**
+  - **What gets counted** (`src/lib/track.ts`, sent with `navigator.sendBeacon`):
+    - `calculator_use`: once per browser session, the first time the user's own input produces a verdict. Opening a shared link doesn't count.
+    - `paste_check`: each press of "Check trade" that matches at least one item.
+    - `share`: each press of "Copy link" or "Copy text".
+  - **`POST /api/<game>/usage` allows 20 events per IP per minute.** It then returns `429` with `Retry-After: 60`. The limiter is a fixed window held in memory, per server instance (`src/lib/rate-limit.ts`), capped at 10,000 tracked IPs.
+- **Alternatives:**
+  - the plan's Postgres `rate_limits` table keyed by `HMAC(FINGERPRINT_SECRET, ip)`
+  - Vercel's firewall rate-limit rules
+  - Upstash Redis
+  - no limit
+- **Why:**
+  - **The goal is to protect the database from a script.** A Postgres limiter adds a database write to *every* event, doubling writes on exactly the path it's meant to protect.
+  - **Privacy:** the IP is held in RAM for at most a minute and never written anywhere, so there's no hashed-IP table to explain on the privacy page and no new secret to manage.
+  - **No setup:** no migration, no new environment variable, no extra service. It worked the moment it deployed.
+  - **"Good enough" fits the stakes:** these are private stats, never shown or used in values (#10). A limit that's roughly right per instance is enough to stop a `curl` loop.
+- **Tradeoffs:**
+  - Each server instance keeps its own counts, and a cold start resets them. A determined attacker spread over many instances or IPs gets more than 20/minute. That's acceptable for counters, not for trade reports.
+  - **Release 2 trade reports will still use the plan's Postgres limiter plus Turnstile**, because there a precise, shared limit matters.
+  - Tested locally: 20 requests returned `204`, the 21st to 23rd returned `429`, and another IP was unaffected.
