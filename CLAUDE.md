@@ -9,6 +9,10 @@ I'm using this project to learn and to get hired. Treat it as a portfolio piece 
 - Briefly explain every non-obvious decision (library choice, data structure, architecture, trade-off) so I can defend it in an interview.
 - Keep it short: what you chose, why, and the main alternative you rejected.
 
+### Decision log
+- Maintain `docs/DECISIONS.md`. For every meaningful technical choice, add a short entry in the same commit as the change: decision, alternatives considered, why, tradeoffs.
+- If a later change reverses a decision, don't delete the old entry. Mark it "Superseded by #N" and add the new one.
+
 ### Keep it simple
 - Only add a feature, library or abstraction if the current milestone needs it.
 - Prefer the standard library and plain code over frameworks and patterns "for later".

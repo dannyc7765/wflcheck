@@ -1,10 +1,11 @@
-# Plan: NFLU Trade Values — MVP plan (no code yet)
+# Plan: NFLU Trade Values — MVP plan
 
 ## Context
 NFL Universe Football (NFLU) players trade cosmetics, and everyone quotes values from memory. A shared numeric scale exists ("Moon 12", "Hang 15+"), but there's no website for it. We're building a free, trust-first value site: a value list, a W/F/L calculator, a paste-a-trade checker, and anonymous trade reports that feed a valuation engine. It's for real users and for interviews, so every choice below comes with a one-line reason.
 
-What you've decided so far: you'll hand-build the seed list, the stack is TypeScript + Next.js, you'll buy a custom domain, and you'll contact the Discord mods after launch.
-The repo exists with only CLAUDE.md and .gitignore, so this is a greenfield build.
+What you've decided so far: you'll hand-build the seed list, the stack is TypeScript + Next.js, you'll buy a custom domain, and you'll contact the Discord mods at launch.
+
+**Status (Dec 19, 2026):** milestone 1 is live at https://nfl-values.vercel.app. Delivery is split into two releases (see §8): the public launch comes after the calculator and the paste checker, and trade reports plus the valuation engine follow as release 2. The reasons for each technical choice are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ---
 
@@ -21,14 +22,15 @@ The repo exists with only CLAUDE.md and .gitignore, so this is a greenfield buil
 1. **Value list** (`/nflu`): search over names and aliases, filters by category and value range, and value, demand and exist count shown per item. Each value carries a Seeded / Blended / Trade-based badge.
    **Item pages** (`/nflu/items/[slug]`): server-rendered with ISR (pages are pre-built and refreshed on a timer), titled "[Item] value – NFL Universe Football", plus a `sitemap.xml`.
 2. **Calculator** (`/nflu/calculator`): two sides, item picker, totals, a W/F/L verdict, and a plain explanation.
-3. **Paste checker** (`/nflu/check`): paste text, see parsed chips you can correct, get a verdict, and optionally report the trade.
-4. **Anonymous trade report:** submit from the calculator or the checker ("I completed this trade").
-5. **Safety page, plus a privacy and methodology page.** The methodology page explains how values are computed, because transparency builds trust.
-6. **Hidden admin** (`/admin`, behind one token):
+3. **Paste checker** (`/nflu/check`): paste text, see parsed chips you can correct, and get a verdict.
+4. **Shareable verdicts:** every verdict from the calculator or the checker gets a link (item slugs only, nothing personal) with a generated preview image, so pasting it in Discord shows both sides and the W/F/L badge. See §6b.
+5. **Anonymous trade report** *(release 2)*: submit from the calculator or the checker ("I completed this trade").
+6. **Safety page, plus a privacy and methodology page.** The methodology page explains how values are computed, because transparency builds trust.
+7. **Hidden admin** (`/admin`, behind one token):
    - CSV import for games, items, aliases and seed values
-   - a review queue
-   - a "recompute now" button
-7. **Site-wide:** a "We never ask for your Roblox login. No account needed." banner on the landing page, and the "Fan-made. Not affiliated with Roblox, Voldex, or the NFL." footer.
+   - a review queue *(release 2)*
+   - a "recompute now" button *(release 2)*
+8. **Site-wide:** a "We never ask for your Roblox login. No account needed." banner on the landing page, and the "Fan-made. Not affiliated with Roblox, Voldex, or the NFL." footer.
 
 **Cut, to add later if needed:**
 - User accounts and profiles, wishlists, inventories
@@ -52,7 +54,8 @@ The repo exists with only CLAUDE.md and .gitignore, so this is a greenfield buil
 | **Vitest** | Fast TS-native unit tests for the parser and engine | None worth noting |
 | **Zod** | Validates CSV rows, API input and game config at runtime | Small extra dependency |
 | **Cloudflare Turnstile** (on report submit only) | Free, invisible bot check, no tracking cookies | Adds one third-party script on that one action |
-| **Vercel Web Analytics** | Cookieless, no personal data, so it's COPPA-friendly | Limited free event quota (counts only, no funnels) |
+| **Vercel Web Analytics** (page views only) | Cookieless, no personal data, so it's COPPA-friendly | 50k events/month on Hobby; custom events need Pro |
+| **Own usage counters** (`usage_counts` table) | Counts calculator uses, paste checks and shares per day, since custom events aren't on Hobby; stores no per-person data | Anyone could inflate them; fine for private stats |
 | **In-house fuzzy matcher** (no Fuse.js) | Only a few hundred items; about 100 lines, fully testable, and a strong interview story | You maintain it yourself |
 | **No Redis** | Rate limits live in a Postgres table, since report volume is low | Slower than Redis, but irrelevant at this scale |
 
@@ -73,6 +76,7 @@ The repo exists with only CLAUDE.md and .gitignore, so this is a greenfield buil
 - **trade_report_items**: `report_id, side (give | get), item_id, qty`
 - **computed_values**: `item_id, value, trade_value, confidence, n_reports, n_sources, label, computed_at`. This is what the site displays.
 - **rate_limits**: `fingerprint, bucket (e.g. "report:2026-12-18"), count`
+- **usage_counts**: `game_id, event (calculator_use | paste_check | share), day, count`. One row per game, event and UTC day; nothing about the visitor. *(Built before M2.)*
 
 **Relationships:**
 - A game has many items.
@@ -87,7 +91,8 @@ The repo exists with only CLAUDE.md and .gitignore, so this is a greenfield buil
 - A 10k-visitor spike becomes 10k CDN hits plus a handful of regenerations.
 
 **Write path:**
-- `POST /api/nflu/reports` goes through Turnstile, then rate limiting, then Zod validation (known item IDs, qty 1–10, at most 8 items per side), then abuse checks, then an insert.
+- `POST /api/nflu/usage` with `{"event": "calculator_use"}` adds 1 to today's counter (an atomic upsert; allowlisted event names only). The browser sends it with `navigator.sendBeacon`, so it never slows the UI.
+- *(Release 2)* `POST /api/nflu/reports` goes through Turnstile, then rate limiting, then Zod validation (known item IDs, qty 1–10, at most 8 items per side), then abuse checks, then an insert.
 
 **Recompute:**
 - A daily Vercel Cron calls `/api/cron/recompute` (protected by `CRON_SECRET`), which runs the engine for each game, then calls `revalidatePath`.
@@ -163,6 +168,19 @@ Run once a day for each item X, using **yesterday's published values** for all o
 7. **Output:** `[{ raw, side, qty, item | null, score, alternatives[] }]`. The UI shows chips; tapping a chip opens a picker to correct it; the verdict updates live.
 - **Tests** (Vitest table tests) use the real examples from the channel: "olymp wings", "Pbnj", "scsne", "Moon 12", "2x griddy + hang for olymp wings", "lf an emote <9" (yields no items and a GET-only note), mixed separators, and the money notice.
 
+## 6b. Shareable verdict links and preview cards
+- **URL:** `/nflu/t/<give>/<get>`, where each side is item slugs joined by `+`, and a repeated slug means quantity. Example: `/nflu/t/griddy+griddy+moon/hang`.
+  - Only known item slugs, at most 8 per side. No usernames, no pasted text, nothing stored per share, so nothing personal can leak through a link.
+  - Each side is sorted, and a non-canonical URL redirects to the canonical one, so one trade has one URL (better cache hits).
+  - Unknown slugs or too many items return a 404.
+- **Page:** server-rendered from the cached item list. Shows both sides, totals, the verdict and its explanation, "Values as of <date>", and buttons for "Open in calculator" and "Check your own trade".
+- **Preview image:** `opengraph-image.tsx` in the same route uses `ImageResponse` from `next/og` to draw a 1200×630 card with both sides (item names and values), the totals, a large W / F / L badge, and the site name. Page metadata sets `og:title` (for example "Win: Moon + Griddy for Hang") and `twitter:card = summary_large_image`, so Discord shows a large card.
+  - Cached like everything else (tagged by game), so an import refreshes the cards.
+  - Discord caches the preview per URL, so an old link may show the old verdict. The page itself always shows current values.
+- **Share button:** on phones it uses the Web Share API (`navigator.share`), elsewhere it copies to the clipboard. Each press counts one `share` event.
+- **The paste checker** shares only the matched items, never the raw text.
+- **Tests:** URL encode/decode round-trip, canonical ordering, quantity via repeats, rejection of unknown slugs and more than 8 per side, and the verdict text on the card.
+
 ## 7. Abuse cases
 **Fingerprint:**
 - `HMAC-SHA256(FINGERPRINT_SECRET, ip + user-agent + month)`. We never store the raw IP or UA.
@@ -187,22 +205,35 @@ Run once a day for each item X, using **yesterday's published values** for all o
 - the projected value change is above 25%
 - more than 50% of the item's recent reports come from new fingerprints that report only that item
 
-## 8. Milestones (each ends deployed on your domain)
-1. **M1 (days 1–2): Live value list.**
+## 8. Milestones and releases (each milestone ends deployed)
+
+### Release 1: public launch
+1. **M1 — Live value list. ✅ Done (Dec 19, 2026).**
    - Next.js scaffold, Tailwind, Neon + Drizzle schema, `.env.example`
-   - admin CSV import, with about 150 hand-seeded items and aliases
-   - value list (search, filters), ISR item pages, sitemap
+   - admin CSV import, value list (search with typo tolerance, filters), cached item pages, sitemap
    - landing banner, footer, safety and privacy pages
-   - Vercel deploy, domain, analytics
-   - Tests: alias normalization and search.
-2. **M2 (day 3): Calculator.** Verdict logic (tested) and the two-sided picker UI.
-3. **M3 (days 4–5): Paste checker.** Parser (heavily tested), correction chips, verdict.
-4. **M4 (day 6): Trade reports.** Report API, Turnstile, fingerprint, rate limits, dedupe, the admin review queue. Reports are stored but don't change values yet.
-5. **M5 (day 7): Valuation engine.**
-   - the engine (tested), daily cron, labels, damping, anomaly flags, the methodology page
-   - load test against the deployed site (check for `x-vercel-cache: HIT`)
-   - Lighthouse mobile check
-   - **then contact the mods.**
+   - Vercel deploy, analytics
+   - Tests: normalization, CSV import, search
+   - Also built afterwards: anonymous usage counters (`usage_counts` + `POST /api/[game]/usage`), ready for M2 and M3 to call
+2. **M2 — Calculator + shareable links.**
+   - verdict logic (tested) and the two-sided picker UI
+   - share links and Open Graph preview cards (§6b)
+   - counts `calculator_use` (once per session, when a verdict is first shown) and `share`
+3. **M3 — Paste checker.**
+   - parser (heavily tested), correction chips, verdict
+   - sharing from the checker
+   - counts `paste_check`
+4. **Launch checklist, then go public.**
+   - custom domain connected, `NEXT_PUBLIC_SITE_URL` set
+   - about 150 hand-seeded items, reviewed by one or two experienced traders
+   - a short "How values are set" page (hand-set by the maintainer for now; trade data comes in release 2)
+   - test a share link in a private Discord server: the card shows both sides and the verdict
+   - Lighthouse mobile ≥ 90; load test (check for `x-vercel-cache: HIT`)
+   - **then contact the mods and launch.**
+
+### Release 2: trade data (right after launch)
+5. **M4 — Trade reports.** Report API, Turnstile, fingerprint, rate limits, dedupe, the admin review queue, and a "Report this trade" button in the calculator and the checker. Reports are stored but don't change values yet. The privacy page is updated **before** this goes live.
+6. **M5 — Valuation engine.** The engine (tested), daily cron, Seeded / Blended / Trade-based labels, damping, anomaly flags, and the full methodology page.
 
 ## 9. Biggest risks
 **Technical**
@@ -237,6 +268,7 @@ Run once a day for each item X, using **yesterday's published values** for all o
   - the ±25% damping
   - a pump attack moving the value by no more than the damping limit
 - After each milestone, check the deployed preview on a phone.
+- Share links: paste one into a private Discord server and confirm the preview card shows both sides and the verdict; confirm the URL contains only item slugs.
 - Lighthouse mobile score ≥ 90 on the value list and item pages.
 - Load test (k6 or autocannon, about 10k requests) on the value list, an item page and `items.json`: confirm CDN hits and no DB connections spike.
 - Manual checks:

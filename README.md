@@ -2,7 +2,7 @@
 
 A free trade-value site for NFL Universe Football (NFLU). It has no login and collects no personal data. The full product plan is in [PLAN.md](PLAN.md).
 
-**Status:** Milestone 1, a searchable value list with seeded values.
+**Status:** Milestone 1, a searchable value list with seeded values. Technical decisions and their tradeoffs are logged in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Stack
 - Next.js 16 (App Router, Cache Components) and TypeScript, on Vercel
@@ -34,6 +34,17 @@ Olympus Wings,wings,40,5,47,olymp wings|olympus
 You can import a CSV in two ways:
 - the hidden `/admin` page, which refreshes the live site immediately
 - `npm run db:import`, after which the live site refreshes within a day
+
+## Changing a game's categories
+1. Edit the `categories` list in `data/games/<game>.json`.
+2. Run `npm run db:setup` to save the config to the database.
+3. Re-import the CSV through `/admin`. The import refreshes both the items and the game config on the live site, so new category filters appear immediately.
+
+## Usage counters
+The calculator, paste checker and share button each send `POST /api/<game>/usage` with `{"event": "calculator_use" | "paste_check" | "share"}`. Each request adds 1 to a per-day counter in the `usage_counts` table. Nothing about the visitor is stored. To read the counters, open Neon's SQL editor and run:
+```sql
+select day, event, count from usage_counts order by day desc, event;
+```
 
 ## How caching works (why a traffic spike is cheap)
 - All public reads go through the functions in `src/db/queries.ts`, which are marked `"use cache"`.

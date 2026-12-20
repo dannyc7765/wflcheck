@@ -1,0 +1,236 @@
+# Decision log
+
+One entry per meaningful technical choice. Each says what was decided, what else was considered, why, and what it costs. Newest at the bottom. Reversed decisions stay in the log, marked "Superseded by #N".
+
+---
+
+## 1. Next.js (App Router) + TypeScript on Vercel
+*Milestone 1*
+
+- **Decision:** one Next.js 16 app in TypeScript, deployed on Vercel's free Hobby plan.
+- **Alternatives:**
+  - a separate React SPA plus an Express or FastAPI backend
+  - SvelteKit or Astro
+  - a static site generated from a spreadsheet
+- **Why:**
+  - Item pages must be indexable ("Moon value NFLU" on Google), so pages are rendered on the server.
+  - One language and one deploy for pages, the admin import and the future report API.
+  - Vercel gives a global CDN and push-to-deploy for free.
+- **Tradeoffs:**
+  - Next's caching model is complex, and I must understand it to defend it (see #4).
+  - Hobby is non-commercial only (no ads) and runs cron at most once a day.
+  - Some lock-in to Vercel features (`"use cache"` tags, Analytics).
+
+## 2. Neon Postgres + Drizzle ORM
+*Milestone 1*
+
+- **Decision:** a relational Postgres database (Neon free tier), with the schema written in TypeScript using Drizzle, plus generated SQL migrations.
+- **Alternatives:**
+  - Supabase
+  - Firebase/Firestore (a document database)
+  - SQLite or Turso
+  - raw SQL with no ORM
+  - Prisma
+- **Why:**
+  - The data is relational: games → items → aliases, seed values, and later trade reports that link items on two sides.
+  - Unique constraints enforce the business rules in the database itself; for example, one alias can never point to two items.
+  - Drizzle is thin over SQL, typed, and has no heavy runtime engine (unlike Prisma's).
+- **Tradeoffs:**
+  - Neon's free compute sleeps when idle, so the first query after a quiet spell is slower. This rarely matters because public reads are cached (#4).
+  - Drizzle is one more tool to learn.
+
+## 3. postgres.js driver (not Neon's serverless HTTP driver)
+*Milestone 1*
+
+- **Decision:** connect with the standard `postgres` (postgres.js) TCP driver, with `max: 1` and `prepare: false`.
+- **Alternatives:** `@neondatabase/serverless`, which sends queries over HTTP or WebSockets and is built for serverless.
+- **Why:**
+  - It speaks plain Postgres, so the same code runs against Neon in production and a throwaway local Postgres in development and tests. No vendor-specific code path.
+  - `max: 1`: each serverless function instance holds one connection.
+  - `prepare: false`: Neon's pooled connection string goes through PgBouncer, which doesn't support prepared statements.
+- **Tradeoffs:**
+  - A cold function pays for a TCP and TLS handshake, which the HTTP driver avoids.
+  - Acceptable because almost all reads come from the cache, not the database.
+  - If write traffic grows (trade reports), I'll revisit this.
+
+## 4. Cache everything public at the CDN ("use cache" + tags)
+*Milestone 1*
+
+- **Decision:**
+  - All public reads go through functions marked `"use cache"`, with `cacheLife("days")` and a per-game `cacheTag`.
+  - Pages are prerendered and served from Vercel's CDN.
+  - An admin import calls `updateTag("game-<slug>")`, so new values appear on the next visit.
+- **Alternatives:**
+  - query the database on every request
+  - time-based ISR only (for example, rebuild every 10 minutes)
+  - a Redis cache
+- **Why:**
+  - Traffic will be spiky: one Discord post means thousands of visits within minutes.
+  - With CDN caching, a spike becomes CDN hits, not database connections, which keeps the free tiers safe.
+  - Tags give instant updates after an import without rebuilding constantly.
+  - Verified live: `X-Vercel-Cache: HIT` on `/`, `/nflu` and `/safety`.
+- **Tradeoffs:**
+  - Caching bugs show stale data. I have to remember to call `updateTag` after every write that changes public data.
+  - Without an import, values can be up to a day old.
+
+## 5. Search runs in the browser
+*Milestone 1*
+
+- **Decision:**
+  - The full item list (names, aliases, values) is embedded in the cached `/nflu` page.
+  - Search and filters run in JavaScript on the device.
+- **Alternatives:**
+  - a search API route that queries Postgres (`ILIKE` or full-text search)
+  - a hosted search service (Algolia)
+  - Fuse.js in the browser
+- **Why:**
+  - A few hundred items is tens of KB, small enough to ship whole.
+  - Results update on every keystroke with no network round trip, which matters on phones.
+  - Search costs the server nothing.
+  - Privacy: what people type never leaves their device, which the privacy page can promise.
+  - The same item index will feed the calculator and the paste checker.
+- **Tradeoffs:**
+  - This stops scaling at many thousands of items; then I'd move to a separate cached JSON file or server search.
+  - The plan described a separate `items.json` endpoint. Embedding the list in the page was simpler for milestone 1, so that endpoint was deferred.
+
+## 6. Append-only seed values
+*Milestone 1*
+
+- **Decision:**
+  - Hand-set values live in `seed_values`, one row per change.
+  - The newest row is the current value.
+  - An import adds a row only when the value actually changed.
+- **Alternatives:** a `value` column on `items` that each import overwrites.
+- **Why:**
+  - An audit trail for free: "Moon went from 10 to 12 on Dec 19". This matters when people dispute values.
+  - It enables a value-history chart later.
+  - The valuation engine (release 2) needs each item's seed separately from its computed value.
+- **Tradeoffs:**
+  - Reading the current value means "latest row per item" instead of a single column.
+  - Fine at a few hundred items; with much more data I'd add a view or a cached current-value column.
+
+## 7. One admin token instead of accounts
+*Milestone 1*
+
+- **Decision:**
+  - `/admin` is a public page, but each import must include `ADMIN_TOKEN` (64 random hex characters from an environment variable).
+  - The server hashes both tokens with SHA-256 and compares them with `timingSafeEqual`.
+  - It refuses to run at all if the token is missing or shorter than 16 characters.
+  - The page is `noindex` and disallowed in `robots.txt`.
+- **Alternatives:**
+  - an auth provider (Clerk, Auth.js)
+  - Vercel password protection
+  - HTTP basic auth
+- **Why:**
+  - There is exactly one admin, and the project rules say no auth unless truly needed.
+  - A 256-bit random token can't be brute-forced.
+  - Comparing hashes makes both sides the same length, which `timingSafeEqual` requires, and doesn't leak the real token's length.
+  - The constant-time comparison stops timing attacks from guessing the token one character at a time.
+- **Tradeoffs:**
+  - The token is pasted on every import; there is no session.
+  - Multiple admins would have to share one secret.
+  - There is no rate limit yet, so the token's length is the defence.
+
+## 8. Fuzzy search thresholds
+*Milestone 1, after the search fix*
+
+- **Decision:**
+  - Every word you type must match the start of some word in an item's name or alias.
+  - Typos are measured with optimal-string-alignment Damerau-Levenshtein distance, where swapping two neighbouring letters counts as one edit.
+  - Allowed typos per typed word: 0 for 1–3 letters, 1 for 4–7, and 2 for 8 or more.
+  - Ranking:
+    - 4: exact match
+    - 3: whole name starts with the query
+    - 2: every word is a prefix match
+    - 1: same, but at least one word needed a typo
+  - Ties are broken by value, then by name.
+- **Alternatives:**
+  - Fuse.js
+  - a fixed similarity ratio (for example ≥ 0.8)
+  - plain substring matching
+  - Postgres `pg_trgm`
+- **Why:**
+  - Short words get no typo allowance because one edit turns "hat" into "cat", so short queries would match junk. They still match as prefixes ("han" finds Hang).
+  - Longer words have more room for slips ("olympis" finds Olympus, "invsible" finds Invisible).
+  - About 50 lines of code I can test and explain line by line; Fuse.js's scoring is harder to reason about.
+  - The milestone 3 paste parser reuses the same file (`src/lib/fuzzy.ts`).
+- **Tradeoffs:**
+  - Two-edit typos in 7-letter words don't match ("olympia" doesn't find "olympus").
+  - Matching is per word, so a typo that merges two words ("olympuswings") won't match.
+  - Both are fixable by adding an alias.
+
+## 9. Categories live in the game config
+*Milestone 1, applied when adding hats and accessories*
+
+- **Decision:**
+  - The category list lives in `data/games/<game>.json`, stored in `games.config`.
+  - The CSV import rejects any category that isn't in the list.
+- **Alternatives:**
+  - a TypeScript enum
+  - a Postgres enum type
+  - free-text categories
+- **Why:**
+  - Adding a second game, or a category such as `hats`, is a data change (`npm run db:setup`), not a code change. This is a hard product rule.
+  - Validating on import catches typos like "emote" vs "emotes".
+- **Tradeoffs:**
+  - Renaming a category means re-importing the affected items.
+  - The database doesn't enforce the category itself; the import does.
+
+## 10. Server-side usage counters instead of analytics custom events
+*Before milestone 2*
+
+- **Decision:**
+  - A `usage_counts` table with one row per game, event and UTC day, holding a count.
+  - `POST /api/<game>/usage` with `{"event": "calculator_use" | "paste_check" | "share"}` adds 1 in a single atomic upsert (`ON CONFLICT DO UPDATE SET count = count + 1`).
+  - No IP address, user agent, id or free text is stored.
+- **Alternatives:**
+  - Vercel Analytics custom events: [Pro and Enterprise only](https://vercel.com/docs/analytics/custom-events), not available on Hobby.
+  - Plausible or Umami: paid, or one more service to host.
+  - Logging each event as its own row.
+- **Why:**
+  - There is nothing per-person in the table, so there is nothing to leak and nothing for COPPA to cover.
+  - A daily counter is enough to answer "is the calculator used? Do people share?"
+  - The atomic upsert means two requests at the same moment can't lose a count. Verified locally: 3 increments fired at once gave 3.
+  - The event allowlist (zod `enum` + `.strict()`) means no one can write arbitrary names or text into the database.
+- **Tradeoffs:**
+  - Anyone can inflate the numbers with `curl`. This is acceptable because they are private stats, never shown on the site and never used in values.
+  - There is no "unique users" metric, by design.
+  - Each counted action costs one function call and one database write. Fine at this scale.
+
+## 11. Launch after the calculator and paste checker; reports and the engine come after
+*Planning change*
+
+- **Decision:**
+  - **Release 1 (public launch):** value list, W/F/L calculator, paste checker, share links.
+  - **Release 2:** trade reports and the valuation engine.
+- **Alternatives:**
+  - launch with everything (the original M1–M5 order)
+  - launch with only the value list
+- **Why:**
+  - The calculator and the checker are what people would actually come back for.
+  - Hand-set values are enough to power them.
+  - Reports and the engine need real traffic to be worth anything, so launching first collects that audience sooner.
+  - Shipping in two releases is less risky than one big launch.
+- **Tradeoffs:**
+  - At launch, every value is hand-set (labelled "Seeded"), so value quality depends on me and the reviewers.
+  - The checker's "report this trade" button arrives later.
+
+## 12. Shareable verdict links: item slugs in the path, plus a generated Open Graph image
+*Planned for milestone 2; not built yet*
+
+- **Decision:**
+  - **URL format:** `/nflu/t/moon+griddy/hang`. Each side is a list of item slugs joined by `+`, and a repeated slug means quantity.
+  - **Server-rendered page:** computes the verdict from current values.
+  - **Preview image:** an `opengraph-image.tsx` route (`ImageResponse` from `next/og`) draws both sides and the W/F/L badge, so Discord shows a preview card.
+- **Alternatives:**
+  - query-string links (`?give=…&get=…`)
+  - short links stored in the database
+  - encoded or compressed state in the URL
+- **Why:**
+  - Nothing personal can get into the URL: only known item slugs. No usernames, no pasted text, and nothing stored per share.
+  - Readable links look less like a scam in Discord.
+  - Next's `opengraph-image` file convention receives path params, not query params, so the trade goes in the path.
+  - Sides are sorted so one trade always has one URL, which means better cache hits.
+- **Tradeoffs:**
+  - Long trades make long URLs (capped at 8 items per side).
+  - Discord caches previews, so an old link can show the verdict as it was when first shared. The page itself always shows current values, with an "as of" date.
