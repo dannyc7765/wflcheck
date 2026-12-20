@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { parseCsv } from "./csv";
 import { editDistance } from "./fuzzy";
 import { gameConfigSchema } from "./game-config";
+import { LEGACY_HOST, legacyHostRedirects } from "./legacy-redirect";
 import { parseItemCsv } from "./item-import";
 import { normalize, slugify } from "./normalize";
 import { filterItems, type ListItem } from "./search";
@@ -292,5 +293,28 @@ describe("NFLU data files", () => {
     if (result.ok) {
       expect(result.rows.find((r) => r.name === "Grey Evil Beanie")?.category).toBe("hats");
     }
+  });
+});
+
+describe("legacyHostRedirects", () => {
+  it("is off until the custom domain is configured", () => {
+    expect(legacyHostRedirects(undefined)).toEqual([]);
+    expect(legacyHostRedirects("")).toEqual([]);
+    expect(legacyHostRedirects("not a url")).toEqual([]);
+  });
+
+  it("never redirects the old host to itself (no loop)", () => {
+    expect(legacyHostRedirects(`https://${LEGACY_HOST}`)).toEqual([]);
+  });
+
+  it("sends every path on the old host to the same path on the new domain", () => {
+    expect(legacyHostRedirects("https://wflcheck.com/")).toEqual([
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "nfl-values.vercel.app" }],
+        destination: "https://wflcheck.com/:path*",
+        permanent: true,
+      },
+    ]);
   });
 });
