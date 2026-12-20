@@ -45,3 +45,6 @@ next-env.d.ts
 # research data: contains other players' usernames, never commit
 /data/screenshots/
 /data/raw-trade-posts.txt
+
+# local database backups: contain production data, never commit
+/backups/
