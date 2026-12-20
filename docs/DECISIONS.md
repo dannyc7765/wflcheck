@@ -609,6 +609,7 @@ One entry per meaningful technical choice. Each says what was decided, what else
     - no horizontal scroll on `/nflu`, `/nflu/calc` and `/nflu/check`
   - Playwright's `webServer` seeds the database (`npm run e2e:seed`: migrate, games, `data/nflu-items.csv`), then runs `next build && next start`.
   - **Database:** the suite reads only `E2E_DATABASE_URL` and throws unless its host is localhost (`tests/e2e/local-db.ts`). It sets `DATABASE_URL` for the build and server itself; real environment variables override `.env`, so the production URL in `.env` is never used.
+  - `npm run typecheck` is `next typegen && tsc --noEmit`: the `PageProps`/`LayoutProps` route types are generated into `.next/types` (gitignored), so a clean checkout has to generate them first. The first CI run caught this; locally the types were left over from earlier builds.
   - **CI** (`.github/workflows/ci.yml`): on every push and PR, one job runs lint, typecheck, unit tests, then e2e. A `postgres:18` service container is the database. Browsers are cached by Playwright version. No secrets.
 - **Alternatives:**
   - keep the checks as ad-hoc scripts outside the repo

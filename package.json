@@ -13,7 +13,7 @@
     "db:setup": "tsx scripts/setup-games.ts",
     "db:import": "tsx scripts/import-items.ts",
     "catalog:build": "tsx scripts/build-catalog.ts",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test:e2e": "playwright test",
     "e2e:seed": "tsx scripts/e2e-seed.ts"
   },
