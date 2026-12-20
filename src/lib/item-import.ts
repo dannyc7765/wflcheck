@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod";
 import { RARITIES } from "./catalog";
 import { csvToRecords } from "./csv";
 import { normalize, slugify } from "./normalize";

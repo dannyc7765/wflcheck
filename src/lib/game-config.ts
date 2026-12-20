@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod";
 
 /**
  * Everything that differs between games lives in this config (stored as JSON in

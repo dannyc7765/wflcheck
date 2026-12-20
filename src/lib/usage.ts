@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod";
 
 /**
  * The only actions we count. An allowlist means a request can't create arbitrary
