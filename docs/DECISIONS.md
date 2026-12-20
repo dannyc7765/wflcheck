@@ -681,3 +681,40 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - Fuzzy-first would break "Half And Half Football".
   - The rule only fires when the longer phrase fits real items, so a post that says "black" alone still gets the item Black.
 - **Tradeoffs:** an extra fuzzy pass after each exact match. That's a few hundred comparisons per post, which isn't noticeable.
+
+## 32. PROPOSED: "community estimate" for a few top-traded items with no auction sales
+*Status: proposal only, not built. Waiting for approval. Would extend #18 without reversing it.*
+
+**Problem.** Many of the most-traded items have no RAP at all: Olympus Wings, Smith Knicks, Flow State, Griddy, PBNJ and the Valk items. Today the verdict leaves them out with a warning, so a trade built around them gets no verdict. That is exactly the trade people most want checked.
+
+- **Proposal:**
+  - **What it is:** a coin **range** (for example "C$ 1.5M–2.0M"), not a single number. It's set by hand for at most ~10 items, and only items with **no RAP**. When an item gets a real RAP, the estimate is retired automatically and RAP is shown instead.
+  - **Where the number comes from:** comparable trades. These are Discord posts or trade reports where the item was swapped for items that *do* have RAP. Example: "Smith Knicks for Void Delicacies + X" implies a value for Smith Knicks. Each source is a row in a new input file, `data/nflu-community-estimates.csv`: item, implied low/high, the evidence (anonymised: `poster-3`, never a username), date.
+    - To publish, an estimate needs **2+ sources from different posters within the last 30 days**. The range is the lowest to highest implied value.
+    - An estimate older than 30 days is hidden, not shown stale.
+  - **Storage:** a separate table, `community_estimates` (item, low, high, sources count, basis text, as_of), append-only like `seed_values`. It is not stored in `seed_values` and not in the existing `community_value` column, which holds Discord units ("20–22"), a different scale.
+  - **How it's shown, always visibly different from RAP:**
+    - **Value list / item page:** the price slot still says "no auction sales". Under it is a separate badge, "Community est. C$ 1.5M–2.0M", with a dashed outline and its own colour. Tapping it opens a popover with the basis, number of sources and date (the same pattern as the approx. marker, #27).
+    - **Calculator / paste checker:** the RAP totals and the W/F/L verdict **don't change**. Items with an estimate are listed under "Not in the RAP total". A second, clearly separated box, **"Including community estimates"**, shows range totals for each side. It only gives a lean ("likely Win") when the whole range agrees, otherwise "too close to call".
+    - **Share card (OG image):** RAP only. The shareable number stays verifiable in-game.
+  - **Guard rails in code:**
+    - The RAP total function takes RAP prices only. Estimates are a different type and field, so summing them in is a type error, not a review comment.
+    - A unit test pins that a trade's RAP total is identical with and without estimates present.
+- **Alternatives:**
+  1. Do nothing until trade reports (M4) exist: honest, but the most-traded items stay unchecked for weeks.
+  2. Convert the Discord unit scale to coins with one ratio: rejected in #17/#18. The ratio varies 7.7x across the 5 items that have both.
+  3. Put estimates into `seed_values` with a flag: one wrong query or one missed flag mixes them into RAP silently. That's exactly the failure to avoid.
+  4. Use estimates in the main verdict when RAP is missing: makes the headline depend on hand-set numbers, and users can't tell which verdicts are "real".
+- **Why this one:**
+  - It answers the most common question with a number.
+  - It keeps every RAP figure and the headline verdict exactly as verifiable as today.
+  - A separate table plus a separate type means mixing them would take deliberate work, not a slip.
+  - The 2-source / 30-day rule stops one loud seller from setting a price. Asking prices lean high (#18).
+- **Tradeoffs:**
+  - Hand curation is ongoing work, and someone must collect comparable trades. **Today none of the 6 items meets the 2-source rule** from the data we have. The only community number is PBNJ "3–4", one seller's asking price in units, not coins. So building this first needs sourced trades.
+  - Two totals on one screen is more to read. The second box is collapsed when the trade has no estimated items.
+  - It needs one additive migration (a new table), on the same migrate → import → deploy order as #19.
+- **Open questions for approval:**
+  - Which items exactly? "Valk" matches five items (#29). Is it OG Valk, Sparkle Time Valkyrie, or both? "Griddy" may be the old entry or Injured Griddy (Custom).
+  - Is 2 sources / 30 days right, or should it be stricter?
+  - Should the "Including community estimates" box give a lean at all, or only show the ranges?
