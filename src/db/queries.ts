@@ -117,3 +117,28 @@ export async function getItem(gameSlug: string, itemSlug: string): Promise<ItemD
   const all = await getGameItems(gameSlug);
   return all.find((i) => i.slug === itemSlug) ?? null;
 }
+
+/**
+ * The slim item list sent to the browser (value list, calculator, paste checker).
+ * Only what search, pricing and the parser need, so the page payload stays small.
+ */
+export async function getListItems(gameSlug: string): Promise<ListItem[]> {
+  return (await getGameItems(gameSlug)).map((i) => ({
+    slug: i.slug,
+    name: i.name,
+    category: i.category,
+    value: i.value,
+    approx: i.approx,
+    rarity: i.rarity,
+    communityRange: i.communityRange,
+    demand: i.demand,
+    existCount: i.existCount,
+    aliases: i.aliases,
+  }));
+}
+
+/** Newest "seen in-game" date across a game's prices, for "values as of ...". */
+export async function getValuesAsOf(gameSlug: string): Promise<string | null> {
+  const dates = (await getGameItems(gameSlug)).map((i) => i.observedAt).filter((d): d is string => d !== null);
+  return dates.length > 0 ? dates.sort().at(-1)! : null;
+}

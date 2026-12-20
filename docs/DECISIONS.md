@@ -218,7 +218,7 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - The checker's "report this trade" button arrives later.
 
 ## 12. Shareable verdict links: item slugs in the path, plus a generated Open Graph image
-*Planned for milestone 2; not built yet*
+*Milestone 2. Built as planned; the build details are in #22.*
 
 - **Decision:**
   - **URL format:** `/nflu/t/moon+griddy/hang`. Each side is a list of item slugs joined by `+`, and a repeated slug means quantity.
@@ -406,7 +406,8 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Decision:**
   - A trade is **Fair** when the bigger side is worth at most 10% more than the smaller side: `max / min − 1 ≤ 0.10`. Otherwise it's a Win for whoever gets the bigger side and a Loss for the other trader.
   - The band is one constant, `FAIR_BAND` in `src/lib/verdict.ts`.
-  - The percentage shown to the user is still `(get − give) / give`, because "you get 8% more" is how players talk.
+  - The percentage shown to the user is the same symmetric number, signed from their side: "+11%" means you get 11% more than you give, "−11%" means you give 11% more than you get.
+  - *Changed while building the UI:* at first the display kept `(get − give) / give`. On a real trade (C$ 7.23M for C$ 6.49M) the page then showed "Lose −10%" next to "within 10% is Fair", which looks contradictory. The verdict and the number now always agree.
 - **Alternatives:**
   - 5% or 20%
   - the original rule, `|get − give| / give ≤ 10%`
@@ -449,3 +450,29 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - The direction of "X for Y" is a convention, not a fact. In labeled trade #5 the asker's own items were the ones *after* "for". The tests accept either orientation for posts without "my"/"his", and the UI has a **Swap sides** button.
   - The filler list is hand-maintained. A new slang word shows up as an unmatched phrase (visible, not harmful) until it's added.
   - Greedy left-to-right can in theory pick a long fuzzy window over a better split. Exact matches are tried first at every length, which covers every real post we have.
+
+## 22. Calculator and share page: one client component, the share page is the calculator prefilled
+*Milestone 2 (calculator and share links)*
+
+- **Decision:**
+  - **`/nflu/calc`:** a client component (`Calculator.tsx`) holds both sides in React state. It computes the verdict with `computeVerdict` on every change, using the item list embedded in the cached page (as for the value list, #5).
+  - **`/nflu/t/<give>/<get>`:** the same `Calculator`, prefilled from the URL. The server renders it (so the verdict is in the HTML and in the metadata), and the visitor can edit it straight away.
+  - **Shared loader:** `load.ts` next to the page is used by the page, its metadata and its `opengraph-image.tsx`, so the card can never disagree with the page.
+  - **Share pages are `noindex, follow`,** with a canonical URL, and a non-canonical slug order gets a 308 redirect to the sorted one.
+  - **The OG image is rendered on demand** (any trade is possible, so it can't be prerendered). It sends `Cache-Control: s-maxage=86400, stale-while-revalidate`, so the CDN renders each card at most about once a day.
+  - **The share buttons are "Copy link" and "Copy text".** If the clipboard is blocked (some in-app browsers), the text appears in a box to copy by hand.
+- **Alternatives:**
+  - a separate read-only verdict page with an "Open in calculator" button
+  - keeping the calculator state in the URL on every change
+  - indexable share pages
+  - the Web Share API sheet instead of copy buttons
+- **Why:**
+  - **One component:** one place for the verdict UI, and someone opening a friend's link can change one item and re-share without starting over. The server still renders the first view, so there's no loading flash and Discord's crawler sees the real title.
+  - **No URL syncing:** the link is built only when you press Copy. Rewriting the URL on every tap adds history and router complexity for no user benefit.
+  - **noindex:** there are millions of item combinations. Indexing them would flood search results with near-duplicate thin pages and dilute the item pages that should rank.
+  - **CDN header on the image:** without it Next sent `max-age=0`, so every Discord unfurl would have run a function and re-drawn the PNG. Verified locally: the header is now `public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800`.
+  - **Copy buttons:** they were in the brief, and Discord on desktop is where the links get pasted. The Web Share sheet is a phone-only nicety, worth adding later if people ask.
+- **Tradeoffs:**
+  - A share page sends the whole item list (about the same size as the value list), not just the few items in the trade. That's the cost of making it editable.
+  - A card can be up to a day out of date after an import, on top of Discord's own cache. The page itself always shows current values.
+  - `generateStaticParams` returns one sample trade, because Cache Components needs at least one. Every other trade renders on first visit and is then cached.

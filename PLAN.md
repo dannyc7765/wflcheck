@@ -153,7 +153,7 @@ Run once a day for each item X, using **yesterday's published values** for all o
   - If one side has nothing priced, there is no verdict.
 - `diff = (get − give) / give`
 - Fair if the bigger side is at most 10% above the smaller one (`FAIR_BAND`, DECISIONS.md #20); otherwise Win for whoever gets more, Loss for the other side
-- The explanation reads like "You give C$ 7.08M, you get C$ 6.49M (−8%) → Fair", plus "N prices are approximate" when any are.
+- The explanation reads like "You give C$ 7.08M, you get C$ 6.49M (−9%): within the 10% fair band", plus "N prices are approximate" when any are.
 - Implemented and tested in `src/lib/verdict.ts`, ahead of the M2 UI.
 - In release 2, RAP is the "seed" that trade data blends into (steps 7–8 above). Trade reports are how community values get built.
 - Rejected or pending reports never touch the math; rejecting a batch and recomputing **is** the rollback.

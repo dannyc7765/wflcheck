@@ -17,7 +17,12 @@ export type TradeItem = {
 export type Verdict = {
   giveTotal: number;
   getTotal: number;
-  /** (get - give) / give, e.g. 0.15 = you get 15% more. Null when the give side has no priced items. */
+  /**
+   * How much bigger one side is than the other, signed from your point of view:
+   * +0.15 = you get 15% more than you give, -0.15 = you give 15% more than you get.
+   * Measured against the smaller side, so both traders see the same number (DECISIONS.md #20).
+   * Null when a side has nothing priced.
+   */
   diff: number | null;
   verdict: "W" | "F" | "L" | null;
   unpriced: string[]; // names of items left out of the totals
@@ -60,10 +65,10 @@ export function computeVerdict(give: TradeItem[], get: TradeItem[], fairBand = F
     return { giveTotal, getTotal, diff: null, verdict: null, unpriced, approxCount, warnings };
   }
 
-  const diff = (getTotal - giveTotal) / giveTotal;
-  // Judged on bigger / smaller so both traders get the same verdict. With |diff| alone,
-  // giving 100 for 111 is +11% (W) but giving 111 for 100 is -9.9% (F): one trade, two answers.
+  // Bigger / smaller, so both traders get the same verdict and the same number. With
+  // (get - give) / give, giving 100 for 111 is +11% (W) but giving 111 for 100 is -9.9% (F).
   const overpay = Math.max(giveTotal, getTotal) / Math.min(giveTotal, getTotal) - 1;
+  const diff = getTotal >= giveTotal ? overpay : -overpay;
   const verdict = overpay <= fairBand + 1e-9 ? "F" : diff > 0 ? "W" : "L";
   return { giveTotal, getTotal, diff, verdict, unpriced, approxCount, warnings };
 }
@@ -78,7 +83,7 @@ export function formatDiff(diff: number): string {
 
 /**
  * The one-line explanation under the big badge, e.g.
- * "You give C$ 7.08M, you get C$ 6.49M (−8%), within the 10% fair band."
+ * "You give C$ 7.08M, you get C$ 6.49M (−9%): within the 10% fair band."
  */
 export function explainVerdict(v: Verdict, format: (n: number) => string): string {
   if (v.verdict === null || v.diff === null) {
@@ -92,7 +97,8 @@ export function explainVerdict(v: Verdict, format: (n: number) => string): strin
     v.verdict === "F"
       ? `within the ${band} fair band`
       : v.verdict === "W"
-        ? "you get more than you give"
-        : "you give more than you get";
-  return `You give ${format(v.giveTotal)}, you get ${format(v.getTotal)} (${formatDiff(v.diff)}): ${reason}.`;
+        ? `you get ${formatDiff(v.diff).slice(1)} more than you give`
+        : `you give ${formatDiff(v.diff).slice(1)} more than you get`;
+  const pct = v.verdict === "F" ? ` (${formatDiff(v.diff)})` : ""; // W/L already say it in words
+  return `You give ${format(v.giveTotal)}, you get ${format(v.getTotal)}${pct}: ${reason}.`;
 }

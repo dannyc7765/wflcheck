@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TrustBanner } from "@/components/TrustBanner";
 import { ValueList } from "@/components/ValueList";
-import { getGame, getGameItems, getGames } from "@/db/queries";
-import type { ListItem } from "@/lib/search";
+import { getGame, getGames, getListItems } from "@/db/queries";
 
 // Prerender one value list per game at build time.
 // Cache Components requires at least one entry, hence the placeholder for an empty DB.
@@ -28,19 +27,7 @@ export default async function GamePage({ params }: PageProps<"/[game]">) {
   const game = await getGame(gameSlug);
   if (!game) notFound();
 
-  // Send only what the list needs to the browser (keeps the page payload small).
-  const listItems: ListItem[] = (await getGameItems(gameSlug)).map((i) => ({
-    slug: i.slug,
-    name: i.name,
-    category: i.category,
-    value: i.value,
-    approx: i.approx,
-    rarity: i.rarity,
-    communityRange: i.communityRange,
-    demand: i.demand,
-    existCount: i.existCount,
-    aliases: i.aliases,
-  }));
+  const listItems = await getListItems(gameSlug);
 
   return (
     <div className="space-y-5">

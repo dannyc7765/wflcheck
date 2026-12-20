@@ -35,14 +35,19 @@ describe("computeVerdict (RAP)", () => {
     expect(computeVerdict([i("A", 100)], [i("B", 110)]).verdict).toBe("F");
     expect(computeVerdict([i("A", 110)], [i("B", 100)]).verdict).toBe("F");
     expect(FAIR_BAND).toBe(0.1);
+    // Same magnitude from both sides, so "-11%" next to "Lose" never contradicts "10% band".
+    expect(computeVerdict([i("A", 723)], [i("B", 649)]).diff).toBeCloseTo(-0.114, 3);
+    expect(computeVerdict([i("A", 649)], [i("B", 723)]).diff).toBeCloseTo(0.114, 3);
   });
 
   it("explains the verdict in one line", () => {
     const v = computeVerdict([i("Moon", 7_080_000)], [i("Neighborly Hang", 6_490_000)]);
     expect(explainVerdict(v, fc)).toBe(
-      "You give C$ 7.08M, you get C$ 6.49M (\u22128%): within the 10% fair band.",
+      "You give C$ 7.08M, you get C$ 6.49M (\u22129%): within the 10% fair band.",
     );
-    expect(explainVerdict(computeVerdict([i("A", 100)], [i("B", 200)]), fc)).toMatch(/\+100%\): you get more/);
+    expect(explainVerdict(computeVerdict([i("A", 100)], [i("B", 200)]), fc)).toBe(
+      "You give C$ 100, you get C$ 200: you get 100% more than you give.",
+    );
     expect(explainVerdict(computeVerdict([i("A", null)], [i("B", 200)]), fc)).toMatch(/give side has a price/);
     expect(explainVerdict(computeVerdict([], []), fc)).toMatch(/both sides/);
     expect(formatDiff(0.004)).toBe("0%");
@@ -59,7 +64,7 @@ describe("computeVerdict (RAP)", () => {
     expect(v.giveTotal).toBe(7_080_000);
     expect(v.unpriced).toEqual(["Christmas Jerk"]);
     expect(v.warnings[0]).toBe("1 item has no price data yet and isn't counted: Christmas Jerk.");
-    expect(v.verdict).toBe("F"); // -8.3%
+    expect(v.verdict).toBe("F"); // give 9.1% more
   });
 
   it("counts approximate prices and says so", () => {

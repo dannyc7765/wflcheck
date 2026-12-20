@@ -76,7 +76,7 @@ describe("share text", () => {
     );
     expect(discordText(v, give, get, "https://wflcheck.com/nflu/t/griddy+griddy+moon/neighborly-hang")).toBe(
       [
-        "W/F/L check: FAIR (\u22128%)",
+        "W/F/L check: FAIR (\u22129%)",
         "Give: 2x Griddy + Moon (C$ 7.08M)",
         "Get: Neighborly Hang (C$ 6.49M)",
         "Not counted (no price yet): Griddy",

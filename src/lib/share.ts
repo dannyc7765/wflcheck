@@ -128,3 +128,14 @@ export function discordText(
   lines.push(url);
   return lines.join("\n");
 }
+
+/** Lines -> verdict inputs, using the item list. Unknown slugs are skipped. */
+export function sideItems<T extends { slug: string; name: string; value: number | null; approx: boolean }>(
+  lines: TradeLine[],
+  bySlug: ReadonlyMap<string, T>,
+): { item: T; qty: number; name: string; rap: number | null; approx: boolean }[] {
+  return lines.flatMap((l) => {
+    const item = bySlug.get(l.slug);
+    return item ? [{ item, qty: l.qty, name: item.name, rap: item.value, approx: item.approx }] : [];
+  });
+}
