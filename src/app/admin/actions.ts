@@ -45,6 +45,7 @@ export async function importCsvAction(_prev: ImportState, formData: FormData): P
   try {
     const summary = await importItems(gameSlug, parsed.rows);
     updateTag(gameTag(gameSlug)); // live pages show the new values on the next visit
+    updateTag("games"); // and any config change from `npm run db:setup` (e.g. new categories)
     return {
       ok: true,
       messages: [

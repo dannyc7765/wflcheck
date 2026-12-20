@@ -2,5 +2,18 @@
   "slug": "nflu",
   "name": "NFL Universe Football",
   "shortName": "NFLU",
-  "categories": ["emotes", "hair", "trails", "wings", "capes", "cleats", "pants", "visors", "goggles", "other"]
+  "categories": [
+    "emotes",
+    "hair",
+    "hats",
+    "accessories",
+    "trails",
+    "wings",
+    "capes",
+    "cleats",
+    "pants",
+    "visors",
+    "goggles",
+    "other"
+  ]
 }
