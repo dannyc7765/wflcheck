@@ -4,6 +4,7 @@ import {
   categoryFor,
   fitScaleRatio,
   inferType,
+  noPriceMarkerFlag,
   parseRap,
   summarizeCommunity,
   summarizeRap,
@@ -44,14 +45,27 @@ describe("parseRap", () => {
     ["500", 500],
   ])("%s -> %d", (raw, expected) => expect(parseRap(raw)).toBe(expected));
 
-  it("treats 0 and blank as unknown, never 0", () => {
+  it('treats 0, "--" and blank as unknown, never 0', () => {
     expect(parseRap("C$ 0")).toBeNull();
+    expect(parseRap("--")).toBeNull();
     expect(parseRap("")).toBeNull();
   });
 
   it("returns undefined for text that isn't a price", () => {
     expect(parseRap("12?")).toBeUndefined();
     expect(parseRap("1.2B")).toBeUndefined();
+  });
+});
+
+describe("noPriceMarkerFlag", () => {
+  it("keeps which no-price marker the card showed", () => {
+    expect(noPriceMarkerFlag("--")).toBe("no_price_dash");
+    expect(noPriceMarkerFlag("C$ 0")).toBe("no_price_zero");
+  });
+
+  it("adds nothing for real prices or for old rows that only wrote 0", () => {
+    expect(noPriceMarkerFlag("C$ 252K")).toBeNull();
+    expect(noPriceMarkerFlag("0")).toBeNull();
   });
 });
 

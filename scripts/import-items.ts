@@ -6,9 +6,11 @@
  *       would change. Writes nothing. Always run this first.
  *   npm run db:import -- nflu data/nflu-items.csv
  *       Adds and updates items. Never deletes.
+ *   npm run db:import -- nflu data/nflu-items.csv --remove-missing
+ *       Also deletes items missing from the file. Keeps the value history (DECISIONS.md #30).
  *   npm run db:import -- nflu data/nflu-items.csv --replace
- *       Also deletes items missing from the file and resets the value history
- *       (for replacing the old sample list; see DECISIONS.md #19).
+ *       Deletes missing items AND resets the whole value history. Only for a change
+ *       of value scale (the old sample list; see DECISIONS.md #19).
  *
  * Note: the live site refreshes within a day, or immediately if you import via /admin.
  */
@@ -26,6 +28,7 @@ async function main() {
   const [gameSlug, csvPath] = args.filter((a) => !a.startsWith("--"));
   const dryRun = args.includes("--dry-run");
   const replace = args.includes("--replace");
+  const removeMissing = replace || args.includes("--remove-missing");
   if (!gameSlug || !csvPath) throw new Error("Usage: npm run db:import -- <game-slug> <file.csv> [--dry-run] [--replace]");
 
   const db = getDb();
@@ -51,7 +54,7 @@ async function main() {
   console.log(`Updated: ${plan.updated.length}`);
   for (const u of plan.updated) console.log(`  ~ ${u.row.name}: ${u.changes.join("; ")}`);
   console.log(`Unchanged: ${plan.unchanged}`);
-  console.log(`Missing from file: ${plan.removed.length}${replace || dryRun ? "" : " (kept: run with --replace to delete)"}`);
+  console.log(`Missing from file: ${plan.removed.length}${removeMissing || dryRun ? "" : " (kept: run with --remove-missing to delete)"}`);
   for (const r of plan.removed) {
     console.log(`  - ${r.item.name}${r.mergedInto ? ` -> now an alias of "${r.mergedInto}"` : ""}`);
   }
@@ -62,7 +65,7 @@ async function main() {
     process.exit(0);
   }
 
-  const summary = await importItems(gameSlug, result.rows, { removeMissing: replace, resetValues: replace });
+  const summary = await importItems(gameSlug, result.rows, { removeMissing, resetValues: replace });
   console.log(
     `\nImported ${result.rows.length} items: ${summary.created} new, ${summary.updated} updated, ` +
       `${summary.valuesChanged} values set, ${summary.removed} removed, ${summary.valueRowsReset} old value rows cleared.`,

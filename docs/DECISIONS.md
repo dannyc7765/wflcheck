@@ -630,3 +630,54 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - The seed imports today's CSV, so tests that name items (Moon, Neighborly Hang) break if those items are renamed or removed. That's acceptable: renaming them should be a conscious change anyway.
   - A cache hit still runs `playwright install-deps` (about 30s of apt) because the cache holds the browser, not Ubuntu's libraries.
   - The rate limiter and usage counter run for real against the throwaway database. The suite's few requests are far under the limit.
+
+## 29. December catalog update: keep the no-price marker, official types, "LA" removed, slang by prefix
+*Catalog update from 28 more screenshots (inventory C, griddy/valk/"la" searches). Extends #17 and #19.*
+
+- **Decision:**
+  - **No-price markers:** the game shows two: `--` and `C$ 0`. Both are stored as unknown (never 0), and the card's marker is kept as a flag: `no_price_dash` or `no_price_zero`. Older rows that were transcribed as a bare `0` get no marker flag, because nobody recorded which one they showed.
+  - **Official types:** where the side panel was open, its type wins over the type guessed from the name. Panel names are mapped onto the existing words: Hat → hat, HeadAccessory → head accessory, FirstDownAnimation → first down, FBTexture → football, Cleat → cleats.
+  - **"LA" is deleted.** It came only from the Discord text "for la and flow state" (`raw-trade-posts.txt`), added in commit e115553 as a guess. An in-game "la" search lists only names *containing* "la" (Black…, Planting…), and none is called LA. "la" is now unknown slang: the parser shows it as unmatched. Labeled trades 5–7 keep their raw text but are marked `complete=no`.
+  - **Slang:** "valk", "gravity beanie" and "olymp" get **no alias**. The prefix matcher already gives the right answers. "valk" asks you to pick from all five Valkyrie items: Sparkle Time Valkyrie, Aurora Valkyrie, Toddler Valkyrie, OG Valk and Blackvalk. "gravity beanie" asks, because two exist (Borealis, Light Blue Y2K). "olymp" finds Olympus Wings.
+- **Alternatives:**
+  - mapping both markers to one "unknown" with no trace
+  - keeping the name-based types
+  - keeping "LA" as an unverified item
+  - adding the aliases as asked
+- **Why:**
+  - **Markers:** we don't know yet whether `--` and `C$ 0` mean different things (never sold vs. no recent sale). Throwing the difference away now can't be undone later. Keeping it costs one flag.
+  - **"LA":** a matched-but-unpriced fake item is worse than an honest "not matched". It looks like the site knows something it doesn't.
+  - **No aliases:** an alias can only point at one item, so "valk" as an alias would silently pick one Valkyrie. An "olymp" alias was tried and **broke "olymp wings"**: exact matching took "olymp" and left "wings" unmatched. Prefix matching already handles both.
+- **Tradeoffs:**
+  - Two more flag values. They're informational, not approx flags, so no price display changes.
+  - "Injured Griddy" (Custom, C$ 0) is a different item from the old "Griddy" entry. "Griddy" stays `name_unverified` until someone sees its card.
+  - The "la" search covered one player's inventory, so "no item called LA" is very likely but not proven.
+
+## 30. Importer: `--remove-missing` deletes without resetting price history
+*Needed to delete "LA" from production (#29)*
+
+- **Decision:** a new `--remove-missing` flag deletes items that aren't in the file and keeps every `seed_values` row. `--replace` is unchanged: it deletes AND resets the history, for a change of value scale only (#19).
+- **Alternatives:**
+  - `--replace` again
+  - deleting "LA" by hand in SQL
+  - leaving it in the database, inactive
+- **Why:**
+  - `--replace` would throw away the RAP history that the append-only table exists to keep, just to delete one item.
+  - Hand SQL skips the dry run and the review.
+  - The flag reuses `importItems`' existing `removeMissing` option, so the change is two lines.
+- **Tradeoffs:** one more flag to learn. The usage text says which one wipes history.
+
+## 31. Parser: a longer prefix match beats a shorter exact name
+*Found by the December catalog: there's now an item called just "Black"*
+
+- **Decision:** exact names still go first (#21), with one exception. If a longer run of words starting at the same place is a **prefix-level** match (every word starts a word of an item), the longer phrase wins. "black messy" now asks Black Messy Wavy / Black Messy Locs / Messy Style In Black. Before, it matched "Black" and left "messy" unmatched. Typo-level matches never beat an exact name.
+- **Alternatives:**
+  - dropping or renaming the item "Black"
+  - a stop-list of one-word names
+  - fuzzy before exact
+- **Why:**
+  - "Black" is a real item (a Ruby by est510, C$ 129K), so dropping it would be wrong.
+  - A stop-list needs upkeep every time a one-word item appears (Dreams, Beggin, Boneless are new too).
+  - Fuzzy-first would break "Half And Half Football".
+  - The rule only fires when the longer phrase fits real items, so a post that says "black" alone still gets the item Black.
+- **Tradeoffs:** an extra fuzzy pass after each exact match. That's a few hundred comparisons per post, which isn't noticeable.

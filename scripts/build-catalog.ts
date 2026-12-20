@@ -8,6 +8,7 @@ import { csvToRecords } from "../src/lib/csv";
 import {
   buildCatalog,
   fitScaleRatio,
+  noPriceMarkerFlag,
   parseRap,
   toCsv,
   type CatalogRow,
@@ -26,6 +27,7 @@ function main() {
   const observations: RapObservation[] = read("nflu-rap-observations.csv").map((r, i) => {
     const rap = parseRap(r.rap);
     if (rap === undefined) problems.push(`observations line ${i + 2}: unreadable RAP "${r.rap}"`);
+    const marker = noPriceMarkerFlag(r.rap);
     return {
       name: r.name,
       rarity: r.rarity,
@@ -33,7 +35,7 @@ function main() {
       rap: rap ?? null,
       source: r.source,
       observedAt: r.observed_at,
-      flags: list(r.flags),
+      flags: [...list(r.flags), ...(marker ? [marker] : [])],
     };
   });
 

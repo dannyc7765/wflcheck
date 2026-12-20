@@ -133,7 +133,10 @@ export type ParserIndex = ReturnType<typeof buildIndex>;
  * Prefix-level matches (every word starts a word of the name) beat typo matches;
  * if several items fit at that level, it's ambiguous and the user picks.
  */
-function fuzzyCandidates(index: ParserIndex, words: string[]): { kind: MatchKind; candidates: string[] } | null {
+function fuzzyCandidates(
+  index: ParserIndex,
+  words: string[],
+): { kind: MatchKind; candidates: string[]; level: "prefix" | "typo" } | null {
   const query = words.join(" ");
   const scored: { item: ParserItem; score: number }[] = [];
   for (const item of index.items) {
@@ -143,13 +146,13 @@ function fuzzyCandidates(index: ParserIndex, words: string[]): { kind: MatchKind
   scored.sort((a, b) => b.score - a.score || compareByValue(a.item, b.item));
 
   const prefix = scored.filter((s) => s.score >= 2).map((s) => s.item.slug);
-  if (prefix.length === 1) return { kind: "prefix", candidates: prefix };
-  if (prefix.length > 1) return { kind: "ambiguous", candidates: prefix.slice(0, MAX_CANDIDATES) };
+  if (prefix.length === 1) return { kind: "prefix", candidates: prefix, level: "prefix" };
+  if (prefix.length > 1) return { kind: "ambiguous", candidates: prefix.slice(0, MAX_CANDIDATES), level: "prefix" };
 
   const typo = scored.map((s) => s.item.slug);
-  if (typo.length === 1) return { kind: "typo", candidates: typo };
+  if (typo.length === 1) return { kind: "typo", candidates: typo, level: "typo" };
   // A few typo matches: ask. Many: the word is probably not an item at all ("good" ~ "gold").
-  if (typo.length > 1 && typo.length <= 3) return { kind: "ambiguous", candidates: typo };
+  if (typo.length > 1 && typo.length <= 3) return { kind: "ambiguous", candidates: typo, level: "typo" };
   return null;
 }
 
@@ -190,10 +193,20 @@ function scan(tokens: string[], index: ParserIndex): Element[] {
     while (end < tokens.length && tokens[end] !== "+" && end - i < MAX_WINDOW) end++;
 
     // 1. Exact names first, longest first: protects "Half And Half Football" from the "and" split.
+    //    Exception: a short exact name inside a longer phrase that prefix-matches other
+    //    items. There's an item called just "Black", but "black messy" means Black Messy
+    //    Wavy / Black Messy Locs (pick one), not "Black" plus a stray "messy".
     let matched = false;
     for (let j = end; j > i; j--) {
       const slugs = index.exact.get(tokens.slice(i, j).join(" "));
       if (slugs) {
+        const longer = longerPrefixMatch(index, tokens, i, j, end);
+        if (longer) {
+          out.push(longer.el);
+          i = longer.end;
+          matched = true;
+          break;
+        }
         const text = tokens.slice(i, j).join(" ");
         out.push(
           slugs.length === 1
@@ -236,6 +249,29 @@ function scan(tokens: string[], index: ParserIndex): Element[] {
     i++;
   }
   return out;
+}
+
+/**
+ * A prefix-level fuzzy match on a window longer than the exact match at [i, exactEnd),
+ * longest first. Typo-level matches never beat an exact name.
+ */
+function longerPrefixMatch(
+  index: ParserIndex,
+  tokens: string[],
+  i: number,
+  exactEnd: number,
+  end: number,
+): { el: Element; end: number } | null {
+  for (let k = end; k > exactEnd; k--) {
+    const words = tokens.slice(i, k);
+    if (!isMatchableWindow(index, words)) continue;
+    const found = fuzzyCandidates(index, words);
+    if (found?.level !== "prefix") continue;
+    const one = found.kind !== "ambiguous";
+    const text = words.join(" ");
+    return { el: { t: "item", text, kind: found.kind, slug: one ? found.candidates[0] : null, candidates: found.candidates }, end: k };
+  }
+  return null;
 }
 
 /** Ranked suggestions for an unmatched phrase: the best fuzzy hits for any of its words. */

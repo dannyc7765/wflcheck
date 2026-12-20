@@ -23,6 +23,19 @@ export function rapFlags(rap: number | null): string[] {
   return [];
 }
 
+/**
+ * Which "no price" marker a card showed, kept as a flag because the game shows
+ * two: "--" and "C$ 0". Both mean no recorded sales; we don't yet know if they
+ * differ (e.g. never sold vs. sold long ago), so the raw marker is preserved.
+ * A bare "0" comes from older transcriptions that didn't record the marker.
+ */
+export function noPriceMarkerFlag(raw: string): string | null {
+  const s = raw.trim();
+  if (s === "--") return "no_price_dash";
+  if (/^C\$\s*0$/i.test(s)) return "no_price_zero";
+  return null;
+}
+
 export type RapObservation = {
   name: string;
   rarity: string;

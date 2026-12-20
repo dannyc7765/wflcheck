@@ -1,31 +1,54 @@
 name,aliases,category,type,rarity,creator,rap_coins,rap_observed_at,rap_observations,rap_values_seen,community_value,community_range,community_sources,exist_count,sources,event,obtainable_until,drop_rate,flags
 1st Down Clear Out,,accessories,first down,Silver,,104786,2026-12-20,1,104786,,,0,,trade-window,,,,
+1st Down Cook,,other,,Amethyst,CloudburstOwner,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
+1st Down Stanky Scuba,,accessories,first down,Ruby,CloudburstOwner,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown
 1st Down You Stink,,accessories,first down,Amethyst,CloudburstOwner,1530000,2026-12-20,1,1530000,,,0,,community-inv,,,,rap_lowres
 2Bar Lite,,other,,Bronze,,9175,2026-12-20,1,9175,,,0,,trade-window,,,,type_unknown
+360 Waves Fade,,other,,Ruby,GENKROCO,106000,2026-12-20,1,106000,,,0,,inv-C,,,,type_unknown
 3Bar Lite,,other,,Silver,,6119,2026-12-20,1,6119,,,0,,trade-window,,,,type_unknown
 3Bar Open,,other,,Ruby,laurengif,177000,2026-12-20,1,177000,,,0,,inv-B,,,,type_unknown
 49ers McCaffrey Gloves,,accessories,gloves,Ruby,Mo,,,1,,,,0,,inv-A,,,,rap_unknown|type_from_name
+Acloudsuki Backplate,,accessories,backplate,Ruby,BaggedEntity,89096,2026-12-20,1,89096,,,0,,inv-D,,,,type_from_name
 Aesthetic Muscle Flexing Pose,,emotes,animation,Diamond,Milkytillys,3590000,2026-12-20,1,3590000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
+Alabama Tag Backplate,,accessories,backplate,Ruby,na2zy,138000,2026-12-20,1,138000,,,0,,inv-C,,,,type_from_name
+Angelic Hair,,hair,hair,Ruby,itsjtech,266000,2026-12-20,1,266000,,,0,,inv-C,,,,type_from_name
 Angelic Halo,,other,,Amethyst,itsjtech,1350000,2026-12-20,1,1350000,,,0,,community-inv,,,,rap_lowres|type_unknown
+Animated Delicacies Lava Gloves,,accessories,gloves,Ruby,jeremyranthony,176000,2026-12-20,1,176000,,,0,,inv-D,,,,type_from_name
 Animated Frost Visor,,visors,visor,Amethyst,,,,0,,,,0,,,Item Spinner,2027-01-03,5%,date_approx|rap_unknown|type_from_name
+Animated Lava Backplate,,accessories,backplate,Ruby,jeremyranthony,119000,2026-12-20,1,119000,,,0,,inv-D,,,,type_from_name
+Animated Red Flames Visor,,visors,visor,Amethyst,jeremyranthony,134000,2026-12-20,1,134000,,,0,,inv-D,,,,type_from_name
+Animated Sparkling Christmas Hat,,hats,hat,Amethyst,jeremyranthony,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Anime Delinquent Long Hair,,hair,hair,Silver,Xivaksa,6857,2026-12-20,1,6857,,,0,,inv-B,,,,
-Anime Psycho Face,,other,,Ruby,,124494,2026-12-20,1,124494,,,0,,trade-window,,,,type_unknown
+Anime Hips V2,,other,,Ruby,Roblox,147000,2026-12-20,1,147000,,,0,,inv-C,,,,type_unknown
+Anime Psycho Face,,other,,Ruby,SmoukiH,130000,2026-12-20,2,124494|130000,,,0,,trade-window|inv-C,,,,rap_conflict|type_unknown
 Anime Schoolboy Bottoms,,pants,pants,Gold,Roblox,153000,2026-12-20,1,153000,,,0,,inv-B,,,,type_from_name
 Anime Schoolboy Top,,accessories,top,Gold,Roblox,112000,2026-12-20,1,112000,,,0,,inv-B,,,,type_from_name
 Arm Brace Burnt Sienna,,accessories,band,Ruby,wowtrid,84967,2026-12-20,1,84967,,,0,,inv-B,,,,type_from_name
 Arm Brace Crimson,,accessories,band,Amethyst,wowtrid,175000,2026-12-20,1,175000,,,0,,inv-A,,,,type_from_name
+Arm Brace Deep Orange,,accessories,band,Ruby,wowtrid,126000,2026-12-20,1,126000,,,0,,inv-C,,,,type_from_name
+Ashigaru Helmet,,other,,Ruby,MrThorRBX,125000,2026-12-20,1,125000,,,0,,inv-C,,,,type_unknown
 Aura Farming,,other,,Diamond,CloudburstOwner,7240000,2026-12-20,1,7240000,,,0,,community-inv,,,,rap_lowres|type_unknown
+Aurora Borealis Animated Visor,,visors,visor,Amethyst,filiperamaz,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Aurora Snowboard,,other,,Amethyst,jeremyranthony,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
+Aurora Valkyrie,,hats,hat,Diamond,jeremyranthony,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown
 Autumn Scene Hair,,hair,hair,Diamond,Efren_Freeze,7750000,2026-12-20,1,7750000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Baby Dance,,emotes,animation,Silver,CloudburstOwner,30845,2026-12-20,1,30845,,,0,,inv-B,,,,type_from_name
-Backwards Trucker Black,,other,,Ruby,GENKNITE,124000,2026-12-20,1,124000,,,0,,inv-B,,,,type_unknown
+Backwards Trucker Black,,other,,Ruby,GENKNITE,124000,2026-12-20,3,124000,,,0,,inv-B|inv-C|inv-D,,,,type_unknown
 Bandage Face Paint,,other,,Silver,,12992,2026-12-20,1,12992,,,0,,trade-window,,,,type_unknown
 Bandaged Face Mask,,accessories,mask,Gold,Lugarciacas,105000,2026-12-20,1,105000,,,0,,inv-B,,,,type_from_name
+Barbed Wire Necklace,,accessories,neck,Ruby,pedgusto_a,177000,2026-12-20,1,177000,,,0,,inv-C,,,,type_from_name
 Basket Dunk,,other,,Diamond,,,,0,,,,0,,,Item Spinner,2027-01-03,1%,date_approx|rap_unknown|type_unknown
 Bat Attack,,accessories,football,Diamond,est510,1940000,2026-12-20,1,1940000,,,0,,community-inv,,,,rap_lowres|type_from_picture
 BCA Stripe Visor,,visors,visor,Ruby,est510,2050000,2026-12-20,1,2050000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Beach Towel,,accessories,towel,Silver,CaioAlbarnBR,11099,2026-12-20,2,11099,,,0,,inv-A|inv-B,,,,type_from_name
 Beaded Iron Bracelet,,accessories,band,Gold,JorgeLuz,133000,2026-12-20,1,133000,,,0,,inv-A,,,,type_from_name
+Bean Bag,,accessories,bag,Amethyst,CloudburstOwner,341000,2026-12-20,1,341000,,,0,,inv-C,,,,type_from_name
+Beggin,,other,,Ruby,CloudburstOwner,94829,2026-12-20,1,94829,,,0,,inv-C,,,,type_unknown
+Bench Press,,other,,Ruby,CloudburstOwner,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
 Best Mates,,other,,Silver,CloudburstOwner,10315,2026-12-20,2,10315,,,0,,trade-window|inv-B,,,,type_unknown
+Bicep Band Crimson,,other,,Ruby,wowtrid,74835,2026-12-20,1,74835,,,0,,inv-C,,,,type_unknown
+Bicep Band Navy Blue,,other,,Ruby,wowtrid,81994,2026-12-20,1,81994,,,0,,inv-C,,,,type_unknown
+Bicep Band Teal,,other,,Ruby,wowtrid,86967,2026-12-20,1,86967,,,0,,inv-C,,,,type_unknown
 Bills Backplate,,accessories,backplate,Gold,Roblox,89778,2026-12-20,1,89778,,,0,,inv-B,,,,type_from_name
 Bills Cap,,hats,hat,Gold,Roblox,37055,2026-12-20,1,37055,,,0,,inv-B,,,,type_from_name
 Bills Chain,,accessories,neck,Gold,Roblox,121000,2026-12-20,1,121000,,,0,,inv-B,,,,type_from_name
@@ -44,105 +67,166 @@ Bills Visor,,visors,visor,Gold,Roblox,66174,2026-12-20,1,66174,,,0,,inv-B,,,,typ
 Billy Bounce,,other,,Silver,,14943,2026-12-20,1,14943,,,0,,trade-window,,,,type_unknown
 Bioharzard Tribal White Sweatpants,,pants,pants,Gold,augusto_om,1710000,2026-12-20,1,1710000,,,0,,community-inv,,,,name_unsure|rap_lowres|type_from_name
 Bird Is The Word,,other,,Amethyst,Steven_Spectacle,3070000,2026-12-20,1,3070000,6,5-7,1,,community-inv|discord,,,,rap_lowres|type_unknown
+Black,,other,,Ruby,est510,129000,2026-12-20,2,129000,,,0,,inv-C|inv-D,,,,type_unknown
 Black & Silver Studded Punk Shades,,accessories,glasses,Bronze,Junozy,,,3,,,,0,,trade-window|inv-A|inv-B,,,,rap_unknown|type_from_name
 Black Baseball Hat,,hats,hat,Bronze,Builder_Boy,2024,2026-12-20,2,2024,,,0,,trade-window|inv-B,,,,type_from_name
 Black Bitten Pants,,pants,pants,Amethyst,pedgusto_a,1920000,2026-12-20,1,1920000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
 Black Camo Mid Cut Sock,,accessories,socks,Gold,wowtrid,206000,2026-12-20,1,206000,,,0,,inv-B,,,,type_from_name
 Black Cross Ushanka V2,,hats,hat,Ruby,pluto,3480000,2026-12-20,1,3480000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
+Black Curly Afro,,other,,Ruby,HYPSAL,144000,2026-12-20,1,144000,,,0,,inv-C,,,,type_unknown
 Black Dreadlocks V2,,hair,hair,Ruby,c3's ugc,248000,2026-12-20,1,248000,,,0,,inv-B,,,,type_from_name
+Black Duffel Bag,,accessories,bag,Gold,DieSoft,82296,2026-12-20,1,82296,,,0,,inv-D,,,,type_from_name
 Black Flower Tracksuit Pants,,pants,pants,Ruby,filiperamaz,1160000,2026-12-20,1,1160000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
+Black Full Face Bandage,,other,,Ruby,MrThorRBX,133000,2026-12-20,1,133000,,,0,,inv-C,,,,type_unknown
 Black Gas Mask,,accessories,mask,Ruby,JohnDrinkin,5880000,2026-12-20,1,5880000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
+Black Glossy Luxury Jacket,,accessories,top,Ruby,filiperamaz,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Black Goatee,,hair,facial hair,Silver,2Trendy Store,10024,2026-12-20,1,10024,,,0,,inv-B,,,,type_from_name
 Black Goggles,black goggle,goggles,goggles,Diamond,Builder_Boy,1260000,2026-12-20,1,1260000,,,0,,community-inv,,,,rap_lowres|type_from_name
+Black Hole Endzone Effect,,accessories,endzone effect,Diamond,itsjtech,621000,2026-12-20,2,621000|628000,,,0,,inv-C|inv-D,,,,rap_conflict|type_from_name
 Black Laid-Back Cap,,hats,hat,Silver,GENKROCO,4438,2026-12-20,1,4438,,,0,,inv-B,,,,type_from_name
 Black Lanyard,,accessories,neck,Silver,GENKROCO,11822,2026-12-20,2,11822,,,0,,trade-window|inv-B,,,,type_from_name
 Black Low Cut Sock,,accessories,socks,Bronze,wowtrid,10730,2026-12-20,1,10730,,,0,,inv-B,,,,type_from_name
-Black Low Top F4 Camo,,other,,Silver,FINLEY4K,10923,2026-12-20,1,10923,,,0,,inv-B,,,,type_unknown
+Black Low Top F4 Camo,,cleats,cleats,Silver,FINLEY4K,10923,2026-12-20,2,10923,,,0,,inv-B|inv-D,,,,
 Black Messenger Bag,,accessories,bag,Gold,WhoToTrus,210000,2026-12-20,1,210000,,,0,,inv-A,,,,type_from_name
+Black Messy Locs,,hair,hair,Ruby,plutÎ¿,152000,2026-12-20,1,152000,,,0,,inv-D,,,,creator_unsure|type_from_name
 Black Messy Wavy,,other,,Silver,Homemade_Meal,7838,2026-12-20,2,7838,,,0,,trade-window|inv-B,,,,type_unknown
-Black Neckbeard,,hair,facial hair,Silver,TheShipArchitect,15000,2026-12-20,1,15000,,,0,,inv-B,,,,type_from_name
+Black Neckbeard,,hair,facial hair,Silver,TheShipArchitect,15000,2026-12-20,2,15000,,,0,,inv-B|inv-D,,,,type_from_name
+Black Ninja Headband,,hats,hat,Ruby,Roblox,128000,2026-12-20,1,128000,,,0,,inv-C,,,,
 Black Portable Headphones,,accessories,headphones,Silver,,4492,2026-12-20,1,4492,,,0,,trade-window,,,,type_from_name
+Black Rimless Glasses,,accessories,glasses,Amethyst,DieSoft,112000,2026-12-20,1,112000,,,0,,inv-C,,,,type_from_name
 Black Sideburns,,hair,facial hair,Silver,Dj's NightClub,12556,2026-12-20,1,12556,,,0,,inv-B,,,,type_from_name
 Black Simple Backpack,,accessories,bag,Gold,GENKROCO,106000,2026-12-20,1,106000,,,0,,inv-B,,,,type_from_name
-Black Simple Mustache,,hair,facial hair,Silver,2Trendy Store,8217,2026-12-20,1,8217,,,0,,inv-B,,,,type_from_name
-Black Slides,,other,,Ruby,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_unknown
+Black Simple Mustache,,hair,facial hair,Silver,2Trendy Store,8217,2026-12-20,2,8217,,,0,,inv-B|inv-D,,,,type_from_name
+Black Skull Cleats,,cleats,cleats,Ruby,itsjtech,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Black Skull Gloves,,accessories,gloves,Ruby,David_lic,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Black Skull Mask,,accessories,mask,Ruby,David_lic,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Black Skull Pants,,pants,pants,Ruby,David_lic,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Black Skull Winter Jacket,,accessories,top,Ruby,David_lic,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Black Slides,,other,,Ruby,Haunt3r_66,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_unknown
 Black Sparkle,,accessories,football,Amethyst,est510,6640000,2026-12-20,1,6640000,,,0,,community-inv,,,,rap_lowres|type_from_picture
 Black Star Backpack,,accessories,bag,Gold,WhoseTrade,65555,2026-12-20,1,65555,,,0,,inv-B,,,,type_from_name
+Black Super Beanie,,hats,hat,Gold,IDontHaveAUse,117000,2026-12-20,1,117000,,,0,,inv-D,,,,type_from_name
+Black Techwear,,other,,Ruby,Zealocity,68684,2026-12-20,1,68684,,,0,,inv-C,,,,type_unknown
+Black Toque,,hats,hat,Silver,GENKROCO,4767,2026-12-20,1,4767,,,0,,inv-D,,,,type_from_name
 Black Towel,,accessories,towel,Ruby,TheDimer,5720000,2026-12-20,1,5720000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
+Black Wallet Chain,,accessories,neck,Ruby,Builder_Boy,114000,2026-12-20,2,114000,,,0,,inv-C|inv-D,,,,type_from_name
+Blackbeard's Eyepatch,,other,,Ruby,Xivaksa,72206,2026-12-20,1,72206,,,0,,inv-C,,,,type_unknown
 Blackvalk,black valk,other,,Diamond,Roblox,1510000,2026-12-20,1,1510000,,,0,,community-inv,,,,merge_unsure|name_unsure|rap_lowres|type_unknown
+Blind Fold In Black,,other,,Ruby,MrThorRBX,156000,2026-12-20,1,156000,,,0,,inv-C,,,,type_unknown
 Bling Shades,,accessories,glasses,Ruby,Roblox,813000,2026-12-20,1,813000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Blonde Charmer,,other,,Bronze,Roblox,4710,2026-12-20,2,4710,,,0,,inv-A|inv-B,,,,type_unknown
 Blonde Dreadlocks,,hair,hair,Ruby,c3's ugc,215000,2026-12-20,1,215000,,,0,,inv-B,,,,type_from_name
+Blonde Dyed Dreads,,hair,hair,Ruby,morphist4u,148000,2026-12-20,1,148000,,,0,,inv-C,,,,type_from_name
+Blonde Medium Dreadlocks,,hair,hair,Ruby,GENKROCO,114000,2026-12-20,1,114000,,,0,,inv-C,,,,type_from_name
 Blue & Red Viper,,other,,Ruby,WhoseTrade,1980000,2026-12-20,1,1980000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_unknown
+Blue Canvas Backpack,,accessories,bag,Ruby,GENK,97862,2026-12-20,1,97862,,,0,,inv-C,,,,type_from_name
 Blue Clockworks,,other,,Amethyst,Roblox,2350000,2026-12-20,1,2350000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Blue Cloudburst Roadtrip,,other,,Silver,wowtrid,18721,2026-12-20,2,18721,,,0,,inv-A|inv-B,,,,type_unknown
 Blue Designer Viper,,other,,Amethyst,WhoseTrade,2300000,2026-12-20,1,2300000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_unknown
+Blue Flame Full Sleeve,,accessories,sleeve,Ruby,laurengif,113000,2026-12-20,1,113000,,,0,,inv-D,,,,type_from_name
 Blue Flame Lanyard,,accessories,neck,Silver,GENKROCO,12219,2026-12-20,1,12219,,,0,,inv-B,,,,type_from_name
+Blue Forest Mid Socks,,accessories,socks,Ruby,wowtrid,96432,2026-12-20,1,96432,,,0,,inv-C,,,,type_from_name
 Blue Green Evo,,other,,Amethyst,est510,1670000,2026-12-20,1,1670000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Blue Low Top F4 Paisley,,other,,Silver,FINLEY4K,11160,2026-12-20,1,11160,,,0,,inv-B,,,,type_unknown
 Blue Low Top Meta Snakeskins,,other,,Bronze,est510,5136,2026-12-20,1,5136,,,0,,inv-B,,,,type_unknown
+Blue Messy Locs,,hair,hair,Ruby,plutÎ¿,119000,2026-12-20,1,119000,,,0,,inv-C,,,,creator_unsure|type_from_name
 Blue Mid Sock,,accessories,socks,Silver,wowtrid,16928,2026-12-20,2,16928,,,0,,inv-A|inv-B,,,,type_from_name
 Blue Sky Forearm Sleeve,,accessories,sleeve,Silver,wowtrid,44366,2026-12-20,1,44366,,,0,,inv-B,,,,type_from_name
+Blue Sky Max Cleats,,cleats,cleats,Ruby,Haunt3r_66,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Blue Swim Trunks,,pants,pants,Ruby,Builder_Boy,1780000,2026-12-20,1,1780000,,,0,,community-inv,,,,rap_lowres|type_from_name
+Blue Tactical Sunglasses,,other,,Gold,WhoseTrade,201000,2026-12-20,1,201000,,,0,,inv-D,,,,type_unknown
+Blue Tied Hoodie,,accessories,top,Ruby,GENK,118000,2026-12-20,1,118000,,,0,,inv-C,,,,type_from_name
 Blue Tipped Dreads,,hair,hair,Gold,Camitrujillogg,92030,2026-12-20,1,92030,,,0,,inv-A,,,,type_from_name
+Blue Viper,,other,,Ruby,WhoseTrade,81378,2026-12-20,1,81378,,,0,,inv-C,,,,type_unknown
 Blue Void Holo Scythe,,other,,Diamond,Efren_Freeze,5010000,2026-12-20,1,5010000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Blue Whisp Trail,,trails,football trail,Diamond,KonnoSensei,1620000,2026-12-20,1,1620000,,,0,,community-inv,,,,rap_lowres|type_from_name
-Borealis Endzone Effect,,accessories,endzone effect,Diamond,,,,0,,,,0,,,Season 3 Plus,,,rap_unknown|type_from_name
+Boneless,,other,,Ruby,CloudburstOwner,88353,2026-12-20,1,88353,,,0,,inv-C,,,,type_unknown
+Borealis Endzone Effect,,accessories,endzone effect,Diamond,itsjtech,,,1,,,,0,,inv-C,Season 3 Plus,,,no_price_dash|rap_unknown|type_from_name
+Borealis Gravity Beanie,,hats,hat,Ruby,jeremyranthony,279000,2026-12-20,1,279000,,,0,,inv-C,,,,type_from_name
+Borealis Trail,,trails,football trail,Diamond,KonnoSensei,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Breather Facemask,,other,,Diamond,jeremyranthony,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
 Bright White Tactical Vest,bright white tac,accessories,top,Ruby,Foxtrot Arms,5340000,2026-12-20,1,5340000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Bronze Socks,,accessories,socks,Bronze,,33543,2026-12-20,1,33543,,,0,,trade-window,,,,type_from_name
 Brown Sleepy Hair,,hair,hair,Silver,Rush_X,4714,2026-12-20,1,4714,,,0,,inv-B,,,,type_from_name
+Build A Snowman,,other,,Diamond,CloudburstOwner,425000,2026-12-20,1,425000,,,0,,inv-C,,,,type_unknown
 Bully Maguire,,other,,Amethyst,CloudburstOwner,219000,2026-12-20,1,219000,,,0,,inv-A,,,,type_unknown
 Burlap Boogeyman Bottoms,,pants,pants,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
-Burlap Boogeyman Mask,,accessories,mask,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
-Burlap Boogeyman Top,,accessories,top,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Burlap Boogeyman Mask,,accessories,mask,Amethyst,Efren_Freeze,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_from_name
+Burlap Boogeyman Top,,accessories,top,Amethyst,Efren_Freeze,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_from_name
 Bursting Hearts,,accessories,football,Ruby,Khankord,2320000,2026-12-20,1,2320000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_picture
 Buss Down,,other,,Silver,,11208,2026-12-20,1,11208,,,0,,trade-window,,,,type_unknown
 Butter Fingers,,other,,Ruby,jeremyranthony,2870000,2026-12-20,1,2870000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_unknown
 Can't Believe It,,other,,Gold,pedroverri,,,1,,,,0,,inv-B,,,,rap_unknown|type_unknown
-Candy Cane Buzz Cut,,hair,hair,Ruby,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Candy Afro,,other,,Amethyst,smith_voldex,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
+Candy Cane Buzz Cut,,hair,hair,Ruby,jeremyranthony,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_from_name
 Candy Cane Horns,,other,,Silver,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_unknown
 Candycane Visor,,visors,visor,Gold,laurengif,,,1,,,,0,,inv-A,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Canvas Backpack,,accessories,bag,Ruby,GENK,82791,2026-12-20,1,82791,,,0,,inv-C,,,,type_from_name
 Caramelldansen,,other,,Silver,CloudburstOwner,16917,2026-12-20,1,16917,,,0,,inv-B,,,,type_unknown
 Cat Headphones,,accessories,headphones,Gold,Rickyalva1,155000,2026-12-20,1,155000,,,0,,inv-B,,,,type_from_name
+Celebration Visor,,visors,visor,Ruby,laurengif,59148,2026-12-20,1,59148,,,0,,inv-C,,,,type_from_name
 Chaser Goopie,goopie,other,,Diamond,CloudburstOwner,7280000,2026-12-20,1,7280000,3,3,1,,community-inv|discord,,,,merge_unsure|rap_lowres|type_unknown
-Chris Kringle Cleats,,cleats,cleats,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Chris Kringle Cleats,,cleats,cleats,Amethyst,Haunt3r_66,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_from_name
 Christmas Blitz Vest,,accessories,top,Diamond,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Christmas Fedora,,hats,hat,Ruby,Smith_voldex,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Christmas Jerk,,emotes,animation,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown
 Christmas Keffiyeh,,accessories,scarf,Silver,jeremyranthony,,,1,,,,0,,inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
-Christmas Lights Green Football,,accessories,football,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Christmas Lights Gloves,,accessories,gloves,Amethyst,Haunt3r_66,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Christmas Lights Green Football,,accessories,football,Amethyst,jeremyranthony,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_from_name
 Christmas Lights Pijamas,,pants,pants,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Christmas Lights Shell,,other,,Diamond,laurengif,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
+Christmas Pajama Pants,,pants,pants,Ruby,filiperamaz,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Christmas Patchwork Quilt Sleeve,,accessories,sleeve,Gold,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Christmas Ski Mask,,accessories,mask,Ruby,Roblox,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Christmas Sled Tradebooth,,accessories,tradebooth,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown
 Christmas Tip Scene Hair,,hair,hair,Diamond,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Christmas Tree Hat,,hats,hat,Gold,jeremyranthony,,,1,,,,0,,inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Christmas Vibes Trail,,trails,football trail,Ruby,KonnoSensei,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Christmas Village Endzone Effect,,accessories,endzone effect,Diamond,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
-Christmas Wiggle,,other,,Ruby,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_unknown
-Christmas Winter Shivers,,other,,Ruby,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_unknown
+Christmas Wiggle,,other,,Ruby,Roblox,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_unknown
+Christmas Winter Shivers,,other,,Ruby,Roblox,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_unknown
 Classic Rapper,,other,,Diamond,CloudburstOwner,,,1,,,,0,,inv-A,,,,rap_unknown|type_unknown
 Classic Rapper Cap,,hats,hat,Amethyst,Roblox,159000,2026-12-20,1,159000,,,0,,inv-A,,,,type_from_name
 Clockworks Pink Headphones,,accessories,headphones,Amethyst,Roblox,1250000,2026-12-20,1,1250000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Clockworks Pink Shades,,accessories,glasses,Amethyst,Roblox,930000,2026-12-20,1,930000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Clockworks Red Shades,,accessories,glasses,Amethyst,Roblox,5130000,2026-12-20,1,5130000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Clown Behavior Visor,,visors,visor,Ruby,laurengif,121000,2026-12-20,1,121000,,,0,,inv-A,,,,type_from_name
+Coal Football,,accessories,football,Ruby,filiperamaz,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown
 Coffee Brown Vintage Bag,,accessories,bag,Gold,LadyFesti,155000,2026-12-20,1,155000,,,0,,inv-B,,,,type_from_name
+Cold Beam Trail,,trails,football trail,Ruby,KonnoSensei,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Cold Blooded Backplate,,accessories,backplate,Amethyst,filiperamaz,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Commanders Tactical Vest,,accessories,top,Diamond,Efren_Freeze,950000,2026-12-20,1,950000,,,0,,community-inv,,,,rap_lowres|type_from_name
+Cookies And Cream Bitten Backplate,,accessories,backplate,Ruby,filiperamaz,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Cookies And Cream Cleats,,cleats,cleats,Diamond,Haunt3r_66,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Cookies And Cream Gloves,,accessories,gloves,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Cookies And Cream Mouth Protector,,accessories,mouthpiece,Gold,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Cookies And Cream Strikers,,cleats,cleats,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Cool Winter Beanie In White,,hats,hat,Silver,MrThorRBX,4380,2026-12-20,1,4380,,,0,,inv-B,,,,type_from_name
+Cool Winter Visor,,visors,visor,Ruby,laurengif,107000,2026-12-20,1,107000,,,0,,inv-C,,,,type_from_name
+Cowboy Icy Hat,,hats,hat,Amethyst,Smith_voldex,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Cowprint Football,,accessories,football,Amethyst,BrunoL,,,1,,,,0,,inv-A,,,,rap_unknown|type_from_name
-Cracked Black Ice Visor,,visors,visor,Silver,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
-Crinkle Camo Blue Mouthpiece,,accessories,mouthpiece,Ruby,BaggedEntity,85909,2026-12-20,1,85909,,,0,,inv-B,,,,type_from_name
+Cracked Black Ice Visor,,visors,visor,Silver,Burbujita,,,1,,,,0,,inv-D,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_from_name
+Cracked Sand Football,,accessories,football,Ruby,David_lic,137000,2026-12-20,1,137000,,,0,,inv-C,,,,type_from_name
+Crinkle Camo Blue Mouthpiece,,accessories,mouthpiece,Ruby,BaggedEntity,85909,2026-12-20,2,85909,,,0,,inv-B|inv-C,,,,type_from_name
+Crinkle Camo Orange Mouthpiece,,accessories,mouthpiece,Ruby,BaggedEntity,127000,2026-12-20,1,127000,,,0,,inv-C,,,,type_from_name
+Cross Pendant Diamonds,,other,,Ruby,GENK,72971,2026-12-20,1,72971,,,0,,inv-C,,,,type_unknown
+Cursed Fiend Sleeve,,accessories,sleeve,Ruby,David_lic,60459,2026-12-20,1,60459,,,0,,inv-C,,,,type_from_name
 Cute Y2K Blue Beanie,,hats,hat,Amethyst,SHOP ROCKSTAR,6450000,2026-12-20,1,6450000,,,0,,community-inv,,,,rap_lowres|type_from_name
 CW Ultimate Amethyst Craving,,other,,Amethyst,Roblox,4320000,2026-12-20,1,4320000,,,0,,community-inv,,,,name_unsure|rap_lowres|type_unknown
 Cyan Sparkles,,other,,Amethyst,KonnoSensei,1280000,2026-12-20,1,1280000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Dance Chaser Speed,,emotes,animation,Diamond,CloudburstOwner,5920000,2026-12-20,1,5920000,,,0,,community-inv,,,,rap_lowres|type_from_name
+Dark Age Ninja Hood,,other,,Ruby,Roblox,136000,2026-12-20,1,136000,,,0,,inv-C,,,,type_unknown
 Dark Blue Commando,,other,,Amethyst,,,,0,,,,0,,,Item Spinner,2027-01-03,5%,date_approx|rap_unknown|type_unknown
 Dark Green Evo Trail,,trails,football trail,Diamond,KonnoSensei,1020000,2026-12-20,1,1020000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Dark Grey High Cut Sock,,accessories,socks,Bronze,wowtrid,5708,2026-12-20,1,5708,,,0,,inv-B,,,,type_from_name
+Dark Shield Sunglasses,,accessories,head accessory,Ruby,GENKROCO,120000,2026-12-20,1,120000,,,0,,inv-C,,,,
+Dark Thunderbolt,,other,,Diamond,itsjtech,933000,2026-12-20,1,933000,,,0,,inv-C,,,,type_unknown
+Deadpan OK Emoji,,emotes,emoji,Ruby,itsjtech,50170,2026-12-20,1,50170,,,0,,inv-C,,,,type_from_name
 Default Cheer,,other,,Bronze,Roblox,,,2,,,,0,,trade-window|inv-B,,,,rap_unknown|type_unknown
+Delicacies Lava Sleeve,,accessories,sleeve,Gold,jeremyranthony,125000,2026-12-20,1,125000,,,0,,inv-D,,,,type_from_name
 Delicacies Low Cut White & Black,,other,,Bronze,ironkinkajou,10435,2026-12-20,1,10435,,,0,,inv-B,,,,type_unknown
 Delicacies Low Cut White & Orange,,other,,Bronze,ironkinkajou,7519,2026-12-20,1,7519,,,0,,inv-B,,,,type_unknown
+Delicacies LT Boost Purple,,other,,Ruby,ironkinkajou,86853,2026-12-20,1,86853,,,0,,inv-C,,,,type_unknown
 Delicacies Mid Cut OG Cyan,,other,,Bronze,ironkinkajou,6759,2026-12-20,1,6759,,,0,,inv-B,,,,type_unknown
 Delicacies Mid Cut OG Red,,other,,Bronze,ironkinkajou,2927,2026-12-20,1,2927,,,0,,inv-B,,,,type_unknown
 Delicacies V.III LT Cosmic Galaxy,,other,,Amethyst,jeremyranthony,1800000,2026-12-20,1,1800000,,,0,,community-inv,,,,name_unsure|rap_lowres|type_unknown
@@ -153,36 +237,53 @@ Delicacies V.VI LT Cyan,,other,,Silver,ironkinkajou,8853,2026-12-20,1,8853,,,0,,
 Delicacies V.VI LT Orange,,other,,Gold,ironkinkajou,49716,2026-12-20,1,49716,,,0,,inv-B,,,,type_unknown
 Delicacies V.VI LT Red,,other,,Gold,ironkinkajou,47198,2026-12-20,1,47198,,,0,,inv-B,,,,type_unknown
 Delicacies V.VII LT Cosmos,,other,,Diamond,ironkinkajou,1050000,2026-12-20,1,1050000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_unknown
+Demon Box,,other,,Ruby,Lugarciacas,103000,2026-12-20,1,103000,,,0,,inv-C,,,,type_unknown
+Demon Warrior's White Mantle,,other,,Amethyst,Efren_Freeze,185000,2026-12-20,1,185000,,,0,,inv-C,,,,type_unknown
+Denim Stylish Hat,,hats,hat,Ruby,Builder_Boy,125000,2026-12-20,1,125000,,,0,,inv-C,,,,type_from_name
 Desert Rebel Vest,,accessories,top,,,,,0,,,,0,,,,,,name_unverified|rap_unknown|rarity_unknown|type_from_name
+Diamond Golden Sunglasses,,other,,Custom,Efren_Freeze,,,1,,,,0,,inv-D,,,,no_price_zero|rap_unknown|type_unknown
 Diamond Luxury Round Watch,,accessories,band,Gold,Roblox,103000,2026-12-20,2,103000,,,0,,inv-A|inv-B,,,,type_from_name
 Diamond Shiny Bottoms,,pants,pants,Custom,Efren_Freeze,350000,2026-12-20,1,350000,,,0,,community-inv,,,,rarity_unsure|type_from_name
 Diamond Vest,,accessories,top,Custom,Efren_Freeze,825000,2026-12-20,1,825000,,,0,,community-inv,,,,rarity_unsure|type_from_name
+Die Lit,,other,,Ruby,Roblox,104000,2026-12-20,1,104000,,,0,,inv-C,,,,type_unknown
+Digital Camo Backplate,,accessories,backplate,Ruby,laurengif,83110,2026-12-20,1,83110,,,0,,inv-D,,,,type_from_name
+Dino Scale Backplate,,accessories,backplate,Ruby,Laurengif,71867,2026-12-20,1,71867,,,0,,inv-C,,,,type_from_name
 Don't Care Skateboard,dontcare skate|dont care skate|dont care skateboard,accessories,board,Ruby,Injanity,2130000,2026-12-20,1,2130000,3,3,1,,community-inv|discord,,,,creator_unsure|rap_lowres|type_from_name
 Dragon Power,,other,,Ruby,KonnoSensei,111000,2026-12-20,1,111000,,,0,,inv-B,,,,type_unknown
-Dreams,,other,,Ruby,CloudburstOwner,102000,2026-12-20,1,102000,,,0,,inv-A,,,,type_unknown
+Dreams,,other,,Ruby,CloudburstOwner,102000,2026-12-20,2,102000,,,0,,inv-A|inv-C,,,,type_unknown
 Drip Walk,,other,,,,,,0,,,,0,1041,,,,,exist_count_unsure|name_unverified|rap_unknown|rarity_unknown|type_unknown
 Duck Floaty,,other,,,,,,0,,,,0,,,,,,name_unverified|rap_unknown|rarity_unknown|type_unknown
-Eat Cake Backplate,,accessories,backplate,Gold,laurengif,89820,2026-12-20,1,89820,,,0,,inv-B,,,,type_from_name
-Ecto Boogeyman Bottoms,,pants,pants,Diamond,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Eagles Acoustic Guitar,,other,,Ruby,Haunt3r_66,88120,2026-12-20,1,88120,,,0,,inv-C,,,,type_unknown
+Eagles Champions Belt,,other,,Ruby,Roblox,83028,2026-12-20,1,83028,,,0,,inv-C,,,,type_unknown
+Eagles Jacket,,accessories,top,Amethyst,Roblox,211000,2026-12-20,1,211000,,,0,,inv-C,,,,type_from_name
+Eagles Racer Costume Pants,,pants,pants,Amethyst,Crysthal_3D,,,1,,,,0,,inv-C,,,,no_price_zero|rap_unknown|type_from_name
+Eagles Winter Bomber,,other,,Diamond,Efren_Freeze,225000,2026-12-20,1,225000,,,0,,inv-C,,,,type_unknown
+Eat Cake Backplate,,accessories,backplate,Gold,laurengif,93927,2026-12-20,2,89820|93927,,,0,,inv-B|inv-D,,,,rap_conflict|type_from_name
+Ecto Boogeyman Bottoms,,pants,pants,Diamond,Efren_Freeze,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_from_name
 Ecto Boogeyman Mask,,accessories,mask,Diamond,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
-Ecto Boogeyman Top,,accessories,top,Diamond,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Ecto Boogeyman Top,,accessories,top,Diamond,Efren_Freeze,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_from_name
+Ectoplasm Cleats,,cleats,cleats,Amethyst,Efren_Freeze,,,1,,,,0,,inv-D,,,,no_price_zero|rap_unknown|type_from_name
 Effortless Aura Pose,,emotes,animation,Diamond,Roblox,2670000,2026-12-20,1,2670000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Emoji Shirt,,emotes,emoji,Gold,Roblox,125000,2026-12-20,1,125000,,,0,,inv-B,,,,type_from_name
 Entity 3's Krystal Gold,,other,,Gold,BaggedEntity,60809,2026-12-20,1,60809,,,0,,inv-B,,,,type_unknown
+Entity 4's Iseeghosts,,other,,Amethyst,BaggedEntity,200000,2026-12-20,1,200000,,,0,,inv-C,,,,type_unknown
 Entity Alabama Socks,,accessories,socks,Silver,BaggedEntity,4711,2026-12-20,1,4711,,,0,,inv-B,,,,type_from_name
+Entity Black Sock,,accessories,socks,Silver,BaggedEntity,6721,2026-12-20,1,6721,,,0,,inv-D,,,,type_from_name
 Entity Blue Glowing Skulls Gloves,,accessories,gloves,Gold,BaggedEntity,78100,2026-12-20,1,78100,,,0,,inv-B,,,,type_from_name
 Entity Blue Short Shirt Sleeve,,accessories,sleeve,Bronze,BaggedEntity,5352,2026-12-20,1,5352,,,0,,inv-B,,,,type_from_name
 Entity Bluebirds Socks,,accessories,socks,Silver,BaggedEntity,10709,2026-12-20,1,10709,,,0,,inv-B,,,,type_from_name
 Entity Caution Tape Backplate,,accessories,backplate,Ruby,BaggedEntity,1730000,2026-12-20,1,1730000,,,0,,community-inv,,,,rap_lowres|type_from_name
+Entity Elemental King Backplate,,accessories,backplate,Amethyst,BaggedEntity,97763,2026-12-20,1,97763,,,0,,inv-C,,,,type_from_name
 Entity Evo 2 Metallic Red,,other,,Gold,BaggedEntity,54633,2026-12-20,1,54633,,,0,,inv-B,,,,type_unknown
 Entity Evo 2 Neon Yellow Logo,,other,,Gold,BaggedEntity,55827,2026-12-20,1,55827,,,0,,inv-B,,,,type_unknown
 Entity Evo 3 Restricted,,other,,Ruby,BaggedEntity,2550000,2026-12-20,1,2550000,,,0,,community-inv,,,,name_unsure|rap_lowres|type_unknown
+Entity Flammable Forearm Sleeve,,accessories,sleeve,Ruby,BaggedEntity,72982,2026-12-20,1,72982,,,0,,inv-D,,,,type_from_name
 Entity Havoks Blackberry,,other,,Gold,BaggedEntity,,,1,,,,0,,community-inv,,,,quicksell_only|rap_unknown|type_unknown
 Entity Havoks Blue,,other,,Amethyst,BaggedEntity,,,1,,,,0,,community-inv,,,,quicksell_only|rap_unknown|type_unknown
 Entity Kobras Socks,,accessories,socks,Silver,BaggedEntity,9106,2026-12-20,1,9106,,,0,,inv-B,,,,type_from_name
 Entity LT Blueberry,,other,,Silver,BaggedEntity,9456,2026-12-20,1,9456,,,0,,inv-B,,,,type_unknown
 Entity LT Standard Blacks,,other,,Bronze,BaggedEntity,7955,2026-12-20,1,7955,,,0,,inv-B,,,,type_unknown
-Entity Moneybag Fullarm Sleeve,,accessories,sleeve,Amethyst,BaggedEntity,112000,2026-12-20,1,112000,,,0,,inv-A,,,,type_from_name
+Entity Moneybag Fullarm Sleeve,,accessories,sleeve,Amethyst,BaggedEntity,112000,2026-12-20,2,112000,,,0,,inv-A|inv-D,,,,type_from_name
 Entity Overdrives Red,,other,,Diamond,BaggedEntity,193000,2026-12-20,1,193000,,,0,,inv-A,,,,type_unknown
 Entity Paradise Backplate,,accessories,backplate,Diamond,BaggedEntity,707000,2026-12-20,1,707000,,,0,,community-inv,,,,name_unsure|rap_lowres|type_from_name
 Entity Purple Short Shirt Sleeve,,accessories,sleeve,Silver,BaggedEntity,7315,2026-12-20,1,7315,,,0,,inv-B,,,,type_from_name
@@ -198,11 +299,13 @@ Entity Sunshine Socks,,accessories,socks,Silver,BaggedEntity,7088,2026-12-20,1,7
 Entity Vector V2 Coping Liquid Gloves,,accessories,gloves,Ruby,BaggedEntity,1750000,2026-12-20,1,1750000,,,0,,community-inv,,,,name_unsure|rap_lowres|type_from_name
 Entity Vector V2 Too Cold Gloves,,accessories,gloves,Ruby,BaggedEntity,835000,2026-12-20,1,835000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Evil Bloc Boy,,other,,Diamond,KonnoSensei,7860000,2026-12-20,1,7860000,,,0,,community-inv,,,,type_unknown
+Evil Head Spin,,other,,Diamond,KonnoSensei,6680000,2026-12-20,1,6680000,,,0,,inv-C,,,,type_unknown
 Evil Santa Bottom,,pants,pants,Ruby,jeremyranthony,,,1,,,,0,,inv-A,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Evil Santa Glasses,,accessories,glasses,Gold,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Evil Santa Hat,,hats,hat,Ruby,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Evil Santa Head,,other,,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_unknown
 Evil Santa Top,,accessories,top,Ruby,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Evo3 Restricted Animated Backplate,,accessories,backplate,Ruby,jeremyranthony,123000,2026-12-20,1,123000,,,0,,inv-D,,,,type_from_name
 Expansion Visor,,visors,visor,Silver,est510,51627,2026-12-20,1,51627,,,0,,inv-B,,,,type_from_name
 F4 Cybernet Overtaken,,other,,Ruby,FINLEY4K,83826,2026-12-20,1,83826,,,0,,inv-B,,,,type_unknown
 F4 Double Threat Electric,,other,,Gold,FINLEY4K,49011,2026-12-20,1,49011,,,0,,inv-B,,,,type_unknown
@@ -215,8 +318,11 @@ F4 Low Top Twisted Devotion,,other,,Diamond,augusto_om,446000,2026-12-20,1,44600
 F4 Twisted Reality,,other,,,,,,0,,5,5,1,,discord,,,,name_unverified|rap_unknown|rarity_unknown|type_unknown
 Fading Dreadlocks,,hair,hair,Amethyst,c3's ugc,174000,2026-12-20,1,174000,,,0,,inv-A,,,,type_from_name
 Failed Wrapping Sleeve,,accessories,sleeve,Gold,filiperamaz,,,1,,,,0,,inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Festive Lights Evo Trail,,trails,football trail,Amethyst,KonnoSensei,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Fiery Urban Gas Mask,,accessories,mask,Diamond,Efren_Freeze,3350000,2026-12-20,1,3350000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Fiery Void Holo Scythe V2,,other,,Diamond,Efren_Freeze,7430000,2026-12-20,1,7430000,,,0,,community-inv,,,,rap_lowres|type_unknown
+Fire Flash Shades,,accessories,glasses,Ruby,Roblox,78480,2026-12-20,1,78480,,,0,,inv-D,,,,type_from_name
+Flaming Shades,,accessories,glasses,Gold,jeremyranthony,77342,2026-12-20,1,77342,,,0,,inv-D,,,,type_from_name
 Flannel Red Shirt,,accessories,top,Ruby,Efren_Freeze,5000000,2026-12-20,1,5000000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Flapper,,emotes,animation,Silver,CloudburstOwner,12307,2026-12-20,1,12307,,,0,,inv-B,,,,
 Floral Golden Bracelet,,accessories,band,Gold,Roblox,87437,2026-12-20,1,87437,,,0,,inv-B,,,,type_from_name
@@ -229,17 +335,27 @@ Free Flow,,other,,Gold,CloudburstOwner,110000,2026-12-20,1,110000,,,0,,inv-B,,,,
 Free Wilson,,other,,Diamond,CloudburstOwner,2580000,2026-12-20,1,2580000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Freestylin,,other,,Ruby,CloudburstOwner,77866,2026-12-20,1,77866,,,0,,inv-B,,,,type_unknown
 Freeze Burst,,other,,Diamond,,,,0,,,,0,,,Season 3 Plus,,,rap_unknown|type_unknown
+Frostbite Delicacies,,other,,Amethyst,Haunt3r_66,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
+Frosty Football,,accessories,football,Amethyst,Burbujita,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Frozen Hanging Mouthpiece,,accessories,mouthpiece,Amethyst,David_lic,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Frozen Scene Hair,,hair,hair,Amethyst,Efren_Freeze,377000,2026-12-20,1,377000,,,0,,inv-C,,,,type_from_name
+Frozen Zeus Thunderbolt,,other,,Diamond,Efren_Freeze,561000,2026-12-20,1,561000,,,0,,inv-C,,,,type_unknown
 Funfetti Swirl Trail,,trails,football trail,Diamond,Roblox,252000,2026-12-20,1,252000,,,0,,inv-A,,,,type_from_name
 Gap Lite,,other,,Silver,laurengif,10953,2026-12-20,2,10953,,,0,,trade-window|inv-B,,,,type_unknown
 Get Dunked On,,other,,Amethyst,Roblox,4770000,2026-12-20,1,4770000,7,6-8,1,,community-inv|discord,,,,rap_lowres|type_unknown
 Gift Of Touchdowns,,other,,Diamond,CloudburstOwner,6390000,2026-12-20,1,6390000,,,0,,community-inv,,,,rap_lowres|type_unknown
+Gift Stealer,,other,,Diamond,CloudburstOwner,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
 Ginger Bread House,,other,,Ruby,jeremyranthony,,,1,,,,0,,inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_unknown
 Ginger Messy Locs,,hair,hair,Ruby,pluto,126000,2026-12-20,1,126000,,,0,,inv-A,,,,creator_unsure|type_from_name
 Gingerbread Cookie Treat,,other,,Gold,laurengif,,,1,,,,0,,inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_unknown
 Giving The L,,emotes,animation,Diamond,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown
+Glowy Red Mouthpiece,,accessories,mouthpiece,Amethyst,David_lic,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Gold Sown Dragon Sleeve,,accessories,sleeve,Gold,burbujita,67461,2026-12-20,1,67461,,,0,,inv-B,,,,type_from_name
+Golden Gothic Necklace,,accessories,neck,Gold,Builder_Boy,59703,2026-12-20,1,59703,,,0,,inv-D,,,,type_from_name
 Golden Wallet Chain,,accessories,neck,Gold,Builder_Boy,68861,2026-12-20,1,68861,,,0,,inv-B,,,,type_from_name
+Good AF Backplate,,accessories,backplate,Ruby,laurengif,89823,2026-12-20,1,89823,,,0,,inv-D,,,,type_from_name
 Good Night,,other,,,,,,0,,6,6,1,,discord,,,,name_unverified|rap_unknown|rarity_unknown|type_unknown
+Gradient Laser,,other,,Amethyst,KonnoSensei,106000,2026-12-20,1,106000,,,0,,inv-D,,,,type_unknown
 Green Chunky Headphones,,accessories,headphones,Silver,GENKROCO,4605,2026-12-20,1,4605,,,0,,inv-B,,,,type_from_name
 Green Curly Hair,,hair,hair,Gold,DIDIgamedev,61466,2026-12-20,1,61466,,,0,,inv-B,,,,type_from_name
 Green Dreadlocks V2,,hair,hair,Ruby,c3's ugc,106000,2026-12-20,1,106000,,,0,,inv-B,,,,type_from_name
@@ -248,50 +364,71 @@ Green Void Holo Scythe V2,,other,,Diamond,Efren_Freeze,4400000,2026-12-20,1,4400
 Grey Evil,grey evil beanie|gray evil|gray evil beanie,hats,hat,Ruby,,4870000,2026-12-20,1,4870000,,,0,,community-inv,,,,name_partial|rap_lowres|type_from_old_list
 Griddy,griddy emote,emotes,animation,,,,,0,,,,0,,,,,,name_unverified|rap_unknown|rarity_unknown|type_from_old_list
 Grommet Belt 1.0,,other,,Ruby,morphist4u,80050,2026-12-20,1,80050,,,0,,inv-B,,,,type_unknown
+Guardian Cap V2 Shell,,hats,hat,Amethyst,laurengif,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Gynum Skippin,,other,,Amethyst,itsjtech,2850000,2026-12-20,1,2850000,,,0,,community-inv,,,,name_unsure|rap_lowres|type_unknown
 Hacky Sack,,other,,Diamond,Steven_Spectacle,6510000,2026-12-20,1,6510000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Half And Half Football,,accessories,football,Ruby,Bruno,113000,2026-12-20,1,113000,,,0,,inv-B,,,,type_from_name
 Head Dribble,,other,,Amethyst,CloudburstOwner,1980000,2026-12-20,1,1980000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Head Trick,,emotes,animation,Amethyst,Steven_Spectacle,3080000,2026-12-20,1,3080000,,,0,,community-inv,,,,rap_lowres|type_from_picture
+Heart Bleached Hair,,hair,hair,Amethyst,burbujita,93455,2026-12-20,1,93455,,,0,,inv-C,,,,type_from_name
 Hearts Visor,,visors,visor,Ruby,wowtrid,2440000,2026-12-20,1,2440000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
+Heisen Pants Black,,pants,pants,Ruby,Cloudburst Interactive,5000,2026-12-20,1,5000,,,0,,inv-D,,,,rap_low_for_rarity|type_from_name
 Heisen Pants Burb Plaid,,pants,pants,Gold,Cloudburst Interactive,500,2026-12-20,1,500,,,0,,inv-A,,,,rap_floor|type_from_name
 Heisen Pants Pure,,pants,pants,Bronze,Cloudburst Interactive,100,2026-12-20,1,100,,,0,,inv-B,,,,rap_tiny|type_from_name
 Heisen Sleeve Tyger,,accessories,sleeve,Diamond,Cloudburst Interactive,52788,2026-12-20,1,52788,,,0,,inv-A,,,,type_from_name
+Helicopter Mode,,other,,Diamond,CloudburstOwner,543000,2026-12-20,1,543000,,,0,,inv-C,,,,type_unknown
 Hello! Football Emoji,,emotes,emoji,Bronze,pedroverri,,,1,,,,0,,inv-B,,,,rap_unknown|type_from_name
+Hidden Village Vest,,accessories,top,Gold,augusto_om,133000,2026-12-20,1,133000,,,0,,inv-D,,,,type_from_name
 High Cut Sock Ice Sickle,ice sickle socks,accessories,socks,Silver,est510,27561,2026-12-20,1,27561,,,0,,inv-B,,,,merge_unsure|type_from_name
 Highlight Scene Hair,,hair,hair,Ruby,itsjtech,4010000,2026-12-20,1,4010000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
 Hittin Hoops,,other,,Ruby,Steven_Spectacle,4530000,2026-12-20,1,4530000,,,0,,community-inv,,,,rap_lowres|type_unknown
-Holiday Cookie Necklace,,accessories,neck,Silver,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Holiday Cookie Necklace,,accessories,neck,Silver,Roblox,,,1,,,,0,,inv-D,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_from_name
 Holiday Split Shades,,accessories,glasses,Silver,Roblox,,,2,,,,0,,inv-A|inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Holly Christmas Top Hat,,hats,hat,Silver,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Hologram Football,,accessories,football,Amethyst,Efren_Freeze,1280000,2026-12-20,1,1280000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Hotline Bling,,other,,Gold,CloudburstOwner,71279,2026-12-20,1,71279,,,0,,inv-B,,,,type_unknown
+HT Glacial Retros,,other,,Gold,laurengif,149000,2026-12-20,1,149000,,,0,,inv-D,,,,type_unknown
 Hunter Cleats,,cleats,cleats,Ruby,TheBrun,102000,2026-12-20,1,102000,,,0,,inv-A,,,,type_from_name
-Hyperglow Tactical Vest,hyper glow|hyperglow|hyper glow vest|hyperglow vest,accessories,top,Diamond,Efren_Freeze,3070000,2026-12-20,1,3070000,,,0,,community-inv,,,,rap_lowres|type_from_name
+Hyperglow Tactical Vest,hyper glow|hyperglow|hyper glow vest|hyperglow vest,accessories,top,Diamond,Efren_Freeze,3040000,2026-12-20,2,3040000|3070000,,,0,,community-inv|inv-C,,,,rap_conflict|type_from_name
 I Wanna Run Away,,other,,Diamond,Roblox,2450000,2026-12-20,1,2450000,,,0,,community-inv,,,,rap_lowres|type_unknown
 I'm Santa Now,im santa now,other,,,,,,0,,,,0,100,,,,,exist_count_unsure|name_unverified|rap_unknown|rarity_unknown|type_unknown
 Ice Cold Hoodie,,accessories,top,Ruby,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Ice Cold Pants,,pants,pants,Ruby,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Ice Crown,,other,,Diamond,dan_voldex,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
 Ice Cube Hanging Mouthguard,,accessories,mouthpiece,Ruby,laurengif,,,1,,,,0,,inv-A,,,,rap_unknown|type_from_name
+Ice Frost Hair,,hair,hair,Amethyst,Mo,291000,2026-12-20,1,291000,,,0,,inv-C,,,,type_from_name
+Iceberg Neon Cleats,,cleats,cleats,Amethyst,Haunt3r_66,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Iced Out Cuban Link Gold Chain,,accessories,neck,Ruby,viarrz,1570000,2026-12-20,1,1570000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
 Iced Out No Love Chain,,accessories,neck,Gold,Round 2 NYC,78940,2026-12-20,1,78940,,,0,,inv-B,,,,type_from_name
+Iced Out XO Necklace,,accessories,neck,Gold,KILLA.,76096,2026-12-20,1,76096,,,0,,inv-D,,,,type_from_name
+Icy Clock Works,,other,,Diamond,jeremyranthony,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
+Inferno Skeleton Bottoms,,pants,pants,Diamond,Efren_Freeze,,,1,,,,0,,inv-C,,,,no_price_zero|rap_unknown|type_from_name
 Infinite Basic Black & White Flare,,other,,Silver,Cloudburst Interactive,61786,2026-12-20,1,61786,,,0,,inv-B,,,,type_unknown
 Infinite Basic White & Purple Face,,other,,Gold,Cloudburst Interactive,1890000,2026-12-20,1,1890000,,,0,,community-inv,,,,name_unsure|rap_lowres|type_unknown
+Infinite Dfade Black Tech,,other,,Gold,Cloudburst Interactive,105000,2026-12-20,1,105000,,,0,,inv-D,,,,type_unknown
 Infinite Jacket Snowmen,,accessories,top,Gold,Cloudburst Interactive,500,2026-12-20,1,500,,,0,,inv-B,,,,rap_floor|type_from_name
 Infinity Palette Bandana,,other,,Gold,Cloudburst Interactive,500,2026-12-20,1,500,,,0,,inv-B,,,,rap_floor|type_unknown
+Influencer Glasses,,accessories,glasses,Silver,Junozy,,,1,,,,0,,inv-D,,,,no_price_zero|rap_unknown|type_from_name
+Injured Griddy,,emotes,animation,Custom,Steven_Spectacle,,,2,,,,0,,inv-C|inv-D,,,,no_price_zero|rap_unknown
 Inner Child,,other,,Gold,Steven_Spectacle,5600000,2026-12-20,1,5600000,,,0,,community-inv,,,,rap_lowres|type_unknown
+Invader Zim Backpack,,accessories,bag,Amethyst,HotTopic,105000,2026-12-20,1,105000,,,0,,inv-C,,,,type_from_name
 Invisible Football,,accessories,football,Diamond,jeremyranthony,3100000,2026-12-20,1,3100000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
 Invisible Sturdy,invis sturdy|sturdy invisible,emotes,animation,,,,,0,,,,0,,,,,,name_unverified|rap_unknown|rarity_unknown|type_from_old_list
+Iris Out Dance,,emotes,animation,Amethyst,CloudburstOwner,135000,2026-12-20,1,135000,,,0,,inv-C,,,,type_from_name
 J10G HT Cleats,,cleats,cleats,Gold,Haunt3r_66,94199,2026-12-20,1,94199,,,0,,inv-B,,,,type_from_name
 Jean Skull Cap,,hats,hat,Silver,Roblox,5285,2026-12-20,1,5285,,,0,,inv-B,,,,type_from_name
 Kawaii Dance,,emotes,animation,Diamond,StevenSpectical,433000,2026-12-20,1,433000,,,0,,inv-A,,,,
+Kestrel Jacket Black Puffer,,accessories,top,Gold,,500,2026-12-20,1,500,,,0,,inv-D,,,,rap_floor|type_from_name
 Kicker,,other,,Bronze,laurengif,10641,2026-12-20,1,10641,,,0,,inv-B,,,,type_unknown
 Kill Joy Backplate,,accessories,backplate,Gold,filiperamaz,,,1,,,,0,,inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Kinetic Energy Football Trail,,trails,football trail,Amethyst,Roblox,138000,2026-12-20,1,138000,,,0,,inv-A,,,,type_from_name
 Kitsune Bulletproof Mask,,accessories,mask,Gold,MrThorRBX,89658,2026-12-20,1,89658,,,0,,inv-B,,,,type_from_name
-LA,la,other,,,,,,0,,,,0,,,,,,name_unverified|rap_unknown|rarity_unknown|slang_unknown|type_unknown
+Laid-Back Black Earbuds,,other,,Ruby,GENKROCO,78565,2026-12-20,1,78565,,,0,,inv-D,,,,type_unknown
+Laid-Back Earbuds,,other,,Ruby,GENKROCO,99272,2026-12-20,1,99272,,,0,,inv-D,,,,type_unknown
+Laid-Back Red Earphones,,other,,Ruby,GENKROCO,72374,2026-12-20,1,72374,,,0,,inv-D,,,,type_unknown
 Lava Scene Hair,lava scene|lava,hair,hair,Ruby,Roblox,6660000,2026-12-20,1,6660000,21,20-22,1,,community-inv|discord,,,,rap_lowres|type_from_name
 Leather Satchel,,accessories,bag,Silver,JohnDrinkin,3828,2026-12-20,1,3828,,,0,,inv-B,,,,type_from_name
+Leg Band Black,,accessories,band,Ruby,wowtrid,91666,2026-12-20,1,91666,,,0,,inv-D,,,,type_from_name
 Leg Band Bright Blue,,accessories,band,Gold,wowtrid,149000,2026-12-20,1,149000,,,0,,inv-B,,,,type_from_name
 Leg Band Magenta,,accessories,band,Gold,wowtrid,49574,2026-12-20,1,49574,,,0,,inv-B,,,,type_from_name
 Leg Band Smoky Grey,,accessories,band,Gold,wowtrid,106000,2026-12-20,1,106000,,,0,,inv-B,,,,type_from_name
@@ -300,28 +437,38 @@ Leprechaun,,other,,Gold,KawhiTheGoat,82310,2026-12-20,1,82310,,,0,,inv-B,,,,type
 Level Up! Backplate,,accessories,backplate,Silver,Efren_Freeze,33413,2026-12-20,1,33413,,,0,,inv-B,,,,type_from_name
 Light Blue Funky Aesthetic Hat,,hats,hat,Silver,MrThorRBX,6045,2026-12-20,2,6045,,,0,,inv-A|inv-B,,,,type_from_name
 Light Blue Y2K Gravity Beanie,,hats,hat,Ruby,Foreign Apparel,5420000,2026-12-20,1,5420000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
+Light-Up Bat,,other,,Amethyst,Roblox,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
 Lite Closed,,other,,Silver,laurengif,8635,2026-12-20,1,8635,,,0,,inv-B,,,,type_unknown
+Llama Vest,,accessories,top,Gold,David_lic,99522,2026-12-20,1,99522,,,0,,inv-D,,,,type_from_name
 Long Beard,,hair,facial hair,Bronze,Builder_Boy,3650,2026-12-20,1,3650,,,0,,inv-B,,,,type_from_name
 Los Angeles Chrome Fitted Cap,,hats,hat,Ruby,kontrebande,5640000,2026-12-20,1,5640000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
+Low-Frame Sunglasses Black & Silver,,other,,Silver,Junozy,,,1,,,,0,,inv-D,,,,no_price_zero|rap_unknown|type_unknown
 LT Doomday Cleats,,cleats,cleats,Ruby,Haunt3r_66,68172,2026-12-20,1,68172,,,0,,inv-B,,,,type_from_name
 Magestic Unicorn Mask,,accessories,mask,Diamond,Roblox,487000,2026-12-20,1,487000,,,0,,inv-A,,,,type_from_name
 Magician Hat,,hats,hat,Ruby,Efren_Freeze,1370000,2026-12-20,1,1370000,,,0,,community-inv,,,,rap_lowres|type_from_name
-Manic Laughter Mouthpiece,,accessories,mouthpiece,Gold,laurengif,141000,2026-12-20,1,141000,,,0,,inv-B,,,,type_from_name
+Manic Laughter Mouthpiece,,accessories,mouthpiece,Gold,laurengif,141000,2026-12-20,2,141000,,,0,,inv-B|inv-D,,,,type_from_name
 Master IV Samson Sword,,other,,Ruby,four wrath,5000,2026-12-20,1,5000,,,0,,inv-B,,,,rap_low_for_rarity|type_unknown
 Mega Green Evo Trail,,trails,football trail,Amethyst,KonnoSensei,1630000,2026-12-20,1,1630000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Merry Christmas Endzone Effect,,accessories,endzone effect,Amethyst,,,,0,,,,0,999,,Christmas 2026 (collection reward: all 5 Evil Santa items),2026-12-31,,rap_unknown|serialized|type_from_name
-Merry Christmas Tree Bottom,,pants,pants,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
-Merry Christmas Tree Hat,,hats,hat,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
-Merry Christmas Tree Top,,accessories,top,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Merry Christmas Tree Bottom,,pants,pants,Amethyst,David_lic,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_from_name
+Merry Christmas Tree Hat,,hats,hat,Amethyst,David_lic,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_from_name
+Merry Christmas Tree Top,,accessories,top,Amethyst,David_lic,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_from_name
 Messy Style In Black,,other,,Gold,GENKROCO,98203,2026-12-20,1,98203,,,0,,inv-B,,,,type_unknown
+Meta Backplate Chrome Silver,,accessories,backplate,Ruby,est510,79894,2026-12-20,1,79894,,,0,,inv-D,,,,type_from_name
+Meta Backplate Filthy Rich,,accessories,backplate,Ruby,est510,87878,2026-12-20,1,87878,,,0,,inv-D,,,,type_from_name
 Meta Backplate Hello I'm Good AF,,accessories,backplate,Ruby,est510,863000,2026-12-20,1,863000,,,0,,community-inv,,,,rap_lowres|type_from_name
+Meta Backplate Last Laugh,,accessories,backplate,Gold,est510,70436,2026-12-20,1,70436,,,0,,inv-D,,,,type_from_name
 Meta Backplate Miami,,accessories,backplate,Ruby,est510,1310000,2026-12-20,1,1310000,,,0,,community-inv,,,,rap_lowres|type_from_name
+Meta Backplate Red Rush,,accessories,backplate,Gold,est510,64829,2026-12-20,1,64829,,,0,,inv-D,,,,type_from_name
+Meta Backplate Wavy Blue,,accessories,backplate,Gold,est510,56172,2026-12-20,1,56172,,,0,,inv-D,,,,type_from_name
 Meta Backplate Wavy Pink,,accessories,backplate,Gold,est510,67791,2026-12-20,1,67791,,,0,,inv-B,,,,type_from_name
+Meta Backplate Wavy Red,,accessories,backplate,Gold,est510,59048,2026-12-20,1,59048,,,0,,inv-D,,,,type_from_name
 Meta Football Throwback,,accessories,football,Gold,est510,115000,2026-12-20,1,115000,,,0,,inv-B,,,,type_from_name
 Meta Football White N Gold,,accessories,football,Ruby,est510,84980,2026-12-20,1,84980,,,0,,inv-B,,,,type_from_name
+Meta High Cut Jet Black,,other,,Ruby,est510,98790,2026-12-20,1,98790,,,0,,inv-D,,,,type_unknown
 Meta High Cut Polka Dots,,other,,Ruby,est510,76710,2026-12-20,1,76710,,,0,,inv-B,,,,type_unknown
 Meta High Cut Royal Purple,,other,,Gold,,76991,2026-12-20,1,76991,,,0,,trade-window,,,,type_unknown
-Meta Mouthpiece Black Carbon Fiber,,accessories,mouthpiece,Gold,est510,100000,2026-12-20,1,100000,,,0,,inv-B,,,,type_from_name
+Meta Mouthpiece Black Carbon Fiber,,accessories,mouthpiece,Gold,est510,100000,2026-12-20,2,100000,,,0,,inv-B|inv-D,,,,type_from_name
 Meta Mouthpiece Static,,accessories,mouthpiece,Silver,est510,12721,2026-12-20,1,12721,,,0,,inv-B,,,,type_from_name
 Meta Mouthpiece Tan Dented,,accessories,mouthpiece,Silver,est510,9147,2026-12-20,1,9147,,,0,,inv-B,,,,type_from_name
 Meta MP Nerdy Day,,other,,Amethyst,est510,4250000,2026-12-20,1,4250000,,,0,,community-inv,,,,name_unsure|rap_lowres|type_unknown
@@ -337,31 +484,41 @@ Meta Visor Sherbert,,visors,visor,Gold,est510,119000,2026-12-20,1,119000,,,0,,co
 Meta Visor Violet Tinted,,visors,visor,Ruby,est510,1140000,2026-12-20,1,1140000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Meteor Trail,,trails,football trail,Amethyst,est510,3070000,2026-12-20,1,3070000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Miami Palm Tree,,accessories,football,Ruby,est510,3940000,2026-12-20,1,3940000,,,0,,community-inv,,,,rap_lowres|type_from_picture
+Miami Sunset Animated Backplate,,accessories,backplate,Ruby,filiperamaz,59393,2026-12-20,1,59393,,,0,,inv-D,,,,type_from_name
 Midnight Commando,,other,,Ruby,Roblox,4240000,2026-12-20,1,4240000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Money Hop Switch,money hop,other,,Diamond,CloudburstOwner,5340000,2026-12-20,1,5340000,,,0,9999,community-inv,,,,exist_count_unsure|rap_lowres|type_unknown
 Monkey Dance,,emotes,animation,Gold,CloudburstOwner,88468,2026-12-20,1,88468,,,0,,inv-B,,,,type_from_name
+Monster Slayer Earrings,,other,,Ruby,David_lic,58449,2026-12-20,1,58449,,,0,,inv-D,,,,type_unknown
+Monster Slayer Jacket,,accessories,top,Diamond,David_lic,145000,2026-12-20,1,145000,,,0,,inv-C,,,,type_from_name
+Monster Slayer Pants,,pants,pants,Diamond,David_lic,159000,2026-12-20,1,159000,,,0,,inv-C,,,,type_from_name
 Moon,,emotes,animation,Ruby,Steven_Spectacle,7080000,2026-12-20,1,7080000,,,0,,community-inv,,,,rap_lowres|type_from_old_list
 Moonflower,,other,,Gold,Roblox,86115,2026-12-20,1,86115,,,0,,inv-B,,,,type_unknown
+MrBoss Necklace,,accessories,neck,Ruby,augusto_om,105000,2026-12-20,1,105000,,,0,,inv-D,,,,type_from_name
 Mullet Undercut,,hair,hair,Silver,GENKROCO,3749,2026-12-20,1,3749,,,0,,inv-B,,,,type_from_name
 Murica Trail,,trails,football trail,Ruby,est510,2050000,2026-12-20,1,2050000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Muscles,,other,,Diamond,Efren_Freeze,552000,2026-12-20,1,552000,,,0,,inv-B,,,,type_unknown
+Mustang Airplane Warrior Cleats,,cleats,cleats,Amethyst,filiperamaz,105000,2026-12-20,1,105000,,,0,,inv-D,,,,type_from_name
+Necklace Black Bead,,accessories,neck,Gold,Builder_Boy,126000,2026-12-20,1,126000,,,0,,inv-D,,,,type_from_name
 Neighborly Hang,hang,emotes,animation,Diamond,CloudburstOwner,6490000,2026-12-20,1,6490000,,,0,,community-inv,,,,rap_lowres|type_from_old_list
-Neon Clouds Backplate,,accessories,backplate,Gold,laurengif,87970,2026-12-20,1,87970,,,0,,inv-B,,,,type_from_name
+Neon Clouds Backplate,,accessories,backplate,Gold,laurengif,87970,2026-12-20,2,87970,,,0,,inv-B|inv-D,,,,type_from_name
 Nerd Emoji,,emotes,emoji,Amethyst,pedroverri,,,1,,,,0,,inv-A,,,,rap_unknown|type_from_name
 NFL Christmas Scarf,,accessories,scarf,Gold,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 NFL Draft Ravens Shirt,,accessories,top,Ruby,Roblox,4190000,2026-12-20,1,4190000,,,0,,community-inv,,,,rap_lowres|type_from_name
+Nightmare Backplate,,accessories,backplate,Ruby,filiperamaz,,,1,,,,0,,inv-D,,,,no_price_zero|rap_unknown|type_from_name
 Ninja Gloves,,accessories,gloves,Gold,Haunt3r_66,86220,2026-12-20,1,86220,,,0,,inv-B,,,,type_from_name
 Ninja Way Front Bag,,accessories,bag,Gold,filiperamaz,146000,2026-12-20,1,146000,,,0,,inv-B,,,,type_from_name
 Obby Head,,other,,Diamond,Roblox,1040000,2026-12-20,1,1040000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Odell Whip,,other,,Silver,CloudburstOwner,13202,2026-12-20,1,13202,,,0,,inv-B,,,,type_unknown
 OG Valk,,other,,,,,,0,,,,0,,,,,,name_unverified|rap_unknown|rarity_unknown|type_unknown
-Ohio Tag Backplate,,accessories,backplate,Gold,na2zy,87119,2026-12-20,1,87119,,,0,,inv-B,,,,type_from_name
+Ohio Tag Backplate,,accessories,backplate,Gold,na2zy,87119,2026-12-20,2,87119,,,0,,inv-B|inv-D,,,,type_from_name
 Olympus Wings,,wings,wings,,,,,0,,,,0,,,,,,name_unverified|rap_unknown|rarity_unknown|type_from_name
 Open Present Green Hat,,hats,hat,Gold,Burbujita,,,2,,,,0,,inv-A|inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Open Present Red Hat,,hats,hat,Gold,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Opening The L,,other,,Diamond,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_unknown
+Over 9000 Backplate,,accessories,backplate,Ruby,augusto_om,128000,2026-12-20,1,128000,,,0,,inv-D,,,,type_from_name
 Over Here! Football Emoji,,emotes,emoji,Bronze,pedroverri,,,1,,,,0,,inv-B,,,,rap_unknown|type_from_name
 Oversized Gift Box Hat,,hats,hat,Ruby,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Patriotic Jet,,other,,Diamond,filiperamaz,707000,2026-12-20,1,707000,,,0,,inv-C,,,,type_unknown
 PBNJ,pbjt,other,,,,,,0,,3.5,3-4,1,,discord,,,,merge_unsure|name_unverified|rap_unknown|rarity_unknown|type_unknown
 Phantom Referee Pants,,pants,pants,Ruby,Efren_Freeze,244000,2026-12-20,1,244000,,,0,,inv-B,,,,type_from_name
 Pierced Tongue,,other,,Ruby,augusto_om,190000,2026-12-20,1,190000,,,0,,inv-B,,,,type_unknown
@@ -372,45 +529,66 @@ Pink Entity Mouthpiece,,accessories,mouthpiece,Silver,BaggedEntity,10165,2026-12
 Pink Scene Hair,pink scene,hair,hair,Amethyst,Roblox,1220000,2026-12-20,1,1220000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Pink Spiked Shades,,accessories,glasses,Silver,Builder_Boy,,,1,,,,0,,inv-B,,,,rap_unknown|type_from_name
 Pizza Cap,,hats,hat,Bronze,Roblox,14145,2026-12-20,1,14145,,,0,,inv-B,,,,type_from_name
+Planting Cellphone,,other,,Diamond,Konno,353000,2026-12-20,1,353000,,,0,,inv-D,,,,type_unknown
+Plowed Backplate,,accessories,backplate,Amethyst,filiperamaz,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Police Vest,,accessories,top,Ruby,Eternos Digital,4080000,2026-12-20,1,4080000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
 Power Eyes Visor,,visors,visor,Gold,laurengif,65964,2026-12-20,1,65964,,,0,,inv-B,,,,type_from_name
+Powerless Hero Cleats,,cleats,cleats,Amethyst,filiperamaz,228000,2026-12-20,1,228000,,,0,,inv-C,,,,type_from_name
+Powerless Hero Hair,,hair,hair,Amethyst,jeremyranthony,115000,2026-12-20,1,115000,,,0,,inv-C,,,,type_from_name
+Powerless Hero Mask,,accessories,mask,Amethyst,jeremyranthony,104000,2026-12-20,1,104000,,,0,,inv-C,,,,type_from_name
+Powerless Hero Pants,,pants,pants,Amethyst,jeremyranthony,112000,2026-12-20,1,112000,,,0,,inv-C,,,,type_from_name
 Pumpermickel,,other,,Gold,CloudburstOwner,83053,2026-12-20,1,83053,,,0,,inv-B,,,,type_unknown
+Pumpkin Laugh,,other,,Gold,KonnoSensei,,,1,,,,0,,inv-D,,,,no_price_zero|rap_unknown|type_unknown
 Punt The Head,,other,,Amethyst,CloudburstOwner,814000,2026-12-20,1,814000,,,0,,community-inv,,,,type_unknown
+Pure Cut Diamonds Backplate,,accessories,backplate,Custom,BaggedEntity,,,1,,,,0,,inv-D,,,,no_price_zero|rap_unknown|type_from_name
 Purple Cap,,hats,hat,Bronze,Builder_Boy,4868,2026-12-20,1,4868,,,0,,inv-A,,,,type_from_name
+Purple Flame Full Sleeve,,accessories,sleeve,Gold,laurengif,48748,2026-12-20,1,48748,,,0,,inv-D,,,,type_from_name
 Purple Low Sock,,accessories,socks,Silver,wowtrid,27448,2026-12-20,1,27448,,,0,,inv-A,,,,type_from_name
+Quality Black Headphones,,accessories,headphones,Gold,DieSoft,123000,2026-12-20,1,123000,,,0,,inv-D,,,,type_from_name
+Raised Purple Sunglasses,,other,,Ruby,WhoseTrade,,,1,,,,0,,inv-D,,,,no_price_zero|rap_unknown|type_unknown
 Ravens 59Fifty Fitted,,hats,hat,Ruby,Roblox,1870000,2026-12-20,1,1870000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Reaper Void Holo Scythe,,other,,Diamond,Efren_Freeze,2400000,2026-12-20,1,2400000,,,0,,community-inv,,,,type_unknown
 Red And Green Lights Backplate,,accessories,backplate,Gold,Roblox,,,1,,,,0,,inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Red Assassin,,other,,Ruby,,1330000,2026-12-20,1,1330000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Red Assassin Visor,,visors,visor,Ruby,wowtrid,1470000,2026-12-20,1,1470000,,,0,,community-inv,,,,rap_lowres|type_from_name
+Red Cloud Football,,accessories,football,Amethyst,filiperamaz,153000,2026-12-20,1,153000,,,0,,inv-C,,,,type_from_name
 Red Entity Mouthpiece,,accessories,mouthpiece,Silver,BaggedEntity,10459,2026-12-20,1,10459,,,0,,inv-B,,,,type_from_name
 Red Fade,,other,,Ruby,est510,125000,2026-12-20,1,125000,,,0,,inv-B,,,,type_unknown
+Red Flaming Sunglasses,,other,,Ruby,WhoseTrade,179000,2026-12-20,1,179000,,,0,,inv-D,,,,type_unknown
+Red Laser V2,,other,,Diamond,FlavioKonno,370000,2026-12-20,1,370000,,,0,,inv-D,,,,type_unknown
 Red Low Top F4 Camo,,other,,Silver,FINLEY4K,7563,2026-12-20,1,7563,,,0,,inv-B,,,,type_unknown
 Red Mid Sock,,accessories,socks,Silver,wowtrid,6922,2026-12-20,1,6922,,,0,,inv-B,,,,type_from_name
-Red MP3 Player,,other,,Gold,sirehns,21000,2026-12-20,1,21000,,,0,,inv-B,,,,type_unknown
+Red MP3 Player,,other,,Gold,sirehns,21000,2026-12-20,2,21000,,,0,,inv-B|inv-D,,,,type_unknown
 Red Nose Football,,accessories,football,Ruby,Efren_Freeze,,,1,,,,0,,inv-A,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Red Roblox Cap,,hats,hat,Bronze,Roblox,5986,2026-12-20,1,5986,,,0,,inv-A,,,,type_from_name
 Red Roses,,accessories,football,Amethyst,Khankord,6730000,2026-12-20,1,6730000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_picture
 Red Tracer Laser Football,,accessories,football,Diamond,Efren_Freeze,931000,2026-12-20,1,931000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Red Waist Chain,,accessories,neck,Gold,WhoseTrade,,,2,,,,0,,inv-A|inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Red Y2K Charm Beanie,,hats,hat,Ruby,Efren_Freeze,1290000,2026-12-20,1,1290000,,,0,,community-inv,,,,rap_lowres|type_from_name
-Reindeer Floaty,,other,,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_unknown
+Reindeer Floaty,,other,,Amethyst,Burbujita,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_unknown
 Reindeer Nose With Antlers,,other,,Gold,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_unknown
+Reindeer Ushanka,,hats,hat,Amethyst,Roblox,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Remember Backplate,,accessories,backplate,Gold,filiperamaz,,,1,,,,0,,inv-D,,,,no_price_zero|rap_unknown
 Resting Shades,,accessories,glasses,Ruby,Builder_Boy,95899,2026-12-20,1,95899,,,0,,inv-B,,,,type_from_name
 Retro Sunset Surfboard,,accessories,board,Ruby,Simooo68,7020000,2026-12-20,1,7020000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
+Revolta Black Tee,,accessories,top,Bronze,mloading_13,100,2026-12-20,1,100,,,0,,inv-D,,,,rap_tiny|type_from_name
 Revolta Hoodie Black,,accessories,top,Bronze,mloading_13,190,2026-12-20,1,190,,,0,,inv-B,,,,rap_tiny|type_from_name
 Revolta Hoodie Blue Fade,,accessories,top,Silver,mloading_13,200,2026-12-20,1,200,,,0,,inv-B,,,,rap_tiny|type_from_name
+Revolta Infinity Classic Shorts,,other,,Gold,mloading_13,500,2026-12-20,1,500,,,0,,inv-D,,,,rap_floor|type_unknown
+Revolta Long Tee Black,,accessories,top,Bronze,mloading_13,100,2026-12-20,1,100,,,0,,inv-D,,,,rap_tiny|type_from_name
 Revolta Long Tee Sunset,,accessories,top,Ruby,mloading_13,5000,2026-12-20,1,5000,,,0,,inv-B,,,,rap_low_for_rarity|type_from_name
 Revolta Shirt Club,,accessories,top,Silver,mloading_13,200,2026-12-20,1,200,,,0,,inv-B,,,,rap_tiny|type_from_name
+Revolta Tagged Fullarm Sleeve,,accessories,sleeve,Gold,Rickyalva1,56190,2026-12-20,1,56190,,,0,,inv-D,,,,type_from_name
 Revolta Tee Light Gray,,accessories,top,Bronze,mloading_13,159,2026-12-20,1,159,,,0,,inv-B,,,,rap_tiny|type_from_name
 RGB Tips Scene Hair,,hair,hair,Diamond,Efren_Freeze,2100000,2026-12-20,1,2100000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Ribbons Christmas,,other,,Ruby,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_unknown
+Ro-Flask,,other,,Gold,Builder_Boy,102000,2026-12-20,1,102000,,,0,,inv-D,,,,type_unknown
 Roblox UF Stripe Shirt,,accessories,top,Bronze,JorgeLuz,150000,2026-12-20,2,150000,,,0,,inv-A|inv-B,,,,rap_high_for_rarity|type_from_name
 Roller Skate,,other,,Diamond,itsjtech,7020000,2026-12-20,1,7020000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_unknown
 Samurai Legend Hat,,hats,hat,Ruby,Roblox,2740000,2026-12-20,1,2740000,,,0,,community-inv,,,,type_from_name
 Samurai Slash,,other,,Ruby,Steven_Spectacle,2560000,2026-12-20,1,2560000,,,0,,community-inv,,,,type_unknown
 Santa Gridiron Beard,,hair,facial hair,Gold,Efren_Freeze,,,2,,,,0,,inv-A|inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
-Santa's Green Vest,,accessories,top,Amethyst,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Santa's Green Vest,,accessories,top,Amethyst,Efren_Freeze,,,1,,,,0,,inv-C,Christmas 2026,2026-12-31,,no_price_zero|rap_unknown|type_from_name
 SB LX Bay Bridge Views Visor,,visors,visor,Ruby,laurengif,,,1,,,,0,,inv-A,,,,rap_unknown|type_from_name
 Sea Lion,,emotes,animation,Diamond,Steven_Spectacle,5650000,2026-12-20,1,5650000,,,0,,community-inv,,,,rap_lowres|type_from_picture
 Shell Axiom,,other,,Amethyst,laurengif,268000,2026-12-20,1,268000,,,0,,inv-A,,,,type_unknown
@@ -422,21 +600,33 @@ Shoulder Towel,,accessories,towel,Silver,Reverse_Polarity,7762,2026-12-20,1,7762
 Side Dreads Hair,,hair,hair,Ruby,Camitrujillogg,144000,2026-12-20,1,144000,,,0,,inv-B,,,,type_from_name
 Silky Pink Durag,,hats,hat,Silver,GENKROCO,6130,2026-12-20,1,6130,,,0,,inv-B,,,,type_from_name
 Silver Link Chain,,accessories,neck,Ruby,GENKROCO,88763,2026-12-20,1,88763,,,0,,inv-B,,,,creator_unsure|type_from_name
-Sit Down Backplate,,accessories,backplate,,,,,0,,,,0,,,,,,rap_unknown|rarity_unknown|type_from_name
+Sit Down Backplate,,accessories,backplate,Gold,Haunt3r_66,59893,2026-12-20,1,59893,,,0,,inv-D,,,,rarity_unknown|type_from_name
 Ski Mask,,accessories,mask,Ruby,Xivaksa,203000,2026-12-20,1,203000,,,0,,inv-B,,,,type_from_name
 Skull Gas Mask,,accessories,mask,Ruby,JohnDrinkin,5150000,2026-12-20,1,5150000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
+Skull Top,,accessories,top,Amethyst,Efren_Freeze,412000,2026-12-20,1,412000,,,0,,inv-C,,,,type_from_name
+Sleek Ski Visor,,accessories,head accessory,Amethyst,MrR_voldex,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown
+Sleek Sunglasses,,other,,Silver,Roblox,,,1,,,,0,,inv-D,,,,no_price_zero|rap_unknown|type_unknown
+Sleek Winter Coat,,other,,Amethyst,MrR_voldex,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
 Slick,,other,,Amethyst,Shotonne,1630000,2026-12-20,1,1630000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_unknown
 Slush Costume Hat,,hats,hat,Ruby,augusto_om,120000,2026-12-20,1,120000,,,0,,inv-A,,,,type_from_name
 Slush Costume Pants,,pants,pants,Ruby,augusto_om,153000,2026-12-20,1,153000,,,0,,inv-A,,,,type_from_name
 Slush Costume Shirt,,accessories,top,Ruby,augusto_om,136000,2026-12-20,1,136000,,,0,,inv-A,,,,type_from_name
 Smashing Presents,,other,,Diamond,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_unknown
 Smith Knicks,smith,other,,,,,,0,,,,0,,,,,,name_unverified|rap_unknown|rarity_unknown|type_unknown
+Snow Commander Gloves,,accessories,gloves,Amethyst,David_lic,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Snow Commander Tactical Helmet,,other,,Amethyst,David_lic,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
+Snow Commander Tactical Vest,,accessories,top,Diamond,David_lic,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Snow Commander Undershirt,,other,,Amethyst,David_lic,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
+Snow Commander Visor,,visors,visor,Amethyst,David_lic,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
 Snowman Scarf,,accessories,scarf,Gold,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Sparkle Time Valkyrie,,hats,hat,Custom,Roblox,,,1,,,,0,,inv-D,,,,no_price_zero|rap_unknown
 Sparkler Trail,,trails,football trail,Gold,edrey_3d,,,1,,,,0,,inv-B,,,,rap_unknown|type_from_name
 Speed Dance,,emotes,animation,Diamond,itsjtech,1820000,2026-12-20,1,1820000,,,0,,inv-B,,,,type_from_name
 Spiked Gold Shades,,accessories,glasses,Silver,Builder_Boy,,,1,,,,0,,inv-A,,,,rap_unknown|type_from_name
 Spiked Silver Shades,,accessories,glasses,Silver,Builder_Boy,,,1,,,,0,,inv-B,,,,rap_unknown|type_from_name
 Spiky Face Paint,,other,,Gold,WhoseTrade,96967,2026-12-20,1,96967,,,0,,inv-B,,,,type_unknown
+Spiral Black Chain,,accessories,neck,Gold,Builder_Boy,97881,2026-12-20,1,97881,,,0,,inv-D,,,,type_from_name
+Splattered Military Backpack,,accessories,bag,Ruby,burbujita,84397,2026-12-20,1,84397,,,0,,inv-D,,,,type_from_name
 Sporty Eyewear,,accessories,glasses,Gold,Lugarciacas,52710,2026-12-20,1,52710,,,0,,inv-B,,,,type_from_name
 Spring Jumpstyle,,emotes,animation,Diamond,itsjtech,4360000,2026-12-20,1,4360000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_picture
 Square I,,other,,Silver,laurengif,8310,2026-12-20,1,8310,,,0,,inv-B,,,,type_unknown
@@ -447,21 +637,28 @@ Stocking Socks,,accessories,socks,Silver,laurengif,,,1,,,,0,,inv-A,Christmas 202
 Stomach,,other,,Diamond,Cloudburst Interactive,1180000,2026-12-20,1,1180000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Strawberry Visor,,visors,visor,Gold,Haunt3r_66,,,1,,,,0,,inv-B,,,,rap_unknown|type_from_name
 Striped Toque,,hats,hat,Bronze,GENKROCO,21152,2026-12-20,1,21152,,,0,,inv-B,,,,type_from_name
-Stylized Stubble Black,,hair,facial hair,Gold,Cliosow,218000,2026-12-20,1,218000,,,0,,inv-B,,,,type_from_name
+Stylish Blackshades,,other,,Gold,Builder_Boy,112000,2026-12-20,1,112000,,,0,,inv-D,,,,type_unknown
+Stylized Stubble Black,,hair,facial hair,Gold,Cliosow,218000,2026-12-20,2,218000,,,0,,inv-B|inv-D,,,,type_from_name
 Summer Time,,accessories,football,Amethyst,est510,2880000,2026-12-20,1,2880000,,,0,,community-inv,,,,rap_lowres|type_from_picture
+Summer Vibin,,other,,Diamond,CloudburstOwner,436000,2026-12-20,1,436000,,,0,,inv-C,,,,type_unknown
 Super Bunny Maxxin',,other,,Diamond,CloudburstOwner,4110000,2026-12-20,1,4110000,,,0,999,community-inv,,,,exist_count_unsure|rap_lowres|type_unknown
 Super Sky Blue Goggles,,goggles,goggles,Diamond,Builder_Boy,1550000,2026-12-20,1,1550000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Surrender,,other,,Gold,pedroverri,,,1,,,,0,,inv-B,,,,rap_unknown|type_unknown
 SWAT Vest,,accessories,top,Amethyst,Foxtrot Arms,6800000,2026-12-20,1,6800000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Swooped Blonde Hair,,hair,hair,Bronze,Roblox,10403,2026-12-20,1,10403,,,0,,inv-B,,,,type_from_name
 Tacky Christmas Scarf,,accessories,scarf,Silver,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Tactical Black Evo Trail,,trails,football trail,Amethyst,KonnoSensei,242000,2026-12-20,1,242000,,,0,,inv-D,,,,type_from_name
+Tactical Black Sparkles Trail,,trails,football trail,Amethyst,KonnoSensei,416000,2026-12-20,1,416000,,,0,,inv-D,,,,type_from_name
+Tactical Green Laser Trail,,trails,football trail,Ruby,KonnoSensei,106000,2026-12-20,1,106000,,,0,,inv-D,,,,type_from_name
 Take The L,ttl,other,,Amethyst,CloudburstOwner,6080000,2026-12-20,1,6080000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Take The L (Holo),,other,,Amethyst,CloudburstOwner,7790000,2026-12-20,1,7790000,,,0,,community-inv,,,,rap_lowres|type_unknown|variant_unverified
+Tatical Blue Laser,,other,,Ruby,KonnoSensei,91431,2026-12-20,1,91431,,,0,,inv-D,,,,type_unknown
 Team Dance Bop It,,emotes,animation,Gold,KonnoSensei,114000,2026-12-20,1,114000,,,0,,inv-B,,,,type_from_name
 Team Dance Climbin,,emotes,animation,Silver,KonnoSensei,24639,2026-12-20,1,24639,,,0,,inv-B,,,,type_from_name
 Team Dance Jiggy,,emotes,animation,Gold,KonnoSensei,79186,2026-12-20,1,79186,,,0,,inv-B,,,,type_from_name
 Team Dance Mob,,emotes,animation,Silver,KonnoSensei,26067,2026-12-20,1,26067,,,0,,inv-B,,,,type_from_name
 Team Dance On The Shoulders,,emotes,animation,Silver,KonnoSensei,30971,2026-12-20,1,30971,,,0,,inv-B,,,,type_from_name
+The Duke Classic,,other,,Ruby,filiperamaz,127000,2026-12-20,1,127000,,,0,,inv-D,,,,type_unknown
 Thunder LT Red,,other,,Bronze,est510,10092,2026-12-20,2,10092,,,0,,inv-A|inv-B,,,,type_unknown
 Time Travelers Clockwork Headphones,,accessories,headphones,Diamond,Roblox,1930000,2026-12-20,1,1930000,,,0,,community-inv,,,,rap_lowres|type_from_name
 Toddler Valkyrie,,other,,Diamond,Crysthél_3D,299000,2026-12-20,1,299000,,,0,,inv-A,,,,type_unknown
@@ -473,18 +670,23 @@ Triple T Cleats,,cleats,cleats,Ruby,Efren_Freeze,1900000,2026-12-20,1,1900000,,,
 Triple T Groove,,emotes,animation,Amethyst,Steven_Spectacle,1300000,2026-12-20,1,1300000,,,0,,community-inv,,,,rap_lowres|type_from_picture
 Triple T Head,,other,,Amethyst,Efren_Freeze,1390000,2026-12-20,1,1390000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Triple T Swing,,emotes,animation,Diamond,Steven_Spectacle,2780000,2026-12-20,1,2780000,,,0,,community-inv,,,,rap_lowres|type_from_picture
-True Key Necklace,,accessories,neck,Silver,Junozy,79763,2026-12-20,1,79763,,,0,,inv-B,,,,type_from_name
+True Key Necklace,,accessories,neck,Silver,Junozy,79763,2026-12-20,2,79763,,,0,,inv-B|inv-D,,,,type_from_name
 UF Green Banded V2 Forearm Sleeve,,accessories,sleeve,Silver,wowtrid,4673,2026-12-20,1,4673,,,0,,inv-B,,,,type_from_name
 UF Yellow Banded V2 Forearm Sleeve,,accessories,sleeve,Silver,wowtrid,4692,2026-12-20,1,4692,,,0,,inv-B,,,,type_from_name
 Ugly Sweater Sleeve Green,,accessories,sleeve,Gold,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Ugly Sweater Sleeve Red,,accessories,sleeve,Gold,burbujita,,,2,,,,0,,inv-A|inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+USA Flag Bandana,,other,,Gold,filiperamaz,52900,2026-12-20,1,52900,,,0,,inv-D,,,,type_unknown
+USA Flag Jacket,,accessories,top,Ruby,filiperamaz,167000,2026-12-20,1,167000,,,0,,inv-D,,,,type_from_name
+USA Flag Pants,,pants,pants,Ruby,filiperamaz,206000,2026-12-20,1,206000,,,0,,inv-D,,,,type_from_name
 Valentine's Heart Crown,,other,,Amethyst,Hidden's UGC,2970000,2026-12-20,1,2970000,,,0,,community-inv,,,,rap_lowres|type_unknown
 Vanguard White Jacket,,accessories,top,Amethyst,jeremyranthony,2900000,2026-12-20,1,2900000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
 Vanguard White Pants,,pants,pants,Amethyst,jeremyranthony,2470000,2026-12-20,1,2470000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_from_name
 VBar,,other,,Ruby,laurengif,180000,2026-12-20,1,180000,,,0,,inv-A,,,,type_unknown
 Very Berry Blue,,other,,Gold,hu2an,1330000,2026-12-20,1,1330000,,,0,,community-inv,,,,type_unknown
 Void Delicacies,void delacies,other,,Amethyst,augusto_om,1650000,2026-12-20,1,1650000,,,0,,community-inv,,,,rap_lowres|type_unknown
+Void Demon Backplate,,accessories,backplate,Ruby,augusto_om,57400,2026-12-20,1,57400,,,0,,inv-D,,,,type_from_name
 Void Sparkle Trail,,trails,football trail,Amethyst,KonnoSensei,2360000,2026-12-20,1,2360000,,,0,,community-inv,,,,rap_lowres|type_from_name
+W Black Cap,,hats,hat,Gold,WhoseTrade,52925,2026-12-20,1,52925,,,0,,inv-D,,,,type_from_name
 Wavy Lizard Cut,,other,,Ruby,Roblox,78878,2026-12-20,1,78878,,,0,,inv-A,,,,type_unknown
 Weird Anime Hat,,hats,hat,Gold,Lugarciacas,138000,2026-12-20,1,138000,,,0,,inv-B,,,,type_from_name
 White Baseball Hat,,hats,hat,Silver,Builder_Boy,4211,2026-12-20,1,4211,,,0,,inv-B,,,,type_from_name
@@ -494,11 +696,16 @@ White Low Spike,,other,,Silver,Jazzyx3,5672,2026-12-20,1,5672,,,0,,inv-B,,,,type
 White Low Top F4 Camo,,other,,Silver,FINLEY4K,8481,2026-12-20,1,8481,,,0,,inv-B,,,,type_unknown
 White Low Top Meta Hexo's,,other,,Bronze,est510,8109,2026-12-20,2,8109,,,0,,inv-A|inv-B,,,,type_unknown
 White Messy Hair,,hair,hair,Ruby,Monkeybit29,611000,2026-12-20,1,611000,,,0,,inv-B,,,,type_from_name
+White Puffer Vest,,accessories,top,Amethyst,Valkenheim UGC,271000,2026-12-20,1,271000,,,0,,inv-C,,,,type_from_name
 White Void Holo Scythe,,other,,Amethyst,Efren_Freeze,7130000,2026-12-20,1,7130000,,,0,,community-inv,,,,rap_lowres|type_unknown
 White Wool Gloves,,accessories,gloves,Ruby,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 White Y2K Rockstar,,other,,,,,,0,,3,3,1,,discord,,,,name_unverified|rap_unknown|rarity_unknown|type_unknown
 Wind Energy Vortex,,other,,Amethyst,filiperamaz,1710000,2026-12-20,1,1710000,,,0,,community-inv,,,,creator_unsure|rap_lowres|type_unknown
+Winter Ball Magic,,other,,Amethyst,CloudburstOwner,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
 Winter Bells,,other,,Ruby,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_unknown
+Winter Penguin Floatie,,other,,Amethyst,Burbujita,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_unknown
+Wintersedge Visor,,visors,visor,Amethyst,filiperamaz,,,1,,,,0,,inv-C,,,,no_price_dash|rap_unknown|type_from_name
+Woodland Boonie Hat,,hats,hat,Silver,JohnDrinkin,8295,2026-12-20,1,8295,,,0,,inv-D,,,,
 Wool Gloves Beige,,accessories,gloves,Silver,Haunt3r_66,,,1,,,,0,,inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Wool Gloves Green,,accessories,gloves,Silver,Haunt3r_66,,,1,,,,0,,inv-A,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Wool Gloves Terracotta,,accessories,gloves,Silver,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
@@ -506,8 +713,9 @@ Worm,,other,,Diamond,CloudburstOwner,1910000,2026-12-20,1,1910000,,,0,,community
 Wristband White,,accessories,band,Gold,wowtrid,199000,2026-12-20,2,199000,,,0,,inv-A|inv-B,,,,type_from_name
 Xmas Graffiti Backplate,,accessories,backplate,Silver,filiperamaz,,,1,,,,0,,inv-B,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
 Xmas Lights V2 Backplate,,accessories,backplate,Gold,,,,0,,,,0,,,Christmas 2026,2026-12-31,,rap_unknown|type_from_name
+Y2K Rhinestone Studded Belt [1.0],,other,,Amethyst,Snoopsie,137000,2026-12-20,1,137000,,,0,,inv-C,,,,type_unknown
 Yay! Football Emoji,,emotes,emoji,Bronze,pedroverri,,,1,,,,0,,inv-B,,,,rap_unknown|type_from_name
-Yellow Lanyard,,accessories,neck,Silver,GENKROCO,10917,2026-12-20,1,10917,,,0,,inv-B,,,,type_from_name
+Yellow Lanyard,,accessories,neck,Silver,GENKROCO,10917,2026-12-20,2,10917,,,0,,inv-B|inv-D,,,,type_from_name
 Zeus Handheld Thunderbolt,,other,,Diamond,augusto_om,8000000,2026-12-20,1,8000000,,,0,,community-inv,,,,type_unknown
 Zeus Rainbow Thunderbolt,,other,,Diamond,Efren_Freeze,697000,2026-12-20,1,697000,,,0,,inv-A,,,,type_unknown
 Zeus' Thunderbolt,,other,,Amethyst,Efren_Freeze,6160000,2026-12-20,1,6160000,,,0,,community-inv,,,,type_unknown

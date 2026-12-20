@@ -36,8 +36,12 @@ describe("parseTrade: the examples from the brief", () => {
   it("W or L smith knicks olympus wings and void delacies for la and flow state", () => {
     const p = parse("W or L smith knicks olympus wings and void delacies for la and flow state");
     expect(side(p, "give")).toEqual(["smith-knicks", "olympus-wings", "void-delicacies"]);
-    expect(side(p, "get")).toEqual(["la", "flow-state"]);
-    expect(p.phrases.every((x) => x.kind === "exact")).toBe(true); // "w", "or", "l" are lingo, not items
+    expect(side(p, "get")).toEqual(["flow-state"]);
+    // "la" is unknown slang, not an item: listed back as unmatched, never guessed.
+    const la = p.phrases.find((x) => x.text === "la");
+    expect(la).toMatchObject({ side: "get", kind: "none", slug: null });
+    // "w", "or", "l" are lingo, not items
+    expect(p.phrases.filter((x) => x.text !== "la").every((x) => x.kind === "exact")).toBe(true);
   });
 
   it("zeus thunder is ambiguous: the user must pick", () => {
@@ -57,10 +61,44 @@ describe("parseTrade: the examples from the brief", () => {
   });
 });
 
+describe("parseTrade: slang the user confirmed (Dec 2026 catalog update)", () => {
+  const only = (text: string) => parse(`${text} for moon`).phrases[0];
+
+  it('"valk" asks which Valkyrie: Sparkle Time and every other Valkyrie item', () => {
+    const p = only("valk");
+    expect(p.kind).toBe("ambiguous");
+    expect(p.candidates).toEqual(expect.arrayContaining(["sparkle-time-valkyrie", "aurora-valkyrie", "toddler-valkyrie", "og-valk", "blackvalk"]));
+  });
+
+  it('"gravity beanie" asks, because two gravity beanies exist', () => {
+    const p = only("gravity beanie");
+    expect(p.kind).toBe("ambiguous");
+    expect(p.candidates).toEqual(
+      expect.arrayContaining(["borealis-gravity-beanie", "light-blue-y2k-gravity-beanie"]),
+    );
+  });
+
+  it('"olymp" is Olympus Wings by prefix (an "olymp" alias would split "olymp wings")', () => {
+    expect(only("olymp")).toMatchObject({ kind: "prefix", slug: "olympus-wings" });
+    expect(only("olymp wings")).toMatchObject({ kind: "prefix", slug: "olympus-wings" });
+  });
+
+  it.each([
+    ["hyper glow vest", "hyperglow-tactical-vest"],
+    ["evil head spin", "evil-head-spin"],
+  ])('"%s" is %s', (text, slug) => expect(only(text)).toMatchObject({ kind: "exact", slug }));
+
+  it('there is no item called "LA"', () => {
+    expect(index.exact.has("la")).toBe(false);
+  });
+});
+
 describe("parseTrade: real posts from data/nflu-labeled-trades.csv", () => {
   const [header, ...rows] = parseCsv(readFileSync("data/nflu-labeled-trades.csv", "utf8"));
   const col = (name: string) => header.indexOf(name);
-  const toSlugs = (cell: string) => cell.split("|").map(slugify).sort();
+  const toSlugs = (cell: string) => cell.split("|").filter(Boolean).map(slugify).sort();
+  // Words the posts use that aren't item names; the notes column explains each one.
+  const UNKNOWN_SLANG = ["la"];
 
   // Row 6 ("What if he adds black valk") is a follow-up that only names the added item.
   const standalone = rows.filter((r) => r[col("id")] !== "6");
@@ -75,7 +113,7 @@ describe("parseTrade: real posts from data/nflu-labeled-trades.csv", () => {
     const same = JSON.stringify({ give, get }) === JSON.stringify(want);
     const swapped = JSON.stringify({ give: get, get: give }) === JSON.stringify(want);
     expect(same || swapped, JSON.stringify({ give, get, want })).toBe(true);
-    expect(p.phrases.filter((x) => x.kind === "none")).toEqual([]);
+    expect(p.phrases.filter((x) => x.kind === "none" && !UNKNOWN_SLANG.includes(x.text))).toEqual([]);
   });
 
   it("the follow-up post finds the item and flags the adds", () => {
@@ -101,10 +139,20 @@ describe("parseTrade: single phrases (pinned so search changes can't move them)"
     expect(parse(text).phrases).toMatchObject([{ kind, slug }]);
   });
 
-  it("zeus thunder stays ambiguous between the three Zeus items", () => {
+  it("zeus thunder stays ambiguous between the four Zeus items", () => {
     expect(parse("zeus thunder").phrases).toMatchObject([
-      { kind: "ambiguous", slug: null, candidates: ["zeus-thunderbolt", "zeus-handheld-thunderbolt", "zeus-rainbow-thunderbolt"] },
+      {
+        kind: "ambiguous",
+        slug: null,
+        candidates: ["zeus-thunderbolt", "zeus-handheld-thunderbolt", "zeus-rainbow-thunderbolt", "frozen-zeus-thunderbolt"],
+      },
     ]);
+  });
+
+  it('"black" alone is the item called Black; "black messy" asks, it doesn\'t split', () => {
+    expect(parse("black for moon").phrases[0]).toMatchObject({ kind: "exact", slug: "black" });
+    expect(parse("black messy for moon").phrases[0]).toMatchObject({ text: "black messy", kind: "ambiguous" });
+    expect(parse("black super for moon").phrases[0]).toMatchObject({ kind: "prefix", slug: "black-super-beanie" });
   });
 });
 
