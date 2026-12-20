@@ -1,5 +1,13 @@
-/** Site-wide constants. Rename here once you pick a brand (keep "NFL"/"Roblox" out of it). */
-export const SITE_NAME = "Trade Values";
+/**
+ * Site-wide constants. The brand is game-agnostic on purpose (see docs/DECISIONS.md #13):
+ * NFLU is the first game, more follow. Keep "NFL" and "Roblox" out of the brand itself.
+ */
+export const SITE_NAME = "WFLCheck";
+
+/** The one official address. The safety page tells people that any other domain is fake. */
+export const OFFICIAL_DOMAIN = "wflcheck.com";
+
+export const SITE_TAGLINE = "Win, Fair or Lose? Free trade values for Roblox games.";
 
 export const TRUST_MESSAGE = "We never ask for your Roblox login. No account needed.";
 

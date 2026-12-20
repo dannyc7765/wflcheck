@@ -6,9 +6,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: `${SITE_NAME}: NFL Universe Football item values`, template: `%s | ${SITE_NAME}` },
+  // Page titles read "Moon value (NFLU) | WFLCheck": game-specific first, brand last.
+  title: { default: `${SITE_NAME}: Win, Fair or Lose trade checker`, template: `%s | ${SITE_NAME}` },
   description:
-    "Free item value list for NFL Universe Football (NFLU) trading. Search emotes, wings, trails and more. No login needed.",
+    "Free item values and W/F/L trade checks for Roblox trading games, starting with NFL Universe Football (NFLU). No login needed.",
+  openGraph: { siteName: SITE_NAME, type: "website" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
@@ -23,8 +25,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {SITE_NAME}
             </Link>
             <div className="flex gap-4 text-sm">
-              <Link href="/nflu" className="hover:underline">
-                Values
+              <Link href="/" className="hover:underline">
+                Games
               </Link>
               <Link href="/safety" className="hover:underline">
                 Safety

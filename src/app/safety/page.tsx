@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { TRUST_MESSAGE } from "@/lib/site";
+import { OFFICIAL_DOMAIN, SITE_NAME, TRUST_MESSAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Trading safety tips",
@@ -22,6 +22,10 @@ export default function SafetyPage() {
           <li>Never paste your cookie, password or a &ldquo;code&rdquo; into any site, script or bot.</li>
           <li>Ignore &ldquo;free items&rdquo;, &ldquo;value checker login&rdquo; or &ldquo;verify your account&rdquo; links.</li>
           <li>This site has no login at all. If a page that looks like us asks you to sign in, it is fake.</li>
+          <li>
+            {SITE_NAME}&rsquo;s only address is <strong>{OFFICIAL_DOMAIN}</strong>. Any other domain using our
+            name is not us.
+          </li>
         </ul>
       </section>
 
