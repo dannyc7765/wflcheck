@@ -476,3 +476,24 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - A share page sends the whole item list (about the same size as the value list), not just the few items in the trade. That's the cost of making it editable.
   - A card can be up to a day out of date after an import, on top of Discord's own cache. The page itself always shows current values.
   - `generateStaticParams` returns one sample trade, because Cache Components needs at least one. Every other trade renders on first visit and is then cached.
+
+## 23. Paste checker UI: parse on "Check", one correction dropdown per phrase, ambiguity blocks the verdict
+*Milestone 3 (paste checker)*
+
+- **Decision:**
+  - `/nflu/check` parses when the user presses **Check trade** (or taps an example), not on every keystroke.
+  - **Every phrase gets a row:** the words as read, a status (Matched, Typo fixed, "3 items fit: pick one", "Not matched: not counted"), and a native `<select>` with the candidates. The select also offers "Search all items…", which opens the calculator's search box for that phrase, and "Not an item".
+  - **The verdict is hidden while any ambiguous phrase is unpicked.** Unmatched phrases don't block it; they're listed in a red "Not counted" line above the verdict.
+  - A **Swap sides** button fixes posts written the other way round (see #21).
+  - "Open in calculator" links to the share URL, which is the calculator prefilled (#22). Only matched item slugs go into it, never the pasted text.
+- **Alternatives:**
+  - live parsing as you type
+  - tappable chips that open a custom picker
+  - auto-picking the top candidate and letting the user fix it afterwards
+- **Why:**
+  - **Parse on submit:** pasting is one action, so a button matches it. Live parsing would flash half-typed matches ("zeus" → 3 items → "zeus thunder" → 3 items) and make the `paste_check` counter meaningless.
+  - **Native select:** on phones it opens the OS picker, with big targets, keyboard and screen-reader support for free. The correction is one tap away, and there's no custom popover to build and test.
+  - **Blocking on ambiguity:** a verdict computed with a guessed item looks just as confident as a correct one. Making the user choose is the honest behaviour (#21).
+- **Tradeoffs:**
+  - One extra tap (Check) compared with live parsing.
+  - Corrections apply to this check only. Learning new aliases from them is deliberately out of scope (PLAN §2).
