@@ -1,5 +1,7 @@
 # WFLCheck
 
+[![CI](https://github.com/dannyc7765/nfl-values/actions/workflows/ci.yml/badge.svg)](https://github.com/dannyc7765/nfl-values/actions/workflows/ci.yml)
+
 A free trade-value site for Roblox trading games, served at https://wflcheck.com. The first game is NFL Universe Football (NFLU). It has no login and collects no personal data. The full product plan is in [PLAN.md](PLAN.md).
 
 **Status:** Milestone 1, a searchable value list with seeded values. Technical decisions and their tradeoffs are logged in [docs/DECISIONS.md](docs/DECISIONS.md).
@@ -8,7 +10,8 @@ A free trade-value site for Roblox trading games, served at https://wflcheck.com
 - Next.js 16 (App Router, Cache Components) and TypeScript, on Vercel
 - Postgres on Neon, accessed through Drizzle ORM
 - Tailwind CSS
-- Vitest for tests
+- Vitest for unit tests, Playwright (WebKit at 375px) for end-to-end tests
+- GitHub Actions: lint, typecheck, unit tests, then e2e on every push and PR
 
 ## Local development
 ```bash
@@ -20,6 +23,26 @@ npm run db:import -- nflu data/nflu-items.csv --dry-run
 npm run dev                 # http://localhost:3000
 npm test
 ```
+
+## Testing
+```bash
+npm run lint
+npm run typecheck
+npm test                    # unit tests (Vitest)
+npm run test:e2e            # end-to-end tests (Playwright, WebKit at 375px)
+```
+
+The e2e suite seeds a database from `data/`, makes a production build (`next build && next start` on port 3100) and taps through it like an iPhone user. It never runs against the live site or the production database: it reads `E2E_DATABASE_URL`, not `DATABASE_URL`, and refuses to start unless that URL points at localhost. One-time setup:
+
+```bash
+npx playwright install webkit
+# a throwaway Postgres, e.g. with Docker:
+docker run -d --name nflu-e2e -p 5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=nflu_e2e postgres:18
+export E2E_DATABASE_URL=postgres://postgres:postgres@localhost:5432/nflu_e2e
+npm run test:e2e
+```
+
+CI (`.github/workflows/ci.yml`) does the same with a Postgres service container, and needs no secrets.
 
 ## Item CSV format
 The importer reads the catalog that `npm run catalog:build` writes to `data/nflu-items.csv` (built from the transcribed inputs in `data/`; see docs/DECISIONS.md #17 and #19).

@@ -596,3 +596,36 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - The small marker is padded to a bigger tap area. It's still smaller than 44px tall, to keep price rows compact.
   - Items inside a native `<select>` (the checker's dropdown) still show the plain word "approx.": an `<option>` can't hold a button. The matched-item line under the dropdown has the tappable marker.
   - The 375px WebKit test (Playwright) lives outside the repo for now: 53 checks across the value list, item page, calculator search, calculator rows and paste checker. Making it a committed end-to-end suite would mean adding Playwright to the project.
+
+## 28. Playwright e2e suite in the repo, run in GitHub Actions against a local production build
+*Testing. Brings the 375px WebKit checks noted in #27's tradeoffs into the repo.*
+
+- **Decision:**
+  - `@playwright/test` with one project: WebKit, iPhone 13 profile at a 375px viewport. Specs are in `tests/e2e/`, deliberately few and high-value:
+    - the three paste-checker example buttons, plus one example replacing another
+    - calculator add, swap and clear
+    - the approx. marker opening and closing (tap, second tap, outside tap, Enter, Escape)
+    - a share page and its OG image returning 200, following the page's own `og:image` tag
+    - no horizontal scroll on `/nflu`, `/nflu/calc` and `/nflu/check`
+  - Playwright's `webServer` seeds the database (`npm run e2e:seed`: migrate, games, `data/nflu-items.csv`), then runs `next build && next start`.
+  - **Database:** the suite reads only `E2E_DATABASE_URL` and throws unless its host is localhost (`tests/e2e/local-db.ts`). It sets `DATABASE_URL` for the build and server itself; real environment variables override `.env`, so the production URL in `.env` is never used.
+  - **CI** (`.github/workflows/ci.yml`): on every push and PR, one job runs lint, typecheck, unit tests, then e2e. A `postgres:18` service container is the database. Browsers are cached by Playwright version. No secrets.
+- **Alternatives:**
+  - keep the checks as ad-hoc scripts outside the repo
+  - run against the live site, or a Vercel preview deploy
+  - `next dev` instead of a production build
+  - a CSV-backed data layer in the app for tests, instead of a database
+  - all three browsers, or several phone sizes
+  - separate CI jobs for each step
+- **Why:**
+  - **In the repo:** the checks caught real bugs (#27's stacking context), so they should run on every change, not only when someone remembers.
+  - **Production build:** prerendering, caching and minified client code only exist in a build; a dev server hides bugs in exactly those. The live site would mean testing production data and changing the real usage counters.
+  - **Real Postgres seeded from the CSV, not a CSV mode:** the pages, `generateStaticParams` and the usage route all read through Drizzle. A test-only data path would be app code that exists only to be tested, and it would leave the real queries untested. The service container costs a few seconds, and the seed reuses the production setup scripts.
+  - **Local-only guard:** `next build` loads `.env`, which holds the production URL. A separate variable, plus a hard host check, makes "ran the tests and wrote to production" impossible rather than unlikely.
+  - **WebKit at 375px only:** iPhone Safari is where most visitors are, and the narrowest common screen is where layouts break. More browsers would multiply the run time for bugs we haven't seen.
+  - **One job:** the steps must run in order anyway (lint fails fast, e2e is slowest), and one job means one `npm ci`.
+- **Tradeoffs:**
+  - Tests wait for network idle before tapping. The pages are prerendered, so a tap before hydration is lost; networkidle is slower than waiting for a specific signal, but it needs no test hooks in the app.
+  - The seed imports today's CSV, so tests that name items (Moon, Neighborly Hang) break if those items are renamed or removed. That's acceptable: renaming them should be a conscious change anyway.
+  - A cache hit still runs `playwright install-deps` (about 30s of apt) because the cache holds the browser, not Ubuntu's libraries.
+  - The rate limiter and usage counter run for real against the throwaway database. The suite's few requests are far under the limit.
