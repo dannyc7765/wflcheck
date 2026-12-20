@@ -306,3 +306,33 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Tradeoffs:**
   - If one of those plugins truly breaks on ESLint 10, npm won't warn us; we'd find out when `npm run lint` fails.
   - Two deprecation lines and "4 moderate vulnerabilities" stay in the install log until drizzle-kit drops `@esbuild-kit`. Remove the overrides once the plugins declare ESLint 10.
+
+## 17. Research catalog: two value scales side by side, built from transcribed observations
+*Before the real-data import*
+
+- **Decision:**
+  - Transcribe screenshots and Discord posts into three username-free input files in `data/`:
+    - `nflu-rap-observations.csv`: one row per item card seen
+    - `nflu-item-meta.csv`: event, type, aliases and exist counts
+    - `nflu-community-quotes.csv`: Discord asking prices, posters anonymised as `poster-1`
+  - `npm run catalog:build` (pure functions in `src/lib/catalog.ts`, tested) merges them into `data/nflu-items.csv` and a report.
+  - Each item gets **two separate values**:
+    - `rap_coins`, the in-game average auction sale
+    - `community_value`, the Discord "Lava Scene 20-22" scale
+  - Unknown values are left empty, and a `flags` column records how much to trust each field.
+  - The database schema is **unchanged** for now. Mapping these columns into the site happens at import time, after review.
+- **Alternatives:**
+  - converting RAP into community units with one ratio and storing a single value
+  - extending the `items` table and the importer now
+  - typing the final CSV by hand
+- **Why:**
+  - **Two columns, not one converted value:** the two scales don't convert cleanly. On the 5 items that have both, the coins-per-unit ratio ranges from about 317K to 2.4M. A single ratio would hide that and invent precision.
+  - **Observations kept as rows:** RAP changes over time and the same card appears in several screenshots. Keeping every observation gives a RAP history and makes the "most common, then latest" rule testable. Reposts in the same snapshot count once.
+  - **Unknown stays unknown:** a RAP of 0 means "no sales yet" (every Christmas event item shows 0), so it's stored empty, never as 0. Exactly 500 or under 500 is flagged as a likely floor.
+  - **No schema change yet:** only 9 items have a community value, so the site's single `value` column can't be filled from this data yet. Changing the schema before you approve the import would be work "for later".
+  - **Script, not hand-edited output:** fixing a transcription means editing one input row and rebuilding. The script also checks that no alias points to two items and that every labeled-trade item exists.
+- **Tradeoffs:**
+  - There are three input files to keep in step instead of one.
+  - The `creator` column stores Roblox creator names. They are public credits printed on each item card, not traders, and no trader, owner or leaderboard names are stored.
+  - The `type` column comes from words in the official name (for example "...Backplate"), or is marked `type_from_picture`. 183 items stay `type_unknown` rather than being guessed.
+  - In `nflu-labeled-trades.csv`, `label` is from the point of view of whoever gives the `give` items (W = they win). Most labels rest on one poll or one reply, so treat them as weak test cases.

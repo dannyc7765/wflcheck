@@ -11,7 +11,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:setup": "tsx scripts/setup-games.ts",
-    "db:import": "tsx scripts/import-items.ts"
+    "db:import": "tsx scripts/import-items.ts",
+    "catalog:build": "tsx scripts/build-catalog.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
