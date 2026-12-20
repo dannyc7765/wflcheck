@@ -15,7 +15,7 @@ What you've decided so far: you'll hand-build the seed list, the stack is TypeSc
 3. **Demand scale:** [1–5, set by you. It isn't computed from data in the MVP.]
 4. **Robux:** are item-for-Robux trades allowed in the server? [Treat Robux like USD: not supported, and the parser shows a notice.]
 5. **The existing value source:** keep looking for whoever started "Moon 12". If it's a person's list, credit them or collaborate with them rather than copy it (see Risks).
-6. **Domain name:** avoid "NFL" and "Roblox" in it, for trademark reasons. Something like `tradevalues.gg` or `fluvalues.com` works.
+6. **Domain name:** ✅ decided: **WFLCheck** at **wflcheck.com**. The name is game-agnostic, so the homepage is a hub for all games (see docs/DECISIONS.md #13).
 
 ## 2. Final MVP scope
 **In:**

@@ -234,3 +234,41 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Tradeoffs:**
   - Long trades make long URLs (capped at 8 items per side).
   - Discord caches previews, so an old link can show the verdict as it was when first shared. The page itself always shows current values, with an "as of" date.
+
+## 13. Game-agnostic brand: WFLCheck at wflcheck.com
+*Before launch*
+
+- **Decision:**
+  - The site is called WFLCheck, after the community's own word for a trade check ("W/F/L?").
+  - The homepage is a hub that lists the games from the database and links to `/<game>`.
+  - Game names appear in page titles, not in the brand: "Moon value (NFLU) | WFLCheck".
+- **Alternatives:**
+  - a game-specific name such as "NFLU Values", with a separate site per game
+  - a name that includes "Roblox"
+- **Why:**
+  - The product rules require multi-game support from day one, and Steal a Brainrot comes next. With one brand, a new game is a new card on the hub and a new URL prefix, not a new domain, deploy or reputation to build.
+  - Keeping "NFL" and "Roblox" out of the name and domain avoids trademark trouble. Game names are used only to describe what's on a page.
+  - "W/F/L" is what players already type in Discord, so the name says what the site does.
+  - Game-first page titles keep search rankings specific: people search "moon value nflu", not the brand.
+- **Tradeoffs:**
+  - The brand doesn't say which game it's for, so the hub and the page titles must.
+  - The footer disclaimer currently names NFLU's parties (Roblox, Voldex, the NFL). It will need extending when a second game is added.
+
+## 14. Redirect the old vercel.app address in code
+*Before launch*
+
+- **Decision:**
+  - `next.config.ts` redirects every path on `nfl-values.vercel.app` to the same path on the domain in `NEXT_PUBLIC_SITE_URL`, with a 308 permanent redirect.
+  - The redirect switches on only when that variable names a different host.
+- **Alternatives:**
+  - the Vercel dashboard's "Redirect to" setting. It covers domains added to the project, and Vercel's docs don't say it works for the default `.vercel.app` address.
+  - a middleware/proxy check
+  - no redirect at all
+- **Why:**
+  - Links already shared on the old address keep working, and search engines move their index to the new domain.
+  - The redirect lives in version control and is tested.
+  - Tying it to `NEXT_PUBLIC_SITE_URL` makes the order of steps safe: it can't turn on before the new domain works.
+  - It matches the exact host only, so preview deployments still load.
+- **Tradeoffs:**
+  - The old host name is hard-coded.
+  - Changing `NEXT_PUBLIC_SITE_URL` takes a redeploy to take effect, because Next reads redirects at build time.

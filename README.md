@@ -1,6 +1,6 @@
-# Trade Values
+# WFLCheck
 
-A free trade-value site for NFL Universe Football (NFLU). It has no login and collects no personal data. The full product plan is in [PLAN.md](PLAN.md).
+A free trade-value site for Roblox trading games, served at https://wflcheck.com. The first game is NFL Universe Football (NFLU). It has no login and collects no personal data. The full product plan is in [PLAN.md](PLAN.md).
 
 **Status:** Milestone 1, a searchable value list with seeded values. Technical decisions and their tradeoffs are logged in [docs/DECISIONS.md](docs/DECISIONS.md).
 
