@@ -737,3 +737,27 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - Near the fair band, percentages are clearer: "1.1x" hides the difference between 8% and 12%.
   - No sign, because "−4.6x" reads as a negative multiple, and the Win/Lose word beside it already gives the direction.
 - **Tradeoffs:** two formats for one number. The switch happens far from the 10% band, so no verdict sits near it.
+
+## 34. Security headers: a static CSP set in next.config, checked by every e2e test
+*Launch readiness*
+
+- **Decision:**
+  - Every response gets these headers (`src/lib/security-headers.ts`, wired in `next.config.ts`):
+    - a Content-Security-Policy that limits everything to this origin: `frame-ancestors 'none'`, `object-src 'none'`, `form-action 'self'`, `base-uri 'self'`
+    - `X-Frame-Options: DENY`
+    - `X-Content-Type-Options: nosniff`
+    - `Referrer-Policy: strict-origin-when-cross-origin`
+    - a Permissions-Policy that turns off camera, microphone, location, payment, USB and topics
+  - HSTS is already sent by Vercel.
+  - Scripts are allowed with `'unsafe-inline'` and **no nonce**. Dev mode adds `'unsafe-eval'` and websockets for `next dev`.
+  - The e2e helper `open()` records `securitypolicyviolation` events and fails the test if any fire, and one e2e test checks the headers are present.
+- **Alternatives:**
+  - a nonce-based strict CSP via middleware
+  - `Content-Security-Policy-Report-Only` first
+  - no CSP, only the simple headers
+- **Why:**
+  - **No nonce:** Next.js reads a nonce per request, which forces every page to render dynamically. That would break the prerendered, CDN-cached pages (#4) the site relies on for Discord spikes. With no user accounts, no user-generated HTML and no third-party scripts, the remaining XSS surface is small. The rest of the policy still blocks framing (clickjacking), plugins, foreign form posts and loading anything from other origins.
+  - **Enforced, tested in CI:** report-only would need a report endpoint and someone to read it. The e2e check catches a blocked script or style before it ships, on a real production build in WebKit.
+- **Tradeoffs:**
+  - `'unsafe-inline'` scripts means the CSP wouldn't stop an injected inline script. React escapes everything rendered, and there's no `dangerouslySetInnerHTML` in the app.
+  - Adding any third-party script later means editing the policy, which is deliberate.
