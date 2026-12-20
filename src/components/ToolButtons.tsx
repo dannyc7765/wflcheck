@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SAMPLE_TRADE } from "@/lib/samples";
 
 /** The two primary actions, as big buttons. Used on the homepage and each game page. */
 export function ToolButtons({ gameSlug }: { gameSlug: string }) {
@@ -9,7 +10,7 @@ export function ToolButtons({ gameSlug }: { gameSlug: string }) {
         className="flex min-h-16 flex-col justify-center rounded-2xl bg-foreground px-4 py-3 text-background"
       >
         <span className="text-lg font-bold">📋 Paste a trade</span>
-        <span className="text-sm opacity-80">&ldquo;grey evil + void spark for olymp wings&rdquo;</span>
+        <span className="text-sm opacity-80">&ldquo;{SAMPLE_TRADE}&rdquo;</span>
       </Link>
       <Link
         href={`/${gameSlug}/calc`}

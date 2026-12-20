@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { EXAMPLES, initialChecker, optionParts, pickItem, rowStatus, runCheck } from "./checker";
 import { parseItemCsv } from "./item-import";
 import { buildIndex } from "./parser";
+import { USER_FACING_TRADES } from "./samples";
 import { computeVerdict, type TradeItem } from "./verdict";
 
 const categories: string[] = JSON.parse(readFileSync("data/games/nflu.json", "utf8")).categories;
@@ -38,8 +39,8 @@ describe("paste checker state (bugs from the iPhone test)", () => {
     expect(again.rows![0].key).not.toBe(s.rows![0].key);
   });
 
-  it("every example parses with nothing unmatched", () => {
-    for (const ex of EXAMPLES) {
+  it("every user-facing sample trade parses with nothing unmatched", () => {
+    for (const ex of USER_FACING_TRADES) {
       const s = runCheck(initialChecker, ex, index);
       expect(s.rows!.some((r) => r.side === "give") && s.rows!.some((r) => r.side === "get"), ex).toBe(true);
       expect(s.rows!.filter((r) => r.kind === "none"), ex).toEqual([]);
@@ -55,7 +56,7 @@ describe("paste checker state (bugs from the iPhone test)", () => {
 
   // An example ending in "No verdict yet" teaches users the tool doesn't work. Ambiguous
   // rows block the verdict until picked (DECISIONS.md #23), so try every possible pick.
-  it.each(EXAMPLES)("gives a verdict, whatever is picked: %s", (ex) => {
+  it.each(USER_FACING_TRADES)("gives a verdict, whatever is picked: %s", (ex) => {
     const rows = runCheck(initialChecker, ex, index).rows!;
     const choices = rows.map((r) => (r.kind === "ambiguous" ? r.candidates : [r.slug!]));
     const combos = choices.reduce<string[][]>((acc, opts) => acc.flatMap((c) => opts.map((o) => [...c, o])), [[]]);

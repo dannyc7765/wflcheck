@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PasteChecker } from "@/components/PasteChecker";
 import { getGame, getGames, getListItems } from "@/db/queries";
+import { SAMPLE_TRADE } from "@/lib/samples";
 
 export async function generateStaticParams() {
   const games = await getGames();
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[game]/check">): 
   if (!game) return {};
   return {
     title: `${game.shortName} trade checker: paste a trade, get W/F/L`,
-    description: `Paste a ${game.shortName} trade post from Discord ("grey evil + void spark for olymp wings") and get an instant Win, Fair or Lose. Free, no login.`,
+    description: `Paste a ${game.shortName} trade post from Discord ("${SAMPLE_TRADE}") and get an instant Win, Fair or Lose. Free, no login.`,
     alternates: { canonical: `/${game.slug}/check` },
   };
 }

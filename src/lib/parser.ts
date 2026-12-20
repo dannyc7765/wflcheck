@@ -1,5 +1,6 @@
 import { normalize } from "./normalize";
 import { compareByValue, matchScore, type ListItem } from "./search";
+import { ONE_SIDE_SAMPLE, SAMPLE_TRADE } from "./samples";
 import { MAX_QTY } from "./share";
 
 /**
@@ -368,9 +369,9 @@ export function parseTrade(text: string, index: ParserIndex): ParsedTrade {
 
   // Unmatched phrases don't count as a side: they're listed, but there's nothing to compare.
   const has = (s: "give" | "get") => phrases.some((p) => p.side === s && p.kind !== "none");
-  if (!has("give") && !has("get")) notices.push("No items found. Try item names like \u201Cgrey evil + void spark for olymp wings\u201D.");
+  if (!has("give") && !has("get")) notices.push(`No items found. Try item names like \u201C${SAMPLE_TRADE}\u201D.`);
   else if (!has("give")) notices.push("Only found what they're looking for. Add what you're giving in the calculator.");
-  else if (!has("get")) notices.push("Only found one side. Use \u201Cfor\u201D between the two sides, e.g. \u201Cmoon for hang\u201D.");
+  else if (!has("get")) notices.push(`Only found one side. Use \u201Cfor\u201D between the two sides, e.g. \u201C${ONE_SIDE_SAMPLE}\u201D.`);
 
   return { phrases, notices };
 }

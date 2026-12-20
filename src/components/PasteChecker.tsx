@@ -5,6 +5,7 @@ import { useId, useMemo, useState } from "react";
 import { EXAMPLES, initialChecker, optionParts, pickItem, rowStatus, runCheck, updateRow, type Row } from "@/lib/checker";
 import { buildIndex } from "@/lib/parser";
 import { formatCoins } from "@/lib/coins";
+import { SAMPLE_TRADE } from "@/lib/samples";
 import type { ListItem } from "@/lib/search";
 import { mergeLines, sideItems, tradePath, type Trade } from "@/lib/share";
 import { track } from "@/lib/track";
@@ -180,7 +181,7 @@ export function PasteChecker({ gameSlug, items }: { gameSlug: string; items: Lis
             setState((st) => ({ ...st, text: value }));
           }}
           rows={3}
-          placeholder="e.g. trading grey evil + void spark for olymp wings"
+          placeholder={`e.g. ${SAMPLE_TRADE}`}
           className="w-full rounded-xl border border-black/20 bg-transparent p-3 text-base dark:border-white/25"
         />
         <button
