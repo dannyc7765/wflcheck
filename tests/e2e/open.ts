@@ -26,7 +26,10 @@ export async function open(page: Page, path: string) {
   const failed: string[] = [];
   page.on("requestfailed", (r) => {
     const url = new URL(r.url());
-    if (url.hostname === "localhost" && r.resourceType() === "script") failed.push(`${r.url()}: ${r.failure()?.errorText}`);
+    // /_vercel/* (Analytics) only exists on Vercel, so it never loads in a local build.
+    if (url.hostname === "localhost" && r.resourceType() === "script" && !url.pathname.startsWith("/_vercel/")) {
+      failed.push(`${r.url()}: ${r.failure()?.errorText}`);
+    }
   });
   const response = await page.goto(path, { waitUntil: "networkidle" });
   const violations = await page.evaluate(() => window.__cspViolations ?? []);
