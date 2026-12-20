@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
-import { formatCoins } from "@/lib/coins";
-import { buildIndex, parseTrade, type Phrase } from "@/lib/parser";
+import { EXAMPLES, initialChecker, optionParts, pickItem, rowStatus, runCheck, updateRow, type Row } from "@/lib/checker";
+import { buildIndex } from "@/lib/parser";
 import type { ListItem } from "@/lib/search";
 import { mergeLines, sideItems, tradePath, type Trade } from "@/lib/share";
 import { track } from "@/lib/track";
@@ -11,15 +11,6 @@ import { computeVerdict } from "@/lib/verdict";
 import { ItemPicker } from "./ItemPicker";
 import { QtyStepper } from "./QtyStepper";
 import { VerdictPanel } from "./VerdictPanel";
-
-const EXAMPLES = [
-  "trading grey evil + void spark for olymp wings",
-  "W or L smith knicks olympus wings and void delacies for la and flow state",
-  "zeus thunder + 2x griddy for moon",
-];
-
-// A phrase plus what the user did to it. "dismissed" = they said it isn't an item.
-type Row = Phrase & { dismissed: boolean };
 
 const SEARCH = "__search";
 const IGNORE = "__ignore";
@@ -29,25 +20,30 @@ const IGNORE = "__ignore";
  * Parsing runs on the device (src/lib/parser.ts): the pasted text is never sent anywhere.
  */
 export function PasteChecker({ gameSlug, items }: { gameSlug: string; items: ListItem[] }) {
-  const [text, setText] = useState("");
-  const [rows, setRows] = useState<Row[] | null>(null);
-  const [notices, setNotices] = useState<string[]>([]);
+  const [state, setState] = useState(initialChecker);
   const [searching, setSearching] = useState<number | null>(null);
+  const { text, rows, notices } = state;
   const textareaId = useId();
 
   const index = useMemo(() => buildIndex(items), [items]);
   const bySlug = useMemo(() => new Map(items.map((i) => [i.slug, i])), [items]);
 
   function check(input: string) {
-    const parsed = parseTrade(input, index);
-    setRows(parsed.phrases.map((p) => ({ ...p, dismissed: false })));
-    setNotices(parsed.notices);
+    const next = runCheck(state, input, index);
+    setState(next);
     setSearching(null);
-    if (parsed.phrases.some((p) => p.slug)) track(gameSlug, "paste_check");
+    if (next.rows!.some((r) => r.slug)) track(gameSlug, "paste_check");
   }
 
-  const updateRow = (i: number, patch: Partial<Row>) =>
-    setRows((rs) => rs && rs.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+  /**
+   * Example buttons: drop focus from the textarea first. On iOS, if the textarea still
+   * has focus, the keyboard can commit its pending input when focus moves and overwrite
+   * the text we just set, leaving the box empty while results show.
+   */
+  function checkExample(ex: string) {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    check(ex);
+  }
 
   const trade: Trade = {
     give: mergeLines((rows ?? []).filter((r) => r.side === "give" && r.slug).map((r) => ({ slug: r.slug!, qty: r.qty }))),
@@ -63,81 +59,75 @@ export function PasteChecker({ gameSlug, items }: { gameSlug: string; items: Lis
   const label = (slug: string) => {
     const item = bySlug.get(slug);
     if (!item) return slug;
-    return `${item.name} · ${item.value === null ? "no price" : formatCoins(item.value)}`;
+    const { name, price } = optionParts(item);
+    return `${name} · ${price}`;
   };
 
   const row = (r: Row, i: number) => {
-    const needsPick = r.kind === "ambiguous" && !r.slug && !r.dismissed;
-    const notMatched = !r.slug && !needsPick;
-    const status = r.slug
-      ? r.kind === "typo"
-        ? "Typo fixed"
-        : r.kind === "exact" || r.kind === "prefix"
-          ? "Matched"
-          : "Picked"
-      : needsPick
-        ? `${r.candidates.length} items fit: pick one`
-        : "Not matched: not counted";
-    const tone = r.slug
-      ? "border-black/15 dark:border-white/20"
-      : needsPick
-        ? "border-amber-500 bg-amber-500/10"
-        : "border-red-500/70 bg-red-500/10";
+    const { tone, label: status } = rowStatus(r);
+    const needsPick = tone === "pick";
+    const toneClass =
+      tone === "ok" ? "border-black/15 dark:border-white/20" : needsPick ? "border-amber-500 bg-amber-500/10" : "border-red-500/70 bg-red-500/10";
+    const statusClass =
+      tone === "none" ? "text-red-700 dark:text-red-300" : needsPick ? "text-amber-800 dark:text-amber-200" : "opacity-70";
     const value = searching === i ? SEARCH : r.slug ?? (r.dismissed ? IGNORE : "");
+    const picked = r.slug ? bySlug.get(r.slug) : undefined;
 
     return (
-      <li key={i} className={`space-y-2 rounded-xl border p-3 ${tone}`}>
+      <li key={r.key} className={`space-y-2 rounded-xl border p-3 ${toneClass}`}>
         <p className="flex items-baseline justify-between gap-2 text-sm">
           <span className="min-w-0 break-words">
             {r.qty > 1 && !r.slug && <span className="font-semibold">{r.qty}x </span>}
             <q className="font-semibold">{r.text}</q>
           </span>
-          <span className={`shrink-0 text-xs font-semibold ${notMatched ? "text-red-700 dark:text-red-300" : needsPick ? "text-amber-800 dark:text-amber-200" : "opacity-70"}`}>
-            {status}
-          </span>
+          <span className={`shrink-0 text-xs font-semibold ${statusClass}`}>{status}</span>
         </p>
-        <div className="flex items-center gap-2">
-          <label className="min-w-0 flex-1">
-            <span className="sr-only">Item for &ldquo;{r.text}&rdquo;</span>
-            <select
-              value={value}
-              onChange={(e) => {
-                const v = e.target.value;
-                if (v === SEARCH) setSearching(i);
-                else {
-                  setSearching(null);
-                  updateRow(i, v === IGNORE || v === "" ? { slug: null, dismissed: true } : { slug: v, dismissed: false });
-                }
-              }}
-              className="min-h-11 w-full rounded-lg border border-black/20 bg-background px-2 text-base dark:border-white/25"
-            >
-              {!r.slug && (
-                <option value="" disabled={needsPick}>
-                  {needsPick ? "Pick the right item…" : r.candidates.length > 0 ? "Not counted (did you mean…?)" : "Not counted"}
-                </option>
-              )}
-              {r.candidates.map((slug) => (
-                <option key={slug} value={slug}>
-                  {label(slug)}
-                </option>
-              ))}
-              <option value={SEARCH}>Search all items…</option>
-              {(r.slug || needsPick) && <option value={IGNORE}>Not an item: don&rsquo;t count it</option>}
-            </select>
-          </label>
-          {r.slug && <QtyStepper qty={r.qty} label={bySlug.get(r.slug)?.name ?? r.text} onChange={(q) => updateRow(i, { qty: q })} />}
-        </div>
+        {/* Full width: at 375px a select next to the stepper cut the price off. */}
+        <label className="block">
+          <span className="sr-only">Item for &ldquo;{r.text}&rdquo;</span>
+          <select
+            value={value}
+            onChange={(e) => {
+              const v = e.target.value;
+              if (v === SEARCH) return setSearching(i);
+              setSearching(null);
+              setState((st) => pickItem(st, i, v === IGNORE || v === "" ? null : v));
+            }}
+            className="min-h-11 w-full rounded-lg border border-black/20 bg-background px-2 text-base dark:border-white/25"
+          >
+            {!r.slug && (
+              <option value="" disabled={needsPick}>
+                {needsPick ? "Pick the right item…" : r.candidates.length > 0 ? "Not counted (did you mean…?)" : "Not counted"}
+              </option>
+            )}
+            {r.candidates.map((slug) => (
+              <option key={slug} value={slug}>
+                {label(slug)}
+              </option>
+            ))}
+            <option value={SEARCH}>Search all items…</option>
+            {(r.slug || needsPick) && <option value={IGNORE}>Not an item: don&rsquo;t count it</option>}
+          </select>
+        </label>
+        {picked && (
+          <div className="flex items-center justify-between gap-2">
+            <span className="min-w-0 text-sm">
+              <span className="block break-words font-medium">{picked.name}</span>
+              <span className={`block tabular-nums ${picked.value === null ? "font-semibold text-amber-700 dark:text-amber-300" : "opacity-80"}`}>
+                {picked.value === null ? "No price data: not counted" : optionParts(picked).price}
+                {r.qty > 1 && picked.value !== null && " each"}
+              </span>
+            </span>
+            <QtyStepper qty={r.qty} label={picked.name} onChange={(q) => setState((st) => updateRow(st, i, { qty: q }))} />
+          </div>
+        )}
         {searching === i && (
           <ItemPicker
             items={items}
             autoFocus
             placeholder={`Search for "${r.text}"`}
             onPick={(item) => {
-              updateRow(i, {
-                slug: item.slug,
-                dismissed: false,
-                candidates: r.candidates.includes(item.slug) ? r.candidates : [item.slug, ...r.candidates],
-              });
+              setState((st) => pickItem(st, i, item.slug));
               setSearching(null);
             }}
           />
@@ -178,7 +168,10 @@ export function PasteChecker({ gameSlug, items }: { gameSlug: string; items: Lis
         <textarea
           id={textareaId}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            const value = e.target.value;
+            setState((st) => ({ ...st, text: value }));
+          }}
           rows={3}
           placeholder="e.g. trading grey evil + void spark for olymp wings"
           className="w-full rounded-xl border border-black/20 bg-transparent p-3 text-base dark:border-white/25"
@@ -196,10 +189,7 @@ export function PasteChecker({ gameSlug, items }: { gameSlug: string; items: Lis
             <button
               key={ex}
               type="button"
-              onClick={() => {
-                setText(ex);
-                check(ex);
-              }}
+              onClick={() => checkExample(ex)}
               className="min-h-11 max-w-full truncate rounded-full border border-black/20 px-3 dark:border-white/25"
             >
               {ex}
@@ -226,7 +216,9 @@ export function PasteChecker({ gameSlug, items }: { gameSlug: string; items: Lis
               <div className="flex justify-center">
                 <button
                   type="button"
-                  onClick={() => setRows((rs) => rs && rs.map((r) => ({ ...r, side: r.side === "give" ? "get" : "give" })))}
+                  onClick={() =>
+                    setState((st) => ({ ...st, rows: st.rows && st.rows.map((r) => ({ ...r, side: r.side === "give" ? "get" : "give" })) }))
+                  }
                   className="min-h-11 rounded-full border border-black/20 px-4 text-sm font-semibold dark:border-white/25"
                 >
                   ⇅ Wrong way round? Swap sides

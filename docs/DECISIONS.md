@@ -521,3 +521,27 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - Each server instance keeps its own counts, and a cold start resets them. A determined attacker spread over many instances or IPs gets more than 20/minute. That's acceptable for counters, not for trade reports.
   - **Release 2 trade reports will still use the plan's Postgres limiter plus Turnstile**, because there a precise, shared limit matters.
   - Tested locally: 20 requests returned `204`, the 21st to 23rd returned `429`, and another IP was unaffected.
+
+## 25. Paste-checker state as pure functions; OG card laid out for Discord on phones
+*Launch fixes after the first iPhone test*
+
+- **Decision:**
+  - The checker's state changes (`runCheck`, `pickItem`, `rowStatus`) live in `src/lib/checker.ts` as pure functions with unit tests. The component only renders them.
+  - **Every check rebuilds the rows from the parser and gives them new keys** (`<check number>-<index>`). So no pick survives a new check, and React mounts new `<select>` elements instead of reusing old ones.
+  - **Example buttons blur the textarea before filling it.**
+  - **Each phrase's dropdown gets its own full-width line**, with the matched item's name and price on a line of their own under it.
+  - **OG card:**
+    - the bottom-left corner stays empty (Discord draws its "ALT" badge there)
+    - less top padding, bigger text and badge
+    - prices under the item names
+    - at most 3 items per side, then "+N more"
+- **Alternatives:**
+  - keep the state in the component and fix it there
+  - add React Testing Library and jsdom to test the component itself
+- **Why:**
+  - **Pure functions** let the reported bugs become plain Vitest tests ("a pick never carries over", "an example fills the textarea") with no DOM test stack. That fits the project rule of testing core logic with the tools already here.
+  - **New keys per check:** with index keys, React reused the previous check's `<select>`. iOS Safari's native picker can keep a reused element's selection. The report of "zeus thunder" showing "Picked" fits that.
+  - **Blur first:** on iOS, a focused textarea can commit pending keyboard input when focus moves, overwriting the value React just set. That fits the empty textarea in the report.
+- **Tradeoffs:**
+  - I couldn't reproduce the iPhone bugs in Playwright's WebKit. The examples worked there before and after the fix, so these fixes target the most likely iOS causes and need a check on a real iPhone.
+  - Cards show at most 3 items per side; longer trades show "+N more". The page itself always lists everything.

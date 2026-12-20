@@ -1,0 +1,56 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { EXAMPLES, initialChecker, optionParts, pickItem, rowStatus, runCheck } from "./checker";
+import { parseItemCsv } from "./item-import";
+import { buildIndex } from "./parser";
+
+const categories: string[] = JSON.parse(readFileSync("data/games/nflu.json", "utf8")).categories;
+const catalog = parseItemCsv(readFileSync("data/nflu-items.csv", "utf8"), categories);
+if (!catalog.ok) throw new Error("catalog CSV failed to parse");
+const index = buildIndex(
+  catalog.rows.map((r) => ({ slug: r.slug, name: r.name, category: r.category, value: r.rap, aliases: r.aliases })),
+);
+const zeusExample = EXAMPLES.find((e) => e.startsWith("zeus"))!;
+const summary = (s: ReturnType<typeof runCheck>) =>
+  s.rows!.map((r) => `${r.side} ${r.qty}x ${r.text} ${rowStatus(r).tone}${r.slug ? ` ${r.slug}` : ""}`);
+
+describe("paste checker state (bugs from the iPhone test)", () => {
+  it("bug 1: the zeus example parses into both sides, with unpriced 2x Griddy listed", () => {
+    const s = runCheck(initialChecker, zeusExample, index);
+    expect(summary(s)).toEqual(["give 1x zeus thunder pick", "give 2x griddy ok griddy", "get 1x moon ok moon"]);
+    expect(s.notices).toEqual([]);
+  });
+
+  it("bug 2: checking an example puts its text in the textarea", () => {
+    expect(runCheck(initialChecker, zeusExample, index).text).toBe(zeusExample);
+  });
+
+  it("bug 4: a pick from an earlier check never carries over to a new check", () => {
+    let s = runCheck(initialChecker, zeusExample, index);
+    s = pickItem(s, 0, "zeus-thunderbolt");
+    expect(rowStatus(s.rows![0]).label).toBe("Picked");
+    const again = runCheck(s, zeusExample, index);
+    expect(rowStatus(again.rows![0])).toMatchObject({ tone: "pick", label: "3 items fit: pick one" });
+    expect(again.rows![0].slug).toBeNull();
+    // Each check gets new row keys, so the browser can't reuse an old <select> and its selection.
+    expect(again.rows![0].key).not.toBe(s.rows![0].key);
+  });
+
+  it("every example parses with nothing unmatched", () => {
+    for (const ex of EXAMPLES) {
+      const s = runCheck(initialChecker, ex, index);
+      expect(s.rows!.some((r) => r.side === "give") && s.rows!.some((r) => r.side === "get"), ex).toBe(true);
+      expect(s.rows!.filter((r) => r.kind === "none"), ex).toEqual([]);
+    }
+  });
+});
+
+describe("optionParts (bug 3: price must stay readable at 375px)", () => {
+  it("splits name and price so the price can sit on its own line", () => {
+    expect(optionParts({ name: "Neighborly Hang", value: 6_490_000, approx: true })).toEqual({
+      name: "Neighborly Hang",
+      price: "C$ 6.49M approx.",
+    });
+    expect(optionParts({ name: "Griddy", value: null, approx: false }).price).toBe("no price data");
+  });
+});
