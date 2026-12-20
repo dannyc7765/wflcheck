@@ -1,0 +1,88 @@
+import { describe, expect, it } from "vitest";
+import { formatCoins, parseRap } from "./coins";
+import { planImport, type ExistingItem } from "./import-plan";
+import type { ItemRow } from "./item-import";
+import { computeVerdict, type TradeItem } from "./verdict";
+
+describe("formatCoins", () => {
+  it.each([
+    [94_199, "C$ 94,199"],
+    [252_000, "C$ 252K"],
+    [1_820_000, "C$ 1.82M"],
+    [500, "C$ 500"],
+  ])("%d -> %s", (n, text) => expect(formatCoins(n)).toBe(text));
+
+  it("round-trips with parseRap for the game's own formats", () => {
+    for (const text of ["C$ 94,199", "C$ 252K", "C$ 1.82M"]) expect(formatCoins(parseRap(text)!)).toBe(text);
+  });
+});
+
+describe("computeVerdict (RAP)", () => {
+  const i = (name: string, rap: number | null, approx = false, qty = 1): TradeItem => ({ name, rap, approx, qty });
+
+  it("is Fair within 10%, Win above, Loss below", () => {
+    expect(computeVerdict([i("A", 100)], [i("B", 109)]).verdict).toBe("F");
+    expect(computeVerdict([i("A", 100)], [i("B", 111)]).verdict).toBe("W");
+    expect(computeVerdict([i("A", 100)], [i("B", 89)]).verdict).toBe("L");
+  });
+
+  it("multiplies by quantity", () => {
+    const v = computeVerdict([i("Griddy", 50, false, 2)], [i("Moon", 100)]);
+    expect(v.giveTotal).toBe(100);
+    expect(v.verdict).toBe("F");
+  });
+
+  it("leaves unpriced items out of the totals and warns about them by name", () => {
+    const v = computeVerdict([i("Moon", 7_080_000), i("Christmas Jerk", null)], [i("Neighborly Hang", 6_490_000)]);
+    expect(v.giveTotal).toBe(7_080_000);
+    expect(v.unpriced).toEqual(["Christmas Jerk"]);
+    expect(v.warnings[0]).toBe("1 item has no price data yet and isn't counted: Christmas Jerk.");
+    expect(v.verdict).toBe("F"); // -8.3%
+  });
+
+  it("counts approximate prices and says so", () => {
+    const v = computeVerdict([i("A", 100, true)], [i("B", 100, true)]);
+    expect(v.approxCount).toBe(2);
+    expect(v.warnings).toContain("2 prices are approximate.");
+  });
+
+  it("gives no verdict when one side has nothing priced", () => {
+    const v = computeVerdict([i("Griddy", null)], [i("Moon", 100)]);
+    expect(v.verdict).toBeNull();
+    expect(v.diff).toBeNull();
+    expect(v.warnings[0]).toMatch(/1 item has no price data yet/);
+  });
+});
+
+describe("planImport", () => {
+  const row = (name: string, rap: number | null, aliases: string[] = []): ItemRow => ({
+    slug: name.toLowerCase().replace(/\s+/g, "-"),
+    name, category: "emotes", itemType: null, rarity: null, creator: null, rap, rapObservedAt: null,
+    approx: false, communityValue: null, communityRange: null, communitySources: 0, demand: null,
+    existCount: null, event: null, obtainableUntil: null, flags: [], aliases,
+  });
+  const existing: ExistingItem[] = [
+    { slug: "moon", name: "Moon", aliases: [], value: 12 },
+    { slug: "hang", name: "Hang", aliases: [], value: 15 },
+    { slug: "grey-evil-beanie", name: "Grey Evil Beanie", aliases: ["grey evil"], value: 5 },
+    { slug: "old-thing", name: "Old Thing", aliases: [], value: 1 },
+  ];
+  const plan = planImport(existing, [
+    row("Moon", 7_080_000),
+    row("Neighborly Hang", 6_490_000, ["hang"]),
+    row("Grey Evil", 4_870_000, ["grey evil beanie"]),
+  ]);
+
+  it("lists additions and value changes", () => {
+    expect(plan.added.map((r) => r.name)).toEqual(["Neighborly Hang", "Grey Evil"]);
+    expect(plan.updated).toEqual([{ row: expect.objectContaining({ name: "Moon" }), changes: ["value 12 -> 7080000"] }]);
+  });
+
+  it("reports a removed item that became an alias as merged, not just deleted", () => {
+    expect(plan.removed.map((r) => [r.item.name, r.mergedInto])).toEqual([
+      ["Hang", "Neighborly Hang"],
+      ["Grey Evil Beanie", "Grey Evil"],
+      ["Old Thing", null],
+    ]);
+  });
+});

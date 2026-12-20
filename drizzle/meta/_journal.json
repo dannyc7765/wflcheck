@@ -15,6 +15,13 @@
       "when": 1797733145617,
       "tag": "0001_usage_counts",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797784763658,
+      "tag": "0002_catalog_columns",
+      "breakpoints": true
     }
   ]
 }

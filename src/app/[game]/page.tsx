@@ -34,6 +34,9 @@ export default async function GamePage({ params }: PageProps<"/[game]">) {
     name: i.name,
     category: i.category,
     value: i.value,
+    approx: i.approx,
+    rarity: i.rarity,
+    communityRange: i.communityRange,
     demand: i.demand,
     existCount: i.existCount,
     aliases: i.aliases,
@@ -45,8 +48,8 @@ export default async function GamePage({ params }: PageProps<"/[game]">) {
       <div>
         <h1 className="text-2xl font-bold">{game.shortName} value list</h1>
         <p className="mt-1 text-sm opacity-80">
-          Values for {game.name} cosmetics. &ldquo;Seeded&rdquo; values are starting estimates; they will
-          blend with real reported trades as data comes in.
+          Values for {game.name} cosmetics, in coins: each price is the item&rsquo;s average auction
+          sale in the game. &ldquo;approx.&rdquo; marks prices we&rsquo;re less sure of.
         </p>
       </div>
       <ValueList gameSlug={game.slug} items={listItems} categories={game.categories} />

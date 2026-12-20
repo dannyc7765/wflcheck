@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const item of await getGameItems(game.slug)) {
       entries.push({
         url: `${base}/${game.slug}/items/${item.slug}`,
-        lastModified: item.seededAt,
+        ...(item.observedAt ? { lastModified: item.observedAt } : {}),
         changeFrequency: "daily",
         priority: 0.7,
       });

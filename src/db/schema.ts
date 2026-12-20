@@ -33,8 +33,18 @@ export const items = pgTable(
     slug: text("slug").notNull(),
     name: text("name").notNull(),
     category: text("category").notNull(),
-    existCount: integer("exist_count"), // null = unknown
+    existCount: integer("exist_count"), // null = unknown or unconfirmed (hidden in the UI)
     demand: smallint("demand"), // 1-5, null = unknown
+    // From the item catalog (DECISIONS.md #19). All nullable: many items aren't fully known yet.
+    rarity: text("rarity"), // Diamond..Bronze, or Custom (its own tier, not ranked)
+    itemType: text("item_type"), // "backplate", "animation", ...
+    creator: text("creator"), // the public creator credit on the item card
+    communityValue: doublePrecision("community_value"), // Discord asking price, limited data
+    communityRange: text("community_range"), // as quoted, e.g. "20-22"
+    communitySources: smallint("community_sources").notNull().default(0),
+    event: text("event"), // e.g. "Christmas 2026"
+    obtainableUntil: date("obtainable_until", { mode: "string" }),
+    flags: text("flags").array().notNull().default([]), // confidence notes from the catalog
     active: boolean("active").notNull().default(true),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -57,7 +67,9 @@ export const itemAliases = pgTable(
 
 /**
  * Append-only: every import that changes a value adds a row; the newest row is
- * the current seed. Gives an audit trail ("who changed Moon from 10 to 12, when").
+ * the current value. Gives an audit trail and a price history.
+ * Since DECISIONS.md #18 the value is RAP in coins (the game's average auction
+ * sale); it is still the "seed" the release-2 engine blends trade data into.
  */
 export const seedValues = pgTable(
   "seed_values",
@@ -66,7 +78,9 @@ export const seedValues = pgTable(
     itemId: integer("item_id")
       .notNull()
       .references(() => items.id, { onDelete: "cascade" }),
-    value: doublePrecision("value").notNull(),
+    value: doublePrecision("value").notNull(), // RAP in coins
+    approx: boolean("approx").notNull().default(false), // low-confidence price
+    observedAt: date("observed_at", { mode: "string" }), // when the price was seen in-game
     setAt: timestamp("set_at", { withTimezone: true }).notNull().defaultNow(),
     note: text("note"),
   },

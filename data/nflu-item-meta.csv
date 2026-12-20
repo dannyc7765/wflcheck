@@ -120,5 +120,11 @@ Smith Knicks,,,,smith,,,,,name_unverified
 LA,,,,la,,,,,name_unverified|slang_unknown
 Desert Rebel Vest,,,,,,,,,name_unverified
 OG Valk,,,,,,,,,name_unverified
-Griddy,,,,,,,,,name_unverified
+Griddy,,,,griddy emote,,,,,name_unverified
 Duck Floaty,,,,,,,,,name_unverified
+Invisible Sturdy,,,,invis sturdy|sturdy invisible,,,,,name_unverified
+Moon,animation,,,,,,,,type_from_old_list
+Neighborly Hang,animation,,,,,,,,type_from_old_list
+Griddy,animation,,,,,,,,type_from_old_list
+Invisible Sturdy,animation,,,,,,,,type_from_old_list
+Grey Evil,hat,,,,,,,,type_from_old_list

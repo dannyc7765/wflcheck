@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { categoryLabel } from "@/lib/game-config";
 import { filterItems, type ListItem } from "@/lib/search";
-import { formatValue } from "@/lib/site";
+import { parseRap } from "@/lib/coins";
+import { Price, RarityBadge } from "./ItemBadges";
 
 /**
  * Search and filters run in the browser over the full list (a few hundred items).
@@ -25,11 +26,13 @@ export function ValueList({
   const [minValue, setMinValue] = useState("");
   const [maxValue, setMaxValue] = useState("");
 
+  // Accept amounts the way players write them: "500k", "1.5m", "94,199".
+  const toCoins = (s: string) => parseRap(s) ?? undefined;
   const results = filterItems(items, {
     query,
     category,
-    minValue: minValue === "" ? undefined : Number(minValue),
-    maxValue: maxValue === "" ? undefined : Number(maxValue),
+    minValue: toCoins(minValue),
+    maxValue: toCoins(maxValue),
   });
 
   const inputClass =
@@ -64,24 +67,20 @@ export function ValueList({
           <label>
             <span className="sr-only">Minimum value</span>
             <input
-              type="number"
-              inputMode="decimal"
-              min={0}
+              type="text"
               value={minValue}
               onChange={(e) => setMinValue(e.target.value)}
-              placeholder="Min"
+              placeholder="Min (500k)"
               className={inputClass}
             />
           </label>
           <label>
             <span className="sr-only">Maximum value</span>
             <input
-              type="number"
-              inputMode="decimal"
-              min={0}
+              type="text"
               value={maxValue}
               onChange={(e) => setMaxValue(e.target.value)}
-              placeholder="Max"
+              placeholder="Max (2m)"
               className={inputClass}
             />
           </label>
@@ -101,15 +100,22 @@ export function ValueList({
             >
               <span className="min-w-0">
                 <span className="block truncate font-medium">{item.name}</span>
-                <span className="text-xs opacity-70">
-                  {categoryLabel(item.category)}
-                  {item.demand !== null && ` · Demand ${item.demand}/5`}
-                  {item.existCount !== null && ` · ${item.existCount.toLocaleString()} exist`}
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs opacity-80">
+                  <RarityBadge rarity={item.rarity} />
+                  <span>
+                    {categoryLabel(item.category)}
+                    {item.demand !== null && ` · Demand ${item.demand}/5`}
+                    {item.existCount !== null && ` · ${item.existCount.toLocaleString()} exist`}
+                  </span>
                 </span>
+                {item.communityRange && (
+                  <span className="block text-xs opacity-70">
+                    Community asking price: {item.communityRange} (limited data)
+                  </span>
+                )}
               </span>
               <span className="shrink-0 text-right">
-                <span className="block text-lg font-bold tabular-nums">{formatValue(item.value)}</span>
-                <span className="text-xs opacity-70">Seeded</span>
+                <Price value={item.value} approx={item.approx} />
               </span>
             </Link>
           </li>

@@ -43,11 +43,14 @@ describe("parseCsv", () => {
   });
 });
 
-const item = (name: string, value: number, category = "emotes", aliases: string[] = []): ListItem => ({
+const item = (name: string, value: number | null, category = "emotes", aliases: string[] = []): ListItem => ({
   slug: slugify(name),
   name,
   category,
   value,
+  approx: false,
+  rarity: null,
+  communityRange: null,
   demand: null,
   existCount: null,
   aliases: aliases.map(normalize),
@@ -91,6 +94,13 @@ describe("filterItems", () => {
 
   it("returns nothing for a query that matches no word", () => {
     expect(filterItems(items, { query: "xyz" })).toEqual([]);
+  });
+
+  it("lists items with no price data last, and leaves them out of value ranges", () => {
+    const list = [item("Unpriced", null), ...items];
+    expect(names(filterItems(list, {})).at(-1)).toBe("Unpriced");
+    expect(names(filterItems(list, { query: "unpr" }))).toEqual(["Unpriced"]);
+    expect(names(filterItems(list, { maxValue: 100 }))).not.toContain("Unpriced");
   });
 });
 
@@ -165,56 +175,96 @@ describe("editDistance", () => {
   });
 });
 
-describe("parseItemCsv", () => {
-  const categories = ["emotes", "wings"];
+describe("parseItemCsv (catalog format)", () => {
+  const categories = ["emotes", "wings", "hats", "other"];
+  const header =
+    "name,aliases,category,type,rarity,creator,rap_coins,rap_observed_at,community_value,community_range,community_sources,exist_count,event,obtainable_until,flags";
 
-  it("parses valid rows with aliases, demand and exist count", () => {
+  it("parses a full row, keeping RAP and community value separate", () => {
     const csv = [
-      "name,category,value,demand,exist_count,aliases",
-      "Olympus Wings,Wings,40,5,47,Olymp Wings|olympus|Olympus Wings",
-      "Griddy,emotes,5,,,",
+      header,
+      "Lava Scene Hair,lava scene|lava|Lava Scene Hair,other,hair,Ruby,Roblox,6660000,2026-12-20,21,20-22,1,,,,rap_lowres",
     ].join("\n");
-    const result = parseItemCsv(csv, categories);
-    expect(result).toEqual({
+    expect(parseItemCsv(csv, categories)).toEqual({
       ok: true,
       rows: [
         {
-          slug: "olympus-wings",
-          name: "Olympus Wings",
-          category: "wings",
-          value: 40,
-          demand: 5,
-          existCount: 47,
-          aliases: ["olymp wings", "olympus"], // the name itself is dropped
+          slug: "lava-scene-hair",
+          name: "Lava Scene Hair",
+          category: "other",
+          itemType: "hair",
+          rarity: "Ruby",
+          creator: "Roblox",
+          rap: 6_660_000,
+          rapObservedAt: "2026-12-20",
+          approx: true, // rap_lowres
+          communityValue: 21,
+          communityRange: "20-22",
+          communitySources: 1,
+          demand: null,
+          existCount: null,
+          event: null,
+          obtainableUntil: null,
+          flags: ["rap_lowres"],
+          aliases: ["lava scene", "lava"], // the name itself is dropped
         },
-        { slug: "griddy", name: "Griddy", category: "emotes", value: 5, demand: null, existCount: null, aliases: [] },
       ],
     });
   });
 
+  it("stores unknown RAP as null, never 0, and accepts Custom as a rarity", () => {
+    const csv = [header, "Diamond Vest,,other,,Custom,,,,,,0,,,,rap_unknown"].join("\n");
+    const result = parseItemCsv(csv, categories);
+    expect(result.ok && result.rows[0]).toMatchObject({ rap: null, approx: false, rarity: "Custom" });
+  });
+
+  it.each([
+    ["rap_floor", true],
+    ["rap_tiny", true],
+    ["rap_low_for_rarity", true],
+    ["rap_high_for_rarity", false],
+    ["creator_unsure", false],
+  ])("flag %s -> approx %s", (flag, approx) => {
+    const result = parseItemCsv([header, `X,,other,,Gold,,500,2026-12-20,,,0,,,,${flag}`].join("\n"), categories);
+    expect(result.ok && result.rows[0].approx).toBe(approx);
+  });
+
+  it("only keeps confirmed exist counts", () => {
+    const csv = [
+      header,
+      "Merry Christmas Endzone Effect,,other,,Amethyst,,,,,,0,999,Christmas 2026,2026-12-31,serialized",
+      "Money Hop Switch,,other,,Diamond,,5340000,2026-12-20,,,0,9999,,,exist_count_unsure",
+    ].join("\n");
+    const result = parseItemCsv(csv, categories);
+    expect(result.ok && result.rows.map((r) => r.existCount)).toEqual([999, null]);
+    expect(result.ok && result.rows[0].obtainableUntil).toBe("2026-12-31");
+  });
+
   it("rejects the whole file and reports every bad line", () => {
     const csv = [
-      "name,category,value,demand,exist_count,aliases",
-      "Moon,emotes,abc,,,",
-      "Hang,boats,15,,,",
-      "Griddy,emotes,5,9,,",
+      header,
+      "Moon,,emotes,,Ruby,,abc,,,,0,,,,",
+      "Hang,,boats,,,,,,,,0,,,,",
+      "Griddy,,emotes,,Platinum,,,,,,0,,,,",
+      "Worm,,emotes,,,,0,,,,0,,,,",
     ].join("\n");
     const result = parseItemCsv(csv, categories);
     expect(result.ok).toBe(false);
     if (!result.ok) {
-      expect(result.errors).toHaveLength(3);
-      expect(result.errors[0]).toMatch(/Line 2, value/);
+      expect(result.errors).toHaveLength(4);
+      expect(result.errors[0]).toMatch(/Line 2, rap_coins/);
       expect(result.errors[1]).toMatch(/Line 3: unknown category "boats"/);
-      expect(result.errors[2]).toMatch(/Line 4, demand/);
+      expect(result.errors[2]).toMatch(/Line 4, rarity/);
+      expect(result.errors[3]).toMatch(/Line 5, rap_coins/); // 0 must be written as blank
     }
   });
 
   it("rejects an alias shared by two items and duplicate names", () => {
     const csv = [
-      "name,category,value,demand,exist_count,aliases",
-      "Gold Wings,wings,8,,,gw",
-      "Green Wings,wings,3,,,gw",
-      "Gold Wings,wings,9,,,",
+      "name,category,aliases",
+      "Gold Wings,wings,gw",
+      "Green Wings,wings,gw",
+      "Gold Wings,wings,",
     ].join("\n");
     const result = parseItemCsv(csv, categories);
     expect(result.ok).toBe(false);
@@ -226,24 +276,13 @@ describe("parseItemCsv", () => {
     }
   });
 
-  it("accepts a file without the optional columns", () => {
-    const result = parseItemCsv("name,category,value\nMoon,emotes,12\n", categories);
-    expect(result).toEqual({
-      ok: true,
-      rows: [{ slug: "moon", name: "Moon", category: "emotes", value: 12, demand: null, existCount: null, aliases: [] }],
-    });
-  });
-
-  it("gives readable messages for bad numbers", () => {
-    const result = parseItemCsv("name,category,value,demand\nMoon,emotes,x,9\n", categories);
-    expect(result).toEqual({
-      ok: false,
-      errors: ["Line 2, value: must be a number", "Line 2, demand: must be a whole number from 1 to 5"],
-    });
+  it("accepts a file with only the required columns", () => {
+    const result = parseItemCsv("name,category\nMoon,emotes\n", categories);
+    expect(result.ok && result.rows[0]).toMatchObject({ slug: "moon", rap: null, rarity: null, aliases: [] });
   });
 
   it("rejects an empty file", () => {
-    expect(parseItemCsv("name,category,value\n", categories)).toEqual({
+    expect(parseItemCsv("name,category\n", categories)).toEqual({
       ok: false,
       errors: ["The file has no data rows."],
     });
@@ -287,12 +326,18 @@ describe("NFLU data files", () => {
     expect(config.categories).toEqual(expect.arrayContaining(["hats", "accessories"]));
   });
 
-  it("sample CSV is valid against the config, with Grey Evil Beanie under hats", () => {
-    const result = parseItemCsv(readFileSync("data/nflu-items.sample.csv", "utf8"), config.categories);
+  it("the catalog CSV imports cleanly, with the old sample items mapped onto catalog entries", () => {
+    const result = parseItemCsv(readFileSync("data/nflu-items.csv", "utf8"), config.categories);
     expect(result.ok).toBe(true);
-    if (result.ok) {
-      expect(result.rows.find((r) => r.name === "Grey Evil Beanie")?.category).toBe("hats");
-    }
+    if (!result.ok) return;
+    const owner = (term: string) =>
+      result.rows.find((r) => normalize(r.name) === term || r.aliases.includes(term))?.name;
+    expect(owner("hang")).toBe("Neighborly Hang");
+    expect(owner("grey evil beanie")).toBe("Grey Evil");
+    expect(owner("moon")).toBe("Moon");
+    expect(owner("griddy")).toBe("Griddy");
+    expect(owner("invis sturdy")).toBe("Invisible Sturdy");
+    expect(result.rows.find((r) => r.name === "Grey Evil")?.category).toBe("hats");
   });
 });
 

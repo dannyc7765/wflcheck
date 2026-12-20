@@ -1,7 +1,7 @@
 import { asc, desc, eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import type { GameConfig } from "@/lib/game-config";
-import type { ListItem } from "@/lib/search";
+import { compareByValue, type ListItem } from "@/lib/search";
 import { getDb } from "./index";
 import { games, itemAliases, items, seedValues } from "./schema";
 
@@ -35,10 +35,19 @@ export async function getGame(gameSlug: string): Promise<GameConfig | null> {
   return row?.config ?? null;
 }
 
-export type ItemDetail = ListItem & { seededAt: string };
+export type ItemDetail = ListItem & {
+  creator: string | null;
+  itemType: string | null;
+  communitySources: number;
+  event: string | null;
+  obtainableUntil: string | null;
+  observedAt: string | null; // when the current price was seen in-game
+};
 
 /**
- * Every active item of a game with its current seed value and aliases.
+ * Every active item of a game with its current price (latest seed_values row) and aliases.
+ * Items with no recorded sales are included with value null: "no price data yet" is
+ * information, and hiding them would make the list look incomplete.
  * Three small queries assembled in JS: a few hundred rows, so clarity beats one clever SQL join.
  */
 export async function getGameItems(gameSlug: string): Promise<ItemDetail[]> {
@@ -58,15 +67,20 @@ export async function getGameItems(gameSlug: string): Promise<ItemDetail[]> {
     .from(itemAliases)
     .where(eq(itemAliases.gameId, game.id));
 
-  // Newest first, so the first row seen per item is its current seed.
+  // Newest first, so the first row seen per item is its current price.
   const seedRows = await db
-    .select({ itemId: seedValues.itemId, value: seedValues.value, setAt: seedValues.setAt })
+    .select({
+      itemId: seedValues.itemId,
+      value: seedValues.value,
+      approx: seedValues.approx,
+      observedAt: seedValues.observedAt,
+    })
     .from(seedValues)
     .innerJoin(items, eq(items.id, seedValues.itemId))
     .where(eq(items.gameId, game.id))
     .orderBy(desc(seedValues.setAt), desc(seedValues.id));
 
-  const latestSeed = new Map<number, { value: number; setAt: Date }>();
+  const latestSeed = new Map<number, (typeof seedRows)[number]>();
   for (const s of seedRows) if (!latestSeed.has(s.itemId)) latestSeed.set(s.itemId, s);
 
   const aliasesByItem = new Map<number, string[]>();
@@ -75,21 +89,28 @@ export async function getGameItems(gameSlug: string): Promise<ItemDetail[]> {
   }
 
   return activeItems
-    .filter((i) => latestSeed.has(i.id))
     .map((i) => {
-      const seed = latestSeed.get(i.id)!;
+      const seed = latestSeed.get(i.id);
       return {
         slug: i.slug,
         name: i.name,
         category: i.category,
-        value: seed.value,
+        value: seed?.value ?? null,
+        approx: seed?.approx ?? false,
+        rarity: i.rarity,
+        communityRange: i.communityRange,
         demand: i.demand,
         existCount: i.existCount,
         aliases: (aliasesByItem.get(i.id) ?? []).sort(),
-        seededAt: seed.setAt.toISOString(),
+        creator: i.creator,
+        itemType: i.itemType,
+        communitySources: i.communitySources,
+        event: i.event,
+        obtainableUntil: i.obtainableUntil,
+        observedAt: seed?.observedAt ?? null,
       };
     })
-    .sort((a, b) => b.value - a.value || a.name.localeCompare(b.name));
+    .sort(compareByValue);
 }
 
 export async function getItem(gameSlug: string, itemSlug: string): Promise<ItemDetail | null> {

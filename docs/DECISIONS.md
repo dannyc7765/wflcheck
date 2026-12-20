@@ -200,6 +200,8 @@ One entry per meaningful technical choice. Each says what was decided, what else
 ## 11. Launch after the calculator and paste checker; reports and the engine come after
 *Planning change*
 
+> **Superseded in part by #18:** the release split still stands, but launch values are no longer hand-set community numbers. They are RAP from the game.
+
 - **Decision:**
   - **Release 1 (public launch):** value list, W/F/L calculator, paste checker, share links.
   - **Release 2:** trade reports and the valuation engine.
@@ -310,6 +312,8 @@ One entry per meaningful technical choice. Each says what was decided, what else
 ## 17. Research catalog: two value scales side by side, built from transcribed observations
 *Before the real-data import*
 
+> **Superseded in part by #19:** the database schema now has the catalog columns, and the importer reads this CSV.
+
 - **Decision:**
   - Transcribe screenshots and Discord posts into three username-free input files in `data/`:
     - `nflu-rap-observations.csv`: one row per item card seen
@@ -336,3 +340,62 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - The `creator` column stores Roblox creator names. They are public credits printed on each item card, not traders, and no trader, owner or leaderboard names are stored.
   - The `type` column comes from words in the official name (for example "...Backplate"), or is marked `type_from_picture`. 183 items stay `type_unknown` rather than being guessed.
   - In `nflu-labeled-trades.csv`, `label` is from the point of view of whoever gives the `give` items (W = they win). Most labels rest on one poll or one reply, so treat them as weak test cases.
+
+## 18. RAP is the primary value for launch; community values are shown but not used
+*Before the real-data import. Supersedes the hand-set community values in #11.*
+
+- **Decision:**
+  - The W/F/L verdict and the value list use **RAP**, the game's own average auction sale in coins.
+  - Community values appear only where they exist, labelled "community asking price (limited data)". They are never used in a verdict.
+  - Items with no recorded sales are left out of the verdict totals, with a warning that names them.
+  - Community values will be built from release-2 trade reports.
+- **Alternatives:**
+  - the original plan: hand-set community-scale values ("Moon 12")
+  - converting RAP to the community scale with one ratio
+  - counting unpriced items as 0
+  - hiding unpriced items
+- **Why:**
+  - **Community data is too thin:** the transcription found community values for 9 of 512 items, all from one seller's reposted asking prices. Asking prices also lean high. A verdict built on that would be wrong for almost every trade.
+  - **RAP covers more and is neutral:** it exists for 397 items. It comes from the game's own auction sales, not from anyone with items to sell, and it's verifiable: anyone can check it in-game.
+  - **No conversion ratio:** on the 5 overlapping items, coins per community unit range from about 317K to 2.4M. One ratio would invent precision.
+  - **Unpriced isn't 0:** a new Christmas item with no sales counted as 0 would make a trade look like a big loss. Leaving it out and saying so is honest, and the user can judge.
+- **Tradeoffs:**
+  - RAP is what things sold for, not what traders ask. Hyped items may trade above RAP, and the verdict won't know until trade reports exist.
+  - RAP comes from screenshots on one date, so it goes stale until the next import. 153 prices are approximate.
+  - A trade made mostly of unpriced items gets no verdict.
+
+## 19. Importing the catalog: extend the existing tables, RAP history in seed_values
+*Preparing the production import*
+
+- **Decision:**
+  - **Migration `0002` only adds columns:**
+    - on `items`: `rarity, item_type, creator, community_value, community_range, community_sources, event, obtainable_until, flags`
+    - on `seed_values`: `approx, observed_at`
+  - `seed_values` now holds RAP in coins, one append-only row per price change. Items with no recorded sales get no row.
+  - **"approx." prices:** the low-res collage, the 500 floor, values under 500, and very low prices for an item's rarity (`rap_lowres`, `rap_floor`, `rap_tiny`, `rap_low_for_rarity`).
+  - **Exist counts:** imported only when confirmed. Anything flagged `exist_count_unsure` is stored as null and hidden.
+  - **Rarity:** `Custom` is a seventh value with its own badge, not ranked above or below the others.
+  - **The importer:**
+    - always offers `--dry-run`, which reads inside a READ ONLY transaction and prints items added, updated and removed (with "now an alias of …" for merges)
+    - `--replace` deletes items missing from the file and clears the old value history; the default never deletes
+  - **The old sample items are replaced:**
+    - "Hang" becomes an alias of Neighborly Hang, and "Grey Evil Beanie" an alias of Grey Evil
+    - Moon, Griddy and Invisible Sturdy are matched by name
+    - their old community-scale values are cleared
+- **Alternatives:**
+  - a new `rap_values` table, or renaming `seed_values`
+  - a separate observations table holding every screenshot reading
+  - deleting and recreating everything
+  - a migration that deletes the old values
+- **Why:**
+  - **Additive migration:** the site that's live now keeps working after the migration, because it never reads the new columns. The order "migrate → import → deploy" has no broken window, and rollback is just "don't deploy".
+  - **Reusing `seed_values`:** with RAP as the launch value, RAP is the seed that the release-2 engine blends trade data into. The table already has the right shape: append-only, newest row wins, and an audit trail. A new table would duplicate it.
+  - **Clearing the old values in the import, not the migration:** "12" and "7,080,000" in one history would make a fake price jump. Doing it in an explicit `--replace` import, shown in the dry run first, keeps the deletion visible and reviewed instead of hidden in a migration.
+  - **Dry run inside a read-only transaction:** Postgres itself refuses writes, so the preview can't change anything even by mistake. It was tested: an UPDATE in that mode fails.
+  - **Hiding unconfirmed exist counts:** a wrong scarcity number ("only 999 exist") moves prices. No number is better than a guess.
+- **Tradeoffs:**
+  - The name `seed_values` is a little less obvious now, so the schema comment explains it.
+  - `items.flags` is a plain text array, not a validated enum. It's for display and review, not logic, except the approx flags, which are read at import.
+  - `--replace` is powerful. It's opt-in and always preceded by a dry run.
+  - Old item URLs for removed items (`/nflu/items/hang`, `/nflu/items/grey-evil-beanie`) now return 404. That's acceptable before the public launch.
+

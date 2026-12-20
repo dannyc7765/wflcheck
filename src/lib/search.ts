@@ -6,7 +6,10 @@ export type ListItem = {
   slug: string;
   name: string;
   category: string;
-  value: number;
+  value: number | null; // RAP in coins; null = no recorded sales yet
+  approx: boolean; // low-confidence price, shown with an "approx." marker
+  rarity: string | null;
+  communityRange: string | null; // community asking price, limited data
   demand: number | null;
   existCount: number | null;
   aliases: string[]; // already normalized
@@ -57,24 +60,32 @@ export function matchScore(item: ListItem, normalizedQuery: string): number {
   return best;
 }
 
-/** Filter by query, category and value range; best matches first, then highest value. */
+/** Highest price first; items with no price data go last, then by name. */
+export function compareByValue(a: Pick<ListItem, "value" | "name">, b: Pick<ListItem, "value" | "name">): number {
+  if (a.value !== b.value) {
+    if (a.value === null) return 1;
+    if (b.value === null) return -1;
+    return b.value - a.value;
+  }
+  return a.name.localeCompare(b.name);
+}
+
+/**
+ * Filter by query, category and value range; best matches first, then highest value.
+ * A value range only keeps items that have a price.
+ */
 export function filterItems(items: ListItem[], filter: ItemFilter): ListItem[] {
   const query = normalize(filter.query ?? "");
   const scored: { item: ListItem; score: number }[] = [];
 
   for (const item of items) {
     if (filter.category && item.category !== filter.category) continue;
-    if (filter.minValue !== undefined && item.value < filter.minValue) continue;
-    if (filter.maxValue !== undefined && item.value > filter.maxValue) continue;
+    if (filter.minValue !== undefined && (item.value === null || item.value < filter.minValue)) continue;
+    if (filter.maxValue !== undefined && (item.value === null || item.value > filter.maxValue)) continue;
     const score = matchScore(item, query);
     if (score > 0) scored.push({ item, score });
   }
 
-  scored.sort(
-    (a, b) =>
-      b.score - a.score ||
-      b.item.value - a.item.value ||
-      a.item.name.localeCompare(b.item.name),
-  );
+  scored.sort((a, b) => b.score - a.score || compareByValue(a.item, b.item));
   return scored.map((s) => s.item);
 }

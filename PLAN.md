@@ -5,21 +5,28 @@ NFL Universe Football (NFLU) players trade cosmetics, and everyone quotes values
 
 What you've decided so far: you'll hand-build the seed list, the stack is TypeScript + Next.js, you'll buy a custom domain, and you'll contact the Discord mods at launch.
 
-**Status (Dec 19, 2026):** milestone 1 is live at https://nfl-values.vercel.app. Delivery is split into two releases (see §8): the public launch comes after the calculator and the paste checker, and trade reports plus the valuation engine follow as release 2. The reasons for each technical choice are in [docs/DECISIONS.md](docs/DECISIONS.md).
+**Status (Dec 20, 2026):** milestone 1 is live at https://wflcheck.com. A 512-item catalog built from in-game screenshots is ready to import, and it replaces the 5 sample items. **Values are now RAP**, the game's own average auction sale in coins. Community values were too thin to launch on (9 items, one seller); see docs/DECISIONS.md #18. Delivery is split into two releases (see §8): the public launch comes after the calculator and the paste checker, and trade reports plus the valuation engine follow as release 2. The reasons for each technical choice are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ---
 
 ## 1. Open questions (not blocking: I'll use the default in brackets unless you say otherwise)
 1. **Variants:** are color or shiny variants separate items ("Grey Evil Beanie" vs "Red Evil Beanie")? [Yes, each variant is its own item with its own aliases.]
 2. **What "+" means in a quote:** "Hang 15+" means "15 or a bit more"? [We store 15 and ignore the "+".]
-3. **Demand scale:** [1–5, set by you. It isn't computed from data in the MVP.]
+3. **Demand scale:** [1–5, set by you. It isn't computed from data in the MVP.] Hidden when unknown.
 4. **Robux:** are item-for-Robux trades allowed in the server? [Treat Robux like USD: not supported, and the parser shows a notice.]
 5. **The existing value source:** keep looking for whoever started "Moon 12". If it's a person's list, credit them or collaborate with them rather than copy it (see Risks).
 6. **Domain name:** ✅ decided: **WFLCheck** at **wflcheck.com**. The name is game-agnostic, so the homepage is a hub for all games (see docs/DECISIONS.md #13).
 
 ## 2. Final MVP scope
 **In:**
-1. **Value list** (`/nflu`): search over names and aliases, filters by category and value range, and value, demand and exist count shown per item. Each value carries a Seeded / Blended / Trade-based badge.
+1. **Value list** (`/nflu`): search over names and aliases, filters by category and value range (typed like players write it: "500k", "2m").
+   - **Each item shows:**
+     - its **RAP** in coins, with an "approx." marker when the price is low-confidence
+     - a **rarity badge**: Diamond, Amethyst, Ruby, Gold, Silver, Bronze, plus **Custom** as its own badge (not ranked)
+     - "Community asking price (limited data)" only where one exists
+     - the exist count **only when confirmed**
+   - Items with no recorded sales are listed as "No price data yet".
+   - *(Release 2)* a Seeded / Blended / Trade-based badge once trade data exists.
    **Item pages** (`/nflu/items/[slug]`): server-rendered with ISR (pages are pre-built and refreshed on a timer), titled "[Item] value – NFL Universe Football", plus a `sitemap.xml`.
 2. **Calculator** (`/nflu/calculator`): two sides, item picker, totals, a W/F/L verdict, and a plain explanation.
 3. **Paste checker** (`/nflu/check`): paste text, see parsed chips you can correct, and get a verdict.
@@ -66,11 +73,15 @@ What you've decided so far: you'll hand-build the seed list, the stack is TypeSc
   - columns: `id, slug ("nflu"), name, config (JSON)`
   - config holds: categories, value unit label, fair-band %, decay half-life, lingo stop-words, safety-page links
   - Adding Steal a Brainrot = one new games row plus a CSV import. No code changes.
-- **items**: `id, game_id, slug, name, category, exist_count (nullable), demand (1–5, nullable), active`
+- **items**: `id, game_id, slug, name, category, exist_count (nullable; confirmed counts only), demand (1–5, nullable), active`
+  - plus catalog fields (DECISIONS.md #19): `rarity, item_type, creator, community_value, community_range, community_sources, event, obtainable_until, flags`
 - **item_aliases**
   - columns: `item_id, game_id, alias (normalized)`
   - unique on `(game_id, alias)`, so one alias can never point to two items
-- **seed_values**: `item_id, value, set_at, note`. This is append-only; the newest row is the current seed, so you keep an audit trail.
+- **seed_values**: `item_id, value, approx, observed_at, set_at, note`.
+  - The value is **RAP in coins**.
+  - The table is append-only; the newest row is the current price, so you keep an audit trail and a price history.
+  - Items with no recorded sales have no row (unknown, never 0).
 - **trade_reports**: `id, game_id, created_at, fingerprint (hashed), status (accepted | pending_review | rejected), flags (JSON)`
   - We never store the raw pasted text, because it can contain Roblox usernames, which are personal data.
 - **trade_report_items**: `report_id, side (give | get), item_id, qty`
@@ -136,10 +147,15 @@ Run once a day for each item X, using **yesterday's published values** for all o
 9. **Damping:** the published value can change at most ±25% per day from yesterday, so a bad batch can't crash an item overnight.
 10. **Label:** c < 0.2 is "Seeded", 0.2–0.7 is "Blended", > 0.7 is "Trade-based". The badge says "based on N trades from M sources, last 90 days".
 
-**Verdict (W/F/L):**
+**Verdict (W/F/L)** *(changed for launch, DECISIONS.md #18)*:
+- **Values are RAP** (the game's average auction sale in coins). Community asking prices are shown where they exist, but they are never used in the verdict.
+- Items with **no price data are left out of both totals**, and the verdict warns: "X items have no price data yet and aren't counted: …".
+  - If one side has nothing priced, there is no verdict.
 - `diff = (get − give) / give`
 - Fair if |diff| ≤ 10% (game config); Win if above that, Loss if below
-- The explanation reads like "You give 27, you get 31 (+15%) → Win", plus a note on any items valued with low confidence
+- The explanation reads like "You give C$ 7.08M, you get C$ 6.49M (−8%) → Fair", plus "N prices are approximate" when any are.
+- Implemented and tested in `src/lib/verdict.ts`, ahead of the M2 UI.
+- In release 2, RAP is the "seed" that trade data blends into (steps 7–8 above). Trade reports are how community values get built.
 - Rejected or pending reports never touch the math; rejecting a batch and recomputing **is** the rollback.
 
 ## 6. Paste-checker parser (pure function: `parse(text, itemIndex, gameConfig)`)
@@ -165,6 +181,8 @@ Run once a day for each item X, using **yesterday's published values** for all o
      - score = the best of token-prefix match ("olymp" → "olympus") and normalized Damerau-Levenshtein similarity (an edit distance that counts swapped letters as one edit)
      - a category word in the chunk ("wings") restricts candidates to that category
      - score ≥ 0.85 auto-matches; 0.65–0.85 shows "Did you mean…?" with the top 3; below that the chunk is shown red as unmatched
+   - d. **Ambiguous phrases always ask.** If a phrase matches several items about equally ("zeus thunder" fits three Zeus items, "black messy" fits Black Messy Wavy and Messy Style In Black), never pick one. Show the candidates and let the user choose.
+     - Catalog merges marked `merge_unsure` stay as aliases, but their chips show the matched item so the user can correct it.
 7. **Output:** `[{ raw, side, qty, item | null, score, alternatives[] }]`. The UI shows chips; tapping a chip opens a picker to correct it; the verdict updates live.
 - **Tests** (Vitest table tests) use the real examples from the channel: "olymp wings", "Pbnj", "scsne", "Moon 12", "2x griddy + hang for olymp wings", "lf an emote <9" (yields no items and a GET-only note), mixed separators, and the money notice.
 
@@ -225,8 +243,8 @@ Run once a day for each item X, using **yesterday's published values** for all o
    - counts `paste_check`
 4. **Launch checklist, then go public.**
    - custom domain connected, `NEXT_PUBLIC_SITE_URL` set
-   - about 150 hand-seeded items, reviewed by one or two experienced traders
-   - a short "How values are set" page (hand-set by the maintainer for now; trade data comes in release 2)
+   - the catalog imported (512 items, RAP from in-game screenshots), with the flagged entries reviewed
+   - a short "How values are set" page: RAP is the game's average auction sale, "approx." marks low-confidence prices, and community values come from trade reports in release 2
    - test a share link in a private Discord server: the card shows both sides and the verdict
    - Lighthouse mobile ≥ 90; load test (check for `x-vercel-cache: HIT`)
    - **then contact the mods and launch.**
@@ -237,7 +255,9 @@ Run once a day for each item X, using **yesterday's published values** for all o
 
 ## 9. Biggest risks
 **Technical**
-- **Seed quality:** hand-built values that are wrong on day 1 cost credibility. Mitigation: start with about 150 high-traffic items quoted in the channel, label them "Seeded", and have one or two traders review them before launch.
+- **Value quality:**
+  - RAP comes from one day of screenshots, so it goes stale, and 153 prices are approximate.
+  - Mitigation: show "approx." honestly, re-import from fresh screenshots (`npm run catalog:build`, then `db:import --dry-run`), and let release-2 trade reports correct prices.
 - **Cold start:** too few reports means values stay seeded for weeks. This is acceptable by design (blending), and the checker → "report this trade" flow is the main way reports come in.
 - **Parser accuracy on new slang:** mitigated by easy correction chips plus admin alias imports; track unmatched-chunk rates.
 - **Free-tier limits:**

@@ -11,22 +11,9 @@
  * (the Discord "Lava Scene 20-22" scale). See DECISIONS.md #17.
  */
 
-export const RARITIES = ["Diamond", "Amethyst", "Ruby", "Gold", "Silver", "Bronze", "Custom"] as const;
+export { parseRap } from "./coins";
 
-/**
- * "C$ 252K" -> 252000, "1.82M" -> 1820000, "94,199" -> 94199.
- * 0 means "no recorded sales" in-game, so it becomes null (unknown), never 0.
- * Returns undefined for text that isn't a price, so callers can flag it.
- */
-export function parseRap(raw: string): number | null | undefined {
-  const s = raw.replace(/C\$/i, "").replace(/,/g, "").trim().toUpperCase();
-  if (s === "") return null;
-  const m = /^(\d+(?:\.\d+)?)([KM]?)$/.exec(s);
-  if (!m) return undefined;
-  const mult = m[2] === "M" ? 1_000_000 : m[2] === "K" ? 1_000 : 1;
-  const n = Math.round(Number(m[1]) * mult);
-  return n === 0 ? null : n;
-}
+export const RARITIES = ["Diamond", "Amethyst", "Ruby", "Gold", "Silver", "Bronze", "Custom"] as const;
 
 /** Automatic confidence flags for a RAP value (hand flags come from the CSV). */
 export function rapFlags(rap: number | null): string[] {
