@@ -272,3 +272,37 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Tradeoffs:**
   - The old host name is hard-coded.
   - Changing `NEXT_PUBLIC_SITE_URL` takes a redeploy to take effect, because Next reads redirects at build time.
+
+## 15. Partial Prefetching explicitly off
+*Before launch, fixing a build warning*
+
+- **Decision:** set `partialPrefetching: false` next to `cacheComponents: true`.
+- **Alternatives:**
+  - `true`, which Next recommends for new apps and plans to make the default
+  - leaving it unset, which behaves like `false` but logs a warning on every build
+- **Why:**
+  - With it on, Next serves the page shell for any matching URL before the real render finishes.
+  - Tested locally: `/nflu/items/does-not-exist` and `/nope` returned **200** instead of 404. Search engines would index typo URLs as real pages ("soft 404s"), and broken links would look fine.
+  - With it off, the first visit to a URL waits for the full render, so the status code is right: 404 for unknown items, 200 for real ones.
+- **Tradeoffs:**
+  - The first visit to an item added after the last build waits for one full render instead of showing a shell instantly. After that the page is cached.
+  - Link prefetching works the older, per-link way.
+  - Next says it will turn this on everywhere in the next major version. Before upgrading, we'll need another way to send real 404s.
+
+## 16. Build warnings: override ESLint peer ranges, accept drizzle-kit's old esbuild
+*Before launch, fixing install warnings*
+
+- **Decision:**
+  - Keep ESLint 10.
+  - In `package.json` `overrides`, tell npm that `eslint-plugin-import`, `eslint-plugin-jsx-a11y` and `eslint-plugin-react` should use the project's ESLint.
+  - Leave the `@esbuild-kit` deprecation notices and the `npm audit` esbuild advisory as they are.
+- **Alternatives:**
+  - downgrading to ESLint 9: tried, but npm marks it "no longer supported", so it swaps three warnings for an unsupported tool
+  - `npm audit fix --force`, which would downgrade drizzle-kit from 0.31 to 0.18 and break migrations
+  - an override that forces a newer esbuild into drizzle-kit's loader
+- **Why:**
+  - **ESLint:** `eslint-config-next` 16.5.3 accepts ESLint 9 or later. Its three plugins haven't added v10 to their declared peer range yet, even in their latest versions, but lint runs cleanly on v10. The override records that choice instead of hiding it.
+  - **esbuild:** the advisory (GHSA-67mh-4wv8-2f99) is about esbuild's development server. The old esbuild only arrives through `drizzle-kit`, a command-line tool I run locally for migrations. It never serves requests and isn't part of the deployed site, and the newest drizzle-kit still depends on it.
+- **Tradeoffs:**
+  - If one of those plugins truly breaks on ESLint 10, npm won't warn us; we'd find out when `npm run lint` fails.
+  - Two deprecation lines and "4 moderate vulnerabilities" stay in the install log until drizzle-kit drops `@esbuild-kit`. Remove the overrides once the plugins declare ESLint 10.
