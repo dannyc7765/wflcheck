@@ -762,3 +762,21 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Tradeoffs:**
   - `'unsafe-inline'` scripts means the CSP wouldn't stop an injected inline script. React escapes everything rendered, and there's no `dangerouslySetInnerHTML` in the app.
   - Adding any third-party script later means editing the policy, which is deliberate.
+
+## 35. Value list renders 100 rows at a time
+*Launch readiness: Lighthouse mobile performance on /nflu was 85 (Total Blocking Time 600 ms)*
+
+- **Decision:** the value list renders the first 100 matching rows, plus a "Show 100 more" button. Search and filters still run over every item in the browser. Changing a filter starts again from the top. The limit is `PAGE_SIZE` in `ValueList.tsx`.
+- **Alternatives:**
+  - a virtualized list library
+  - CSS `content-visibility: auto`
+  - server-side pagination
+- **Why:**
+  - All 720 rows (each a link, a badge and often an approx. button) meant 774 ms of style and layout plus a 485 ms long task while hydrating.
+  - Rendering 100 rows removes most of that with ~15 lines of code and no new dependency.
+  - Virtualization adds a library and breaks find-in-page and screen-reader list counts.
+  - `content-visibility` skips painting but not React's hydration work.
+  - Server pagination would add requests on every keystroke and lose the instant search (#5).
+- **Tradeoffs:**
+  - Scrolling the whole list takes taps.
+  - Rows past 100 aren't in the initial HTML, but every item page is in the sitemap, so search engines still find them.

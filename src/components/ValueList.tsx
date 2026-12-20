@@ -8,7 +8,14 @@ import { parseRap } from "@/lib/coins";
 import { Price, RarityBadge } from "./ItemBadges";
 
 /**
- * Search and filters run in the browser over the full list (a few hundred items).
+ * Rows rendered at first, and per "Show more" tap. Rendering and hydrating all 720
+ * rows cost ~600 ms of blocking time on a mid-range phone (Lighthouse 85); search and
+ * filters still run over every item. See DECISIONS.md #35.
+ */
+const PAGE_SIZE = 100;
+
+/**
+ * Search and filters run in the browser over the full list (several hundred items).
  * Why: each keystroke is instant on a phone and costs zero server requests;
  * the list itself arrives inside the cached page HTML.
  */
@@ -25,6 +32,12 @@ export function ValueList({
   const [category, setCategory] = useState("");
   const [minValue, setMinValue] = useState("");
   const [maxValue, setMaxValue] = useState("");
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  // Any filter change starts again from the top of the new results.
+  const filter = (set: (v: string) => void) => (e: { target: { value: string } }) => {
+    set(e.target.value);
+    setLimit(PAGE_SIZE);
+  };
 
   // Accept amounts the way players write them: "500k", "1.5m", "94,199".
   const toCoins = (s: string) => parseRap(s) ?? undefined;
@@ -46,7 +59,7 @@ export function ValueList({
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={filter(setQuery)}
             placeholder='Search, e.g. "olymp wings"'
             className={inputClass}
             autoComplete="off"
@@ -55,7 +68,7 @@ export function ValueList({
         <div className="grid grid-cols-3 gap-2">
           <label>
             <span className="sr-only">Category</span>
-            <select value={category} onChange={(e) => setCategory(e.target.value)} className={inputClass}>
+            <select value={category} onChange={filter(setCategory)} className={inputClass}>
               <option value="">All</option>
               {categories.map((c) => (
                 <option key={c} value={c}>
@@ -69,7 +82,7 @@ export function ValueList({
             <input
               type="text"
               value={minValue}
-              onChange={(e) => setMinValue(e.target.value)}
+              onChange={filter(setMinValue)}
               placeholder="Min (500k)"
               className={inputClass}
             />
@@ -79,7 +92,7 @@ export function ValueList({
             <input
               type="text"
               value={maxValue}
-              onChange={(e) => setMaxValue(e.target.value)}
+              onChange={filter(setMaxValue)}
               placeholder="Max (2m)"
               className={inputClass}
             />
@@ -91,8 +104,8 @@ export function ValueList({
         {results.length} of {items.length} items
       </p>
 
-      <ul className="divide-y divide-black/10 dark:divide-white/15">
-        {results.map((item) => (
+      <ul aria-label="Items" className="divide-y divide-black/10 dark:divide-white/15">
+        {results.slice(0, limit).map((item) => (
           // The whole row is clickable through the link's ::after overlay, but the
           // "approx." button sits above it and isn't nested inside the <a>.
           <li key={item.slug} className="relative flex items-center justify-between gap-3 py-3">
@@ -123,6 +136,16 @@ export function ValueList({
           </li>
         ))}
       </ul>
+
+      {results.length > limit && (
+        <button
+          type="button"
+          onClick={() => setLimit((n) => n + PAGE_SIZE)}
+          className="min-h-11 w-full rounded-lg border border-black/20 px-4 py-2 font-medium dark:border-white/25"
+        >
+          Show {Math.min(PAGE_SIZE, results.length - limit)} more ({results.length - limit} not shown)
+        </button>
+      )}
 
       {results.length === 0 && (
         <p className="py-6 text-center opacity-70">No items found. It may not be in the list yet.</p>

@@ -18,3 +18,14 @@ test("security headers are sent", async ({ page }) => {
   expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
   expect(headers["permissions-policy"]).toContain("camera=()");
 });
+
+test("value list renders 100 rows first, then more on tap; search covers every item", async ({ page }) => {
+  await open(page, "/nflu");
+  const rows = page.getByRole("list", { name: "Items" }).getByRole("listitem");
+  await expect(rows).toHaveCount(100);
+  await page.getByRole("button", { name: /^Show 100 more/ }).tap();
+  await expect(rows).toHaveCount(200);
+  // An item far down the alphabet is still found by search.
+  await page.getByRole("searchbox", { name: "Search items" }).fill("zeus handheld");
+  await expect(rows.first()).toContainText("Zeus Handheld Thunderbolt");
+});
