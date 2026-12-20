@@ -75,8 +75,22 @@ export function computeVerdict(give: TradeItem[], get: TradeItem[], fairBand = F
 
 export const VERDICT_WORD = { W: "Win", F: "Fair", L: "Lose" } as const;
 
-/** "+8%", "-12%", "0%": signed, whole percent. */
+/** Past this, a percentage stops meaning much ("+451%"), so show a multiple ("5.5x"). */
+const MULTIPLE_FROM = 2;
+
+/** The bigger side as a multiple of the smaller, when the trade is lopsided (> 2x); else null. */
+function multiple(diff: number): number | null {
+  const ratio = 1 + Math.abs(diff);
+  return ratio > MULTIPLE_FROM + 1e-9 ? ratio : null;
+}
+
+/**
+ * "+8%", "-12%", "0%": signed, whole percent. Over 2x it's "4.6x" instead, unsigned:
+ * the Win/Lose word next to it already says which way.
+ */
 export function formatDiff(diff: number): string {
+  const m = multiple(diff);
+  if (m !== null) return `${m.toFixed(1)}x`;
   const pct = Math.round(diff * 100);
   return `${pct > 0 ? "+" : pct < 0 ? "\u2212" : ""}${Math.abs(pct)}%`;
 }
@@ -93,12 +107,10 @@ export function explainVerdict(v: Verdict, format: (n: number) => string): strin
       : "Nothing on the get side has a price yet, so there's nothing to compare.";
   }
   const band = `${Math.round(FAIR_BAND * 100)}%`;
-  const reason =
-    v.verdict === "F"
-      ? `within the ${band} fair band`
-      : v.verdict === "W"
-        ? `you get ${formatDiff(v.diff).slice(1)} more than you give`
-        : `you give ${formatDiff(v.diff).slice(1)} more than you get`;
+  const m = multiple(v.diff);
+  const more = (a: string, b: string) =>
+    m !== null ? `you ${a} ${m.toFixed(1)}x what you ${b}` : `you ${a} ${formatDiff(v.diff!).slice(1)} more than you ${b}`;
+  const reason = v.verdict === "F" ? `within the ${band} fair band` : v.verdict === "W" ? more("get", "give") : more("give", "get");
   const pct = v.verdict === "F" ? ` (${formatDiff(v.diff)})` : ""; // W/L already say it in words
   return `You give ${format(v.giveTotal)}, you get ${format(v.getTotal)}${pct}: ${reason}.`;
 }

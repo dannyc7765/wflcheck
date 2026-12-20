@@ -53,6 +53,18 @@ describe("computeVerdict (RAP)", () => {
     expect(formatDiff(0.004)).toBe("0%");
   });
 
+  it("shows lopsided trades (over 2x) as a multiple, not a huge percentage", () => {
+    expect(formatDiff(1)).toBe("+100%"); // exactly 2x is still a percentage
+    expect(formatDiff(3.6)).toBe("4.6x");
+    expect(formatDiff(-3.6)).toBe("4.6x"); // unsigned: the verdict word says which way
+    expect(explainVerdict(computeVerdict([i("A", 100)], [i("B", 460)]), fc)).toBe(
+      "You give C$ 100, you get C$ 460: you get 4.6x what you give.",
+    );
+    expect(explainVerdict(computeVerdict([i("A", 460)], [i("B", 100)]), fc)).toBe(
+      "You give C$ 460, you get C$ 100: you give 4.6x what you get.",
+    );
+  });
+
   it("multiplies by quantity", () => {
     const v = computeVerdict([i("Griddy", 50, false, 2)], [i("Moon", 100)]);
     expect(v.giveTotal).toBe(100);

@@ -722,3 +722,18 @@ One entry per meaningful technical choice. Each says what was decided, what else
   1. **Items:** Olympus Wings, Smith Knicks, Flow State, Griddy, PBNJ, OG Valk. The Custom items (Injured Griddy, Sparkle Time Valkyrie) are skipped.
   2. **Source rule:** 2+ different posters within 30 days. **Never use a single seller's claims about their own item.**
   3. **No lean.** The "Including community estimates" box shows the ranges only. The verdict stays RAP-only.
+
+## 33. Lopsided trades show a multiple ("4.6x") instead of a percentage
+*Launch readiness. Display only; the verdict rule (#20) is unchanged.*
+
+- **Decision:** when the bigger side is worth more than 2x the smaller, the difference shows as "4.6x" (one decimal, no sign) and the sentence says "you get 4.6x what you give". Up to and including 2x it stays a signed percentage ("+100%"). The threshold is one constant, `MULTIPLE_FROM` in `src/lib/verdict.ts`.
+- **Alternatives:**
+  - always a percentage
+  - always a multiple
+  - a signed multiple ("−4.6x")
+- **Why:**
+  - "+451%" is hard to read and looks like a bug.
+  - Traders already say "that's 4x" for lopsided trades.
+  - Near the fair band, percentages are clearer: "1.1x" hides the difference between 8% and 12%.
+  - No sign, because "−4.6x" reads as a negative multiple, and the Win/Lose word beside it already gives the direction.
+- **Tradeoffs:** two formats for one number. The switch happens far from the 10% band, so no verdict sits near it.
