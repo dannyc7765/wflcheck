@@ -20,7 +20,9 @@ export function securityHeaders(dev: boolean): { key: string; value: string }[] 
     "base-uri 'self'",
     "form-action 'self'",
     "object-src 'none'",
-    ...(dev ? [] : ["upgrade-insecure-requests"]),
+    // No upgrade-insecure-requests: Vercel's HSTS already forces HTTPS, and on a plain
+    // http://localhost production build (the e2e suite) it rewrote every script to https
+    // and broke hydration. Caught by CI.
   ].join("; ");
 
   return [

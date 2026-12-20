@@ -20,6 +20,8 @@ describe("securityHeaders", () => {
     expect(csp).toContain("object-src 'none'");
     expect(csp).not.toContain("unsafe-eval");
     expect(csp).not.toMatch(/https:\/\//);
+    // It would rewrite scripts to https on http://localhost builds and break hydration.
+    expect(csp).not.toContain("upgrade-insecure-requests");
   });
 
   it("dev CSP allows what next dev and the analytics debug script need", () => {

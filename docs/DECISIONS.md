@@ -750,6 +750,7 @@ One entry per meaningful technical choice. Each says what was decided, what else
     - a Permissions-Policy that turns off camera, microphone, location, payment, USB and topics
   - HSTS is already sent by Vercel.
   - Scripts are allowed with `'unsafe-inline'` and **no nonce**. Dev mode adds `'unsafe-eval'` and websockets for `next dev`.
+  - **No `upgrade-insecure-requests`:** the first version had it, and CI caught it breaking hydration. On the http://localhost production build it rewrote every script URL to https. Vercel's HSTS already forces HTTPS, and all assets are same-origin.
   - The e2e helper `open()` records `securitypolicyviolation` events and fails the test if any fire, and one e2e test checks the headers are present.
 - **Alternatives:**
   - a nonce-based strict CSP via middleware

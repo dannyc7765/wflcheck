@@ -21,8 +21,16 @@ export async function open(page: Page, path: string) {
       window.__cspViolations!.push(`${e.violatedDirective} blocked ${e.blockedURI || "inline"}`);
     });
   });
+  // A blocked or failed same-origin script is just as fatal and isn't a CSP "violation"
+  // (an upgrade-insecure-requests rewrite to https://localhost was exactly this).
+  const failed: string[] = [];
+  page.on("requestfailed", (r) => {
+    const url = new URL(r.url());
+    if (url.hostname === "localhost" && r.resourceType() === "script") failed.push(`${r.url()}: ${r.failure()?.errorText}`);
+  });
   const response = await page.goto(path, { waitUntil: "networkidle" });
   const violations = await page.evaluate(() => window.__cspViolations ?? []);
   if (violations.length > 0) throw new Error(`CSP violations on ${path}:\n${violations.join("\n")}`);
+  if (failed.length > 0) throw new Error(`Scripts failed to load on ${path}:\n${failed.join("\n")}`);
   return response;
 }
