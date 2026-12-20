@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { formatCoins } from "@/lib/coins";
 import { filterItems, type ListItem } from "@/lib/search";
-import { ApproxMark } from "./ItemBadges";
+import { ApproxMark } from "./ApproxMark";
 
 /**
  * Search box with tap-to-add results. Same alias- and typo-aware search as the value
@@ -51,25 +51,22 @@ export function ItemPicker({
       {query.trim() !== "" && (
         <ul className="mt-1 divide-y divide-black/10 rounded-lg border border-black/15 dark:divide-white/15 dark:border-white/20">
           {results.map((item) => (
-            <li key={item.slug}>
+            // Stretched button (::after overlay) so the "approx." button isn't nested inside it.
+            <li key={item.slug} className="relative flex min-h-12 items-center gap-2 px-3 py-2 hover:bg-black/5 dark:hover:bg-white/10">
               <button
                 type="button"
                 onClick={() => {
                   onPick(item);
                   setQuery("");
                 }}
-                className="flex min-h-12 w-full items-center justify-between gap-3 px-3 py-2 text-left hover:bg-black/5 dark:hover:bg-white/10"
+                className="flex min-w-0 flex-1 items-center justify-between gap-3 text-left after:absolute after:inset-0"
               >
                 <span className="min-w-0 truncate font-medium">{item.name}</span>
                 <span className="shrink-0 text-sm tabular-nums opacity-80">
                   {item.value === null ? "no price" : formatCoins(item.value)}
-                  {item.approx && (
-                    <span className="ml-1">
-                      <ApproxMark />
-                    </span>
-                  )}
                 </span>
               </button>
+              {item.approx && <ApproxMark />}
             </li>
           ))}
           {results.length === 0 && <li className="px-3 py-3 text-sm opacity-70">No items found.</li>}

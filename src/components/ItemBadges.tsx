@@ -1,5 +1,5 @@
 import { formatCoins } from "@/lib/coins";
-import { APPROX_NOTE } from "@/lib/site";
+import { ApproxMark } from "./ApproxMark";
 
 /**
  * Rarity colours match the in-game card colours, so players recognise them.
@@ -28,7 +28,15 @@ export function RarityBadge({ rarity }: { rarity: string | null }) {
 }
 
 /** Price in coins, or a plain "no price data" note. Approximate prices get a small marker. */
-export function Price({ value, approx, size = "md" }: { value: number | null; approx: boolean; size?: "md" | "lg" }) {
+export function Price({
+  value,
+  approx,
+  size = "md",
+}: {
+  value: number | null;
+  approx: boolean;
+  size?: "md" | "lg";
+}) {
   const big = size === "lg" ? "text-4xl" : "text-lg";
   if (value === null) {
     return <span className={`${size === "lg" ? "text-xl" : "text-sm"} opacity-70`}>No price data yet</span>;
@@ -41,11 +49,3 @@ export function Price({ value, approx, size = "md" }: { value: number | null; ap
   );
 }
 
-/** The "approx." marker. Same look and same explanation everywhere it appears. */
-export function ApproxMark() {
-  return (
-    <abbr title={APPROX_NOTE} className="rounded bg-black/10 px-1 text-xs no-underline dark:bg-white/15">
-      approx.
-    </abbr>
-  );
-}

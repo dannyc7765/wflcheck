@@ -92,6 +92,22 @@ describe("parseTrade: real posts from data/nflu-labeled-trades.csv", () => {
   });
 });
 
+describe("parseTrade: single phrases (pinned so search changes can't move them)", () => {
+  it.each([
+    ["void delacies", "exact", "void-delicacies"],
+    ["olymp wings", "prefix", "olympus-wings"],
+    ["void spark", "prefix", "void-sparkle-trail"],
+  ])("%s -> %s %s", (text, kind, slug) => {
+    expect(parse(text).phrases).toMatchObject([{ kind, slug }]);
+  });
+
+  it("zeus thunder stays ambiguous between the three Zeus items", () => {
+    expect(parse("zeus thunder").phrases).toMatchObject([
+      { kind: "ambiguous", slug: null, candidates: ["zeus-thunderbolt", "zeus-handheld-thunderbolt", "zeus-rainbow-thunderbolt"] },
+    ]);
+  });
+});
+
 describe("parseTrade: quantities, lingo and edge cases", () => {
   it("handles 2x / x2 / leading numbers", () => {
     const p = parse("2x griddy + hang for olymp wings");

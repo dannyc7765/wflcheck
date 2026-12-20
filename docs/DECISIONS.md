@@ -569,3 +569,30 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Tradeoffs:**
   - If you type the correct start of one item while meaning a misspelled other item, the other item won't show until you type more. That's rare, and typing one more letter fixes it.
   - The tooltip (`title`) doesn't appear on tap on phones. Item pages and the value list intro show the sentence as text, which covers phones.
+
+## 27. "approx." is a tappable button with a popover, not a tooltip
+*Launch polish. Builds on #26.*
+
+- **Decision:**
+  - `ApproxMark` (`src/components/ApproxMark.tsx`) is a `<button>` with `aria-expanded` and `aria-controls`. Tap, Enter or Space opens a small note showing `APPROX_NOTE`; a second tap, a tap outside or Escape closes it.
+  - After opening, the note measures itself and slides sideways to stay 16px inside the screen, so it fits wherever the marker sits (right-aligned prices, the big price on an item page, calculator rows).
+  - **The marker never sits inside a link or a button:**
+    - value-list rows use a "stretched link": the item name is the `<a>`, and its `::after` overlay covers the row
+    - item-search results use a stretched button the same way
+    - the marker sits above the overlay (`z-10`), and `z-40` while open
+  - Text near the marker is faded with a colour (`text-foreground/80`), not `opacity`.
+- **Alternatives:**
+  - keep the `title` tooltip
+  - a native `<details>` element
+  - a popover library (Radix, Floating UI)
+  - the HTML `popover` attribute
+- **Why:**
+  - **Phones:** most visitors are on phones, where `title` never shows. The explanation has to be one tap away.
+  - **Button, not `<details>`:** `<details>` can't sit inside a flex row of prices without breaking the layout, and it doesn't close on an outside tap.
+  - **No library:** one popover, about 40 lines, with nothing else to position. Floating UI would be a dependency for a single tooltip. The `popover` attribute's light-dismiss is attractive, but anchoring it next to the marker still needs CSS anchor positioning, which isn't in every Safari version yet.
+  - **Stretched links:** a `<button>` inside an `<a>` is invalid HTML, React warns about it during hydration, and the tap would open the item page. With the overlay, the whole row stays clickable and the marker stays its own control.
+  - **Colour instead of opacity:** `opacity` below 1 creates a stacking context, which trapped the open note under the next row's label in the paste checker. The WebKit test caught it with an `elementFromPoint` check.
+- **Tradeoffs:**
+  - The small marker is padded to a bigger tap area. It's still smaller than 44px tall, to keep price rows compact.
+  - Items inside a native `<select>` (the checker's dropdown) still show the plain word "approx.": an `<option>` can't hold a button. The matched-item line under the dropdown has the tappable marker.
+  - The 375px WebKit test (Playwright) lives outside the repo for now: 53 checks across the value list, item page, calculator search, calculator rows and paste checker. Making it a committed end-to-end suite would mean adding Playwright to the project.

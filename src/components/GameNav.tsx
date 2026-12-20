@@ -19,7 +19,7 @@ export function GameNav({ gameSlug, shortName }: { gameSlug: string; shortName: 
     href === `/${gameSlug}` ? pathname === href || pathname.startsWith(`${href}/items/`) : pathname === href;
 
   return (
-    <nav aria-label={`${shortName} tools`} className="sticky top-0 z-10 -mx-4 mb-4 border-b border-black/10 bg-background/95 px-4 backdrop-blur dark:border-white/15">
+    <nav aria-label={`${shortName} tools`} className="sticky top-0 z-10 -mx-4 mb-4 border-b border-black/10 bg-background px-4 dark:border-white/15">
       <ul className="grid grid-cols-3 gap-1 py-2 text-center text-sm font-semibold">
         {tabs.map((t) => (
           <li key={t.href}>

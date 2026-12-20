@@ -93,13 +93,16 @@ export function ValueList({
 
       <ul className="divide-y divide-black/10 dark:divide-white/15">
         {results.map((item) => (
-          <li key={item.slug}>
-            <Link
-              href={`/${gameSlug}/items/${item.slug}`}
-              className="flex items-center justify-between gap-3 py-3"
-            >
+          // The whole row is clickable through the link's ::after overlay, but the
+          // "approx." button sits above it and isn't nested inside the <a>.
+          <li key={item.slug} className="relative flex items-center justify-between gap-3 py-3">
               <span className="min-w-0">
-                <span className="block truncate font-medium">{item.name}</span>
+                <Link
+                  href={`/${gameSlug}/items/${item.slug}`}
+                  className="block truncate font-medium after:absolute after:inset-0"
+                >
+                  {item.name}
+                </Link>
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs opacity-80">
                   <RarityBadge rarity={item.rarity} />
                   <span>
@@ -117,7 +120,6 @@ export function ValueList({
               <span className="shrink-0 text-right">
                 <Price value={item.value} approx={item.approx} />
               </span>
-            </Link>
           </li>
         ))}
       </ul>

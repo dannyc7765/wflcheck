@@ -6,7 +6,7 @@ import type { ListItem } from "@/lib/search";
 import { MAX_ITEMS_PER_SIDE, MAX_QTY, sideItems, type Trade, type TradeLine } from "@/lib/share";
 import { trackOncePerSession } from "@/lib/track";
 import { computeVerdict } from "@/lib/verdict";
-import { ApproxMark } from "./ItemBadges";
+import { ApproxMark } from "./ApproxMark";
 import { ItemPicker } from "./ItemPicker";
 import { QtyStepper } from "./QtyStepper";
 import { VerdictPanel } from "./VerdictPanel";
@@ -59,7 +59,7 @@ export function Calculator({ gameSlug, items, initial }: { gameSlug: string; ite
               <li key={item.slug} className="flex items-center gap-2 py-2">
                 <span className="min-w-0 flex-1">
                   <span className="line-clamp-2 block font-medium break-words">{item.name}</span>
-                  <span className="block text-xs tabular-nums opacity-75">
+                  <span className="block text-xs tabular-nums text-foreground/75">
                     {item.value === null ? (
                       <span className="font-semibold text-amber-700 dark:text-amber-300">No price data: not counted</span>
                     ) : (

@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { EXAMPLES, initialChecker, optionParts, pickItem, rowStatus, runCheck, updateRow, type Row } from "@/lib/checker";
 import { buildIndex } from "@/lib/parser";
+import { formatCoins } from "@/lib/coins";
 import type { ListItem } from "@/lib/search";
 import { mergeLines, sideItems, tradePath, type Trade } from "@/lib/share";
 import { track } from "@/lib/track";
 import { computeVerdict } from "@/lib/verdict";
+import { ApproxMark } from "./ApproxMark";
 import { ItemPicker } from "./ItemPicker";
 import { QtyStepper } from "./QtyStepper";
 import { VerdictPanel } from "./VerdictPanel";
@@ -113,9 +115,14 @@ export function PasteChecker({ gameSlug, items }: { gameSlug: string; items: Lis
           <div className="flex items-center justify-between gap-2">
             <span className="min-w-0 text-sm">
               <span className="block break-words font-medium">{picked.name}</span>
-              <span className={`block tabular-nums ${picked.value === null ? "font-semibold text-amber-700 dark:text-amber-300" : "opacity-80"}`}>
-                {picked.value === null ? "No price data: not counted" : optionParts(picked).price}
+              <span className={`block tabular-nums ${picked.value === null ? "font-semibold text-amber-700 dark:text-amber-300" : "text-foreground/80"}`}>
+                {picked.value === null ? "No price data: not counted" : formatCoins(picked.value)}
                 {r.qty > 1 && picked.value !== null && " each"}
+                {picked.approx && picked.value !== null && (
+                  <span className="ml-1">
+                    <ApproxMark />
+                  </span>
+                )}
               </span>
             </span>
             <QtyStepper qty={r.qty} label={picked.name} onChange={(q) => setState((st) => updateRow(st, i, { qty: q }))} />
