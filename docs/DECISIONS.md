@@ -399,3 +399,22 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - `--replace` is powerful. It's opt-in and always preceded by a dry run.
   - Old item URLs for removed items (`/nflu/items/hang`, `/nflu/items/grey-evil-beanie`) now return 404. That's acceptable before the public launch.
 
+
+## 20. Fair band: 10%, measured as bigger side / smaller side
+*Milestone 2 (calculator)*
+
+- **Decision:**
+  - A trade is **Fair** when the bigger side is worth at most 10% more than the smaller side: `max / min − 1 ≤ 0.10`. Otherwise it's a Win for whoever gets the bigger side and a Loss for the other trader.
+  - The band is one constant, `FAIR_BAND` in `src/lib/verdict.ts`.
+  - The percentage shown to the user is still `(get − give) / give`, because "you get 8% more" is how players talk.
+- **Alternatives:**
+  - 5% or 20%
+  - the original rule, `|get − give| / give ≤ 10%`
+  - a band per game in the game config
+- **Why:**
+  - **10%:** RAP is an average of past auction sales, read from screenshots, and 153 prices are approximate, so a few percent either way is noise. At 5% verdicts would flip on that noise. At 20% a clear 1.2x overpay would be called "Fair", but traders in the channel call that a W.
+  - **Symmetric:** with the old rule the same trade got two verdicts. Giving 100 for 111 was +11% (W), but the other trader, giving 111 for 100, was −9.9% (F). Dividing by the smaller side gives both traders the same answer (W for one, L for the other).
+  - **One constant, not game config yet:** there is one game. Moving it into the config is a one-line change when a second game needs a different band.
+- **Tradeoffs:**
+  - "Fair" covers up to 10% more for the larger side, which is a little wider than −10% on the get side (−9.1%). That's the price of symmetry.
+  - Exactly 10% counts as Fair; a small epsilon absorbs floating-point error (110 / 100 − 1 is 0.10000000000000009 in JS).

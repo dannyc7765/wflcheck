@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { formatCoins, parseRap } from "./coins";
 import { planImport, type ExistingItem } from "./import-plan";
 import type { ItemRow } from "./item-import";
-import { computeVerdict, type TradeItem } from "./verdict";
+import { formatCoins as fc } from "./coins";
+import { computeVerdict, explainVerdict, FAIR_BAND, formatDiff, type TradeItem } from "./verdict";
 
 describe("formatCoins", () => {
   it.each([
@@ -24,6 +25,27 @@ describe("computeVerdict (RAP)", () => {
     expect(computeVerdict([i("A", 100)], [i("B", 109)]).verdict).toBe("F");
     expect(computeVerdict([i("A", 100)], [i("B", 111)]).verdict).toBe("W");
     expect(computeVerdict([i("A", 100)], [i("B", 89)]).verdict).toBe("L");
+  });
+
+  it("gives both traders the same verdict (judged on bigger / smaller side)", () => {
+    // 111 vs 100 is 11% more either way round; with |diff| alone one side would say F.
+    expect(computeVerdict([i("A", 100)], [i("B", 111)]).verdict).toBe("W");
+    expect(computeVerdict([i("A", 111)], [i("B", 100)]).verdict).toBe("L");
+    // Exactly on the band edge is Fair, from both sides.
+    expect(computeVerdict([i("A", 100)], [i("B", 110)]).verdict).toBe("F");
+    expect(computeVerdict([i("A", 110)], [i("B", 100)]).verdict).toBe("F");
+    expect(FAIR_BAND).toBe(0.1);
+  });
+
+  it("explains the verdict in one line", () => {
+    const v = computeVerdict([i("Moon", 7_080_000)], [i("Neighborly Hang", 6_490_000)]);
+    expect(explainVerdict(v, fc)).toBe(
+      "You give C$ 7.08M, you get C$ 6.49M (\u22128%): within the 10% fair band.",
+    );
+    expect(explainVerdict(computeVerdict([i("A", 100)], [i("B", 200)]), fc)).toMatch(/\+100%\): you get more/);
+    expect(explainVerdict(computeVerdict([i("A", null)], [i("B", 200)]), fc)).toMatch(/give side has a price/);
+    expect(explainVerdict(computeVerdict([], []), fc)).toMatch(/both sides/);
+    expect(formatDiff(0.004)).toBe("0%");
   });
 
   it("multiplies by quantity", () => {

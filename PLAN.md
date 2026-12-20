@@ -152,7 +152,7 @@ Run once a day for each item X, using **yesterday's published values** for all o
 - Items with **no price data are left out of both totals**, and the verdict warns: "X items have no price data yet and aren't counted: …".
   - If one side has nothing priced, there is no verdict.
 - `diff = (get − give) / give`
-- Fair if |diff| ≤ 10% (game config); Win if above that, Loss if below
+- Fair if the bigger side is at most 10% above the smaller one (`FAIR_BAND`, DECISIONS.md #20); otherwise Win for whoever gets more, Loss for the other side
 - The explanation reads like "You give C$ 7.08M, you get C$ 6.49M (−8%) → Fair", plus "N prices are approximate" when any are.
 - Implemented and tested in `src/lib/verdict.ts`, ahead of the M2 UI.
 - In release 2, RAP is the "seed" that trade data blends into (steps 7–8 above). Trade reports are how community values get built.
