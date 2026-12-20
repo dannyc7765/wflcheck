@@ -1,8 +1,8 @@
 import Link from "next/link";
+import { ToolButtons } from "@/components/ToolButtons";
 import { TrustBanner } from "@/components/TrustBanner";
 import { getGames } from "@/db/queries";
 import { categoryLabel } from "@/lib/game-config";
-import { SITE_TAGLINE } from "@/lib/site";
 
 /**
  * Hub page: one card per game in the database. Adding a game (a JSON config plus
@@ -13,37 +13,27 @@ export default async function Home() {
 
   return (
     <div className="space-y-6">
-      <TrustBanner />
-
       <section className="space-y-2">
-        <h1 className="text-2xl font-bold">Is your trade a Win, Fair or Lose?</h1>
-        <p>{SITE_TAGLINE} Free, no account, nothing to download.</p>
+        <h1 className="text-3xl font-bold">Is your trade a Win, Fair or Lose?</h1>
+        <p>Paste a trade post or pick the items, and get an answer in a second. Free, no account, nothing to download.</p>
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Pick a game</h2>
-        {games.length === 0 ? (
-          <p className="text-sm opacity-80">No games yet.</p>
-        ) : (
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {games.map((game) => (
-              <li key={game.slug}>
-                <Link
-                  href={`/${game.slug}`}
-                  className="block rounded-xl border border-black/15 p-4 hover:border-black/40 dark:border-white/20 dark:hover:border-white/50"
-                >
-                  <span className="block text-lg font-semibold">{game.name}</span>
-                  <span className="block text-sm opacity-70">{game.shortName} item values</span>
-                  <span className="mt-2 block text-sm opacity-80">
-                    {game.categories.slice(0, 4).map(categoryLabel).join(", ")} and more
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-        <p className="text-sm opacity-70">More games coming soon.</p>
-      </section>
+      {games.length === 0 ? (
+        <p className="text-sm opacity-80">No games yet.</p>
+      ) : (
+        games.map((game) => (
+          <section key={game.slug} className="space-y-3 rounded-2xl border border-black/15 p-4 dark:border-white/20">
+            <h2 className="text-lg font-bold">{game.name}</h2>
+            <ToolButtons gameSlug={game.slug} />
+            <Link href={`/${game.slug}`} className="inline-block min-h-11 py-2 text-sm font-semibold underline">
+              Browse all {game.shortName} item values ({game.categories.slice(0, 3).map(categoryLabel).join(", ")} and more) →
+            </Link>
+          </section>
+        ))
+      )}
+      <p className="text-sm opacity-70">More games coming soon.</p>
+
+      <TrustBanner />
 
       <section className="space-y-2 text-sm">
         <h2 className="text-lg font-semibold">Trade safely</h2>

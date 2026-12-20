@@ -5,7 +5,7 @@ NFL Universe Football (NFLU) players trade cosmetics, and everyone quotes values
 
 What you've decided so far: you'll hand-build the seed list, the stack is TypeScript + Next.js, you'll buy a custom domain, and you'll contact the Discord mods at launch.
 
-**Status (Dec 20, 2026):** milestone 1 is live at https://wflcheck.com. The 512-item catalog built from in-game screenshots is live (imported Dec 20, 2026), replacing the 5 sample items. "Griddy" and "Invisible Sturdy" stay as unpriced items until their in-game cards are found. **Values are now RAP**, the game's own average auction sale in coins. Community values were too thin to launch on (9 items, one seller); see docs/DECISIONS.md #18. Delivery is split into two releases (see §8): the public launch comes after the calculator and the paste checker, and trade reports plus the valuation engine follow as release 2. The reasons for each technical choice are in [docs/DECISIONS.md](docs/DECISIONS.md).
+**Status (Dec 20, 2026):** milestone 1 is live at https://wflcheck.com. The 512-item catalog built from in-game screenshots is live (imported Dec 20, 2026), replacing the 5 sample items. "Griddy" and "Invisible Sturdy" stay as unpriced items until their in-game cards are found. **Values are now RAP**, the game's own average auction sale in coins. Community values were too thin to launch on (9 items, one seller); see docs/DECISIONS.md #18. Delivery is split into two releases (see §8): the public launch comes after the calculator and the paste checker, and trade reports plus the valuation engine follow as release 2. **Dec 20, 2026: the calculator (`/nflu/calc`), the paste checker (`/nflu/check`) and share links with preview cards (`/nflu/t/…`) are live**, with usage counters and a rate limit; what's left before going public is the launch checklist in §8. The reasons for each technical choice are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ---
 
@@ -28,7 +28,7 @@ What you've decided so far: you'll hand-build the seed list, the stack is TypeSc
    - Items with no recorded sales are listed as "No price data yet".
    - *(Release 2)* a Seeded / Blended / Trade-based badge once trade data exists.
    **Item pages** (`/nflu/items/[slug]`): server-rendered with ISR (pages are pre-built and refreshed on a timer), titled "[Item] value – NFL Universe Football", plus a `sitemap.xml`.
-2. **Calculator** (`/nflu/calculator`): two sides, item picker, totals, a W/F/L verdict, and a plain explanation.
+2. **Calculator** (`/nflu/calc`): two sides, item picker, totals, a W/F/L verdict, and a plain explanation.
 3. **Paste checker** (`/nflu/check`): paste text, see parsed chips you can correct, and get a verdict.
 4. **Shareable verdicts:** every verdict from the calculator or the checker gets a link (item slugs only, nothing personal) with a generated preview image, so pasting it in Discord shows both sides and the W/F/L badge. See §6b.
 5. **Anonymous trade report** *(release 2)*: submit from the calculator or the checker ("I completed this trade").
@@ -233,11 +233,11 @@ Run once a day for each item X, using **yesterday's published values** for all o
    - Vercel deploy, analytics
    - Tests: normalization, CSV import, search
    - Also built afterwards: anonymous usage counters (`usage_counts` + `POST /api/[game]/usage`), ready for M2 and M3 to call
-2. **M2 — Calculator + shareable links.**
+2. **M2 — Calculator + shareable links. ✅ Done (Dec 20, 2026).**
    - verdict logic (tested) and the two-sided picker UI
    - share links and Open Graph preview cards (§6b)
    - counts `calculator_use` (once per session, when a verdict is first shown) and `share`
-3. **M3 — Paste checker.**
+3. **M3 — Paste checker. ✅ Done (Dec 20, 2026).**
    - parser (heavily tested), correction chips, verdict
    - sharing from the checker
    - counts `paste_check`

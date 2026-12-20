@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ToolButtons } from "@/components/ToolButtons";
 import { TrustBanner } from "@/components/TrustBanner";
 import { ValueList } from "@/components/ValueList";
 import { getGame, getGames, getListItems } from "@/db/queries";
@@ -31,9 +32,13 @@ export default async function GamePage({ params }: PageProps<"/[game]">) {
 
   return (
     <div className="space-y-5">
+      <section className="space-y-3">
+        <h1 className="text-2xl font-bold">Is your {game.shortName} trade a W, F or L?</h1>
+        <ToolButtons gameSlug={game.slug} />
+      </section>
       <TrustBanner />
       <div>
-        <h1 className="text-2xl font-bold">{game.shortName} value list</h1>
+        <h2 className="text-xl font-bold">{game.shortName} value list</h2>
         <p className="mt-1 text-sm opacity-80">
           Values for {game.name} cosmetics, in coins: each price is the item&rsquo;s average auction
           sale in the game. &ldquo;approx.&rdquo; marks prices we&rsquo;re less sure of.
