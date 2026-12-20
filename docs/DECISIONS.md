@@ -418,3 +418,34 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Tradeoffs:**
   - "Fair" covers up to 10% more for the larger side, which is a little wider than −10% on the get side (−9.1%). That's the price of symmetry.
   - Exactly 10% counts as Fair; a small epsilon absorbs floating-point error (110 / 100 − 1 is 0.10000000000000009 in JS).
+
+## 21. Paste parser: exact names first, then greedy longest match; ambiguity always asks
+*Milestone 3 (paste checker)*
+
+- **Decision:**
+  - `parseTrade(text, index)` in `src/lib/parser.ts` is a pure function: tokenize, scan, then assign sides.
+  - **Scan order at each word:**
+    1. The longest exact name or alias starting there (up to 6 words). This runs *before* "and"/"with" are treated as separators, so "Cookies And Cream Gloves" and "Reindeer Nose With Antlers" stay whole.
+    2. Trade words: `for`/`4` flip the side, `lf`/`want` set GET, `trading`/`t/s` set GIVE, and `+ , / and & with` separate items.
+    3. Quantities: `2x`, `x2`, a leading `3`. A trailing bare number is a value quote ("Moon 12"), not a quantity.
+    4. Filler and lingo (`w`, `or`, `l`, `is this`, `adds`...) are skipped.
+    5. Otherwise, the longest window of words that matches with `matchScore` from `src/lib/search.ts`, the same word-prefix and typo rules as the value list (#8).
+  - **Matches are graded** exact, prefix, typo, ambiguous or none:
+    - If more than one item fits at the prefix level, the phrase is **ambiguous** and the UI makes the user pick, even when one candidate scores a little higher. "zeus thunder" fits three Zeus items; "black messy" fits two.
+    - With more than 3 typo-only candidates the word is treated as unmatched ("good" is one edit from "gold", but it isn't an item).
+  - **Unmatched words are kept as "none" phrases** with up to 3 suggestions, never dropped.
+  - **Whose side is whose:** text before `for` is GIVE. "my" and "his/your" swap it when the post says so ("his worm for my hyperglow").
+- **Alternatives:**
+  - split on separators first, then match each chunk (breaks names containing "and", and fails on "grey evil void spark" with no separator)
+  - the plan's similarity thresholds (auto-match at ≥ 0.85, "did you mean" at 0.65–0.85)
+  - an NLP library or an LLM call
+  - auto-picking the best-scoring candidate
+- **Why:**
+  - **Exact first** means a real item name can never lose to a separator or a filler word.
+  - **Reusing `matchScore`** means search and the parser agree. If "olymp" finds Olympus Wings in the list, it does in a pasted post too. There is one set of typo rules to test and explain.
+  - **Asking on ambiguity:** a wrong silent pick gives a confident wrong verdict, which is the worst outcome for a trust-first site. One extra tap is cheap.
+  - **No LLM:** it's free, instant, offline on the phone, deterministic and testable, and the pasted text never leaves the device.
+- **Tradeoffs:**
+  - The direction of "X for Y" is a convention, not a fact. In labeled trade #5 the asker's own items were the ones *after* "for". The tests accept either orientation for posts without "my"/"his", and the UI has a **Swap sides** button.
+  - The filler list is hand-maintained. A new slang word shows up as an unmatched phrase (visible, not harmful) until it's added.
+  - Greedy left-to-right can in theory pick a long fuzzy window over a better split. Exact matches are tried first at every length, which covers every real post we have.
