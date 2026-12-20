@@ -72,7 +72,8 @@ export function compareByValue(a: Pick<ListItem, "value" | "name">, b: Pick<List
 
 /**
  * Filter by query, category and value range; best matches first, then highest value.
- * A value range only keeps items that have a price.
+ * A value range only keeps items that have a price. Typo-only matches are dropped when
+ * any item matches exactly or by word prefix (DECISIONS.md #26).
  */
 export function filterItems(items: ListItem[], filter: ItemFilter): ListItem[] {
   const query = normalize(filter.query ?? "");
@@ -86,6 +87,11 @@ export function filterItems(items: ListItem[], filter: ItemFilter): ListItem[] {
     if (score > 0) scored.push({ item, score });
   }
 
-  scored.sort((a, b) => b.score - a.score || compareByValue(a.item, b.item));
-  return scored.map((s) => s.item);
+  // Typo matches only fill in when nothing matches properly: "hang" finds Neighborly Hang
+  // (alias) and Ice Cube Hanging Mouthguard (prefix), not Zeus Handheld ("hand") or
+  // Vanguard ("vang"), which are one edit away. "invsible" still finds Invisible Sturdy.
+  const strong = scored.some((s) => s.score >= 2);
+  const shown = strong ? scored.filter((s) => s.score >= 2) : scored;
+  shown.sort((a, b) => b.score - a.score || compareByValue(a.item, b.item));
+  return shown.map((s) => s.item);
 }

@@ -11,6 +11,14 @@ export const SITE_TAGLINE = "Win, Fair or Lose? Free trade values for Roblox gam
 
 export const TRUST_MESSAGE = "We never ask for your Roblox login. No account needed.";
 
+/**
+ * The one explanation of "approx." prices: item pages, the tooltip on every "approx."
+ * marker and the value list intro all show exactly this sentence (DECISIONS.md #26).
+ * Approx. = read from a low-res screenshot, or a floor/very low sale (see APPROX_FLAGS).
+ */
+export const APPROX_NOTE =
+  "An approx. price is a rough guide: it was read from a blurry screenshot, or it looks unusually low for this item.";
+
 export const DISCLAIMER = "Fan-made. Not affiliated with Roblox, Voldex, or the NFL.";
 
 /** Absolute site URL for the sitemap and canonical links. */

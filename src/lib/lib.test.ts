@@ -155,10 +155,12 @@ describe("filterItems without aliases (name only)", () => {
     expect(search("xyz")).toEqual([]);
   });
 
-  it("ranks a correctly spelled match above a typo match", () => {
+  it("hides typo matches when a correctly spelled match exists (DECISIONS.md #26)", () => {
     const list = [item("Moan", 1), item("Moon", 12)];
-    // "moan" is exact for Moan and a 1-letter typo for Moon.
-    expect(names(filterItems(list, { query: "moan" }))).toEqual(["Moan", "Moon"]);
+    // "moan" is exact for Moan and a 1-letter typo for Moon: only Moan is shown.
+    expect(names(filterItems(list, { query: "moan" }))).toEqual(["Moan"]);
+    // With no proper match, the typo match still shows.
+    expect(names(filterItems([item("Moon", 12)], { query: "moan" }))).toEqual(["Moon"]);
   });
 });
 

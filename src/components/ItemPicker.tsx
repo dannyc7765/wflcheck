@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { formatCoins } from "@/lib/coins";
 import { filterItems, type ListItem } from "@/lib/search";
+import { ApproxMark } from "./ItemBadges";
 
 /**
  * Search box with tap-to-add results. Same alias- and typo-aware search as the value
@@ -62,7 +63,11 @@ export function ItemPicker({
                 <span className="min-w-0 truncate font-medium">{item.name}</span>
                 <span className="shrink-0 text-sm tabular-nums opacity-80">
                   {item.value === null ? "no price" : formatCoins(item.value)}
-                  {item.approx && " ~"}
+                  {item.approx && (
+                    <span className="ml-1">
+                      <ApproxMark />
+                    </span>
+                  )}
                 </span>
               </button>
             </li>

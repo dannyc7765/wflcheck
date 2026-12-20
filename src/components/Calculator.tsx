@@ -6,6 +6,7 @@ import type { ListItem } from "@/lib/search";
 import { MAX_ITEMS_PER_SIDE, MAX_QTY, sideItems, type Trade, type TradeLine } from "@/lib/share";
 import { trackOncePerSession } from "@/lib/track";
 import { computeVerdict } from "@/lib/verdict";
+import { ApproxMark } from "./ItemBadges";
 import { ItemPicker } from "./ItemPicker";
 import { QtyStepper } from "./QtyStepper";
 import { VerdictPanel } from "./VerdictPanel";
@@ -65,7 +66,11 @@ export function Calculator({ gameSlug, items, initial }: { gameSlug: string; ite
                       <>
                         {formatCoins(item.value)}
                         {qty > 1 && ` each`}
-                        {item.approx && <span className="ml-1 rounded bg-black/10 px-1 dark:bg-white/15">approx.</span>}
+                        {item.approx && (
+                          <span className="ml-1">
+                            <ApproxMark />
+                          </span>
+                        )}
                       </>
                     )}
                   </span>

@@ -4,6 +4,7 @@ import { ToolButtons } from "@/components/ToolButtons";
 import { TrustBanner } from "@/components/TrustBanner";
 import { ValueList } from "@/components/ValueList";
 import { getGame, getGames, getListItems } from "@/db/queries";
+import { APPROX_NOTE } from "@/lib/site";
 
 // Prerender one value list per game at build time.
 // Cache Components requires at least one entry, hence the placeholder for an empty DB.
@@ -41,7 +42,7 @@ export default async function GamePage({ params }: PageProps<"/[game]">) {
         <h2 className="text-xl font-bold">{game.shortName} value list</h2>
         <p className="mt-1 text-sm opacity-80">
           Values for {game.name} cosmetics, in coins: each price is the item&rsquo;s average auction
-          sale in the game. &ldquo;approx.&rdquo; marks prices we&rsquo;re less sure of.
+          sale in the game. {APPROX_NOTE}
         </p>
       </div>
       <ValueList gameSlug={game.slug} items={listItems} categories={game.categories} />

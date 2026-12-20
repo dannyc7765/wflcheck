@@ -134,6 +134,8 @@ One entry per meaningful technical choice. Each says what was decided, what else
 ## 8. Fuzzy search thresholds
 *Milestone 1, after the search fix*
 
+> **Superseded in part by #26:** typo matches (rank 1) are no longer listed when any item matches at rank 2 or above.
+
 - **Decision:**
   - Every word you type must match the start of some word in an item's name or alias.
   - Typos are measured with optimal-string-alignment Damerau-Levenshtein distance, where swapping two neighbouring letters counts as one edit.
@@ -545,3 +547,25 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Tradeoffs:**
   - I couldn't reproduce the iPhone bugs in Playwright's WebKit. The examples worked there before and after the fix, so these fixes target the most likely iOS causes and need a check on a real iPhone.
   - Cards show at most 3 items per side; longer trades show "+N more". The page itself always lists everything.
+
+## 26. Search: typo matches only when nothing matches properly; one "approx." sentence
+*Launch polish. Supersedes part of #8.*
+
+- **Decision:**
+  - `filterItems` drops typo-only matches (rank 1) whenever any item matches exactly, by name start or by word prefix (rank 2 or above).
+    - "hang" now lists Neighborly Hang (alias) and Ice Cube Hanging Mouthguard (prefix). Zeus Handheld Thunderbolt and the two Vanguard items, which are only one edit away ("hand", "vang"), are no longer listed.
+    - "invsible" and "olympis wings" still work, because nothing matches them properly.
+  - One sentence explains "approx.", `APPROX_NOTE` in `src/lib/site.ts`. It's shown on item pages and in the value list intro, and it's the tooltip of the one shared `ApproxMark` marker used by the value list, the item picker and the calculator.
+  - Tests run against the real catalog in `data/nflu-items.csv`, the file imported into the live site (512 items, 397 priced, 153 approximate).
+- **Alternatives:**
+  - keep listing typo matches at the bottom (#8)
+  - drop typo matches only when there's an exact match (rank 4)
+  - a similarity cut-off
+- **Why:**
+  - **Rank 2 or above, not only exact:** "Ice Cube Hanging Mouthguard" is a real match for "hang". A typo look-alike under a real match is noise, especially on a phone where only about 6 results fit.
+  - **Typo matching still works where it's needed:** when the user really did misspell something, nothing matches properly, so the typo results appear.
+  - **The parser already worked this way** (#21: prefix candidates beat typo candidates). Now the search box and the paste checker behave the same.
+  - **One sentence:** three different explanations of the same marker made people wonder whether they meant different things. A test fails if another hand-written version appears in the UI.
+- **Tradeoffs:**
+  - If you type the correct start of one item while meaning a misspelled other item, the other item won't show until you type more. That's rare, and typing one more letter fixes it.
+  - The tooltip (`title`) doesn't appear on tap on phones. Item pages and the value list intro show the sentence as text, which covers phones.

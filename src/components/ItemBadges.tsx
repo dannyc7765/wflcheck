@@ -1,4 +1,5 @@
 import { formatCoins } from "@/lib/coins";
+import { APPROX_NOTE } from "@/lib/site";
 
 /**
  * Rarity colours match the in-game card colours, so players recognise them.
@@ -35,11 +36,16 @@ export function Price({ value, approx, size = "md" }: { value: number | null; ap
   return (
     <span className="inline-flex items-baseline gap-1">
       <span className={`${big} font-bold tabular-nums`}>{formatCoins(value)}</span>
-      {approx && (
-        <abbr title="Approximate: read from a blurry screenshot or a very low sale price" className="text-xs no-underline opacity-70">
-          approx.
-        </abbr>
-      )}
+      {approx && <ApproxMark />}
     </span>
+  );
+}
+
+/** The "approx." marker. Same look and same explanation everywhere it appears. */
+export function ApproxMark() {
+  return (
+    <abbr title={APPROX_NOTE} className="rounded bg-black/10 px-1 text-xs no-underline dark:bg-white/15">
+      approx.
+    </abbr>
   );
 }

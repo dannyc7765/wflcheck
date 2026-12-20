@@ -5,6 +5,7 @@ import { getGame, getGameItems, getGames, getItem } from "@/db/queries";
 import { categoryLabel } from "@/lib/game-config";
 import { Price, RarityBadge } from "@/components/ItemBadges";
 import { formatCoins } from "@/lib/coins";
+import { APPROX_NOTE } from "@/lib/site";
 
 /**
  * One server-rendered page per item, so "<item> value nflu" searches land here.
@@ -72,7 +73,7 @@ export default async function ItemPage({ params }: PageProps<"/[game]/items/[slu
           {item.value === null
             ? "This item has no recorded sales yet, so it has no price. It isn't counted in trade totals."
             : item.approx
-              ? "Approximate: read from a low-resolution screenshot, or the recorded sale price looks unusually low."
+              ? APPROX_NOTE
               : `Seen in-game${item.observedAt ? ` on ${formatDate(item.observedAt)}` : ""}.`}
         </p>
       </div>
