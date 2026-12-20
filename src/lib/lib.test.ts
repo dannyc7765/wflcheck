@@ -1,9 +1,12 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseCsv } from "./csv";
 import { editDistance } from "./fuzzy";
+import { gameConfigSchema } from "./game-config";
 import { parseItemCsv } from "./item-import";
 import { normalize, slugify } from "./normalize";
 import { filterItems, type ListItem } from "./search";
+import { parseUsageBody, utcDay } from "./usage";
 
 describe("normalize", () => {
   it.each([
@@ -192,7 +195,7 @@ describe("parseItemCsv", () => {
     const csv = [
       "name,category,value,demand,exist_count,aliases",
       "Moon,emotes,abc,,,",
-      "Hang,hats,15,,,",
+      "Hang,boats,15,,,",
       "Griddy,emotes,5,9,,",
     ].join("\n");
     const result = parseItemCsv(csv, categories);
@@ -200,7 +203,7 @@ describe("parseItemCsv", () => {
     if (!result.ok) {
       expect(result.errors).toHaveLength(3);
       expect(result.errors[0]).toMatch(/Line 2, value/);
-      expect(result.errors[1]).toMatch(/Line 3: unknown category "hats"/);
+      expect(result.errors[1]).toMatch(/Line 3: unknown category "boats"/);
       expect(result.errors[2]).toMatch(/Line 4, demand/);
     }
   });
@@ -243,5 +246,51 @@ describe("parseItemCsv", () => {
       ok: false,
       errors: ["The file has no data rows."],
     });
+  });
+});
+
+describe("parseUsageBody", () => {
+  it.each([
+    ['{"event":"calculator_use"}', "calculator_use"],
+    ['{"event":"paste_check"}', "paste_check"],
+    ['{"event":"share"}', "share"],
+  ])("accepts %s", (body, expected) => {
+    expect(parseUsageBody(body)).toBe(expected);
+  });
+
+  it.each([
+    ["an unknown event", '{"event":"page_view"}'],
+    ["extra fields (could carry personal data)", '{"event":"share","user":"bob"}'],
+    ["a missing event", "{}"],
+    ["invalid JSON", "event=share"],
+    ["an empty body", ""],
+    ["an oversized body", JSON.stringify({ event: "share", pad: "x".repeat(300) })],
+  ])("rejects %s", (_label, body) => {
+    expect(parseUsageBody(body)).toBeNull();
+  });
+});
+
+describe("utcDay", () => {
+  it("buckets by UTC date, not local time", () => {
+    expect(utcDay(new Date("2026-12-19T23:59:59Z"))).toBe("2026-12-19");
+    expect(utcDay(new Date("2026-12-20T00:00:00Z"))).toBe("2026-12-20");
+  });
+});
+
+describe("NFLU data files", () => {
+  const config = gameConfigSchema.parse(
+    JSON.parse(readFileSync("data/games/nflu.json", "utf8")),
+  );
+
+  it("has hats and accessories categories", () => {
+    expect(config.categories).toEqual(expect.arrayContaining(["hats", "accessories"]));
+  });
+
+  it("sample CSV is valid against the config, with Grey Evil Beanie under hats", () => {
+    const result = parseItemCsv(readFileSync("data/nflu-items.sample.csv", "utf8"), config.categories);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.rows.find((r) => r.name === "Grey Evil Beanie")?.category).toBe("hats");
+    }
   });
 });

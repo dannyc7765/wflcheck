@@ -1,5 +1,6 @@
 import {
   boolean,
+  date,
   doublePrecision,
   index,
   integer,
@@ -13,7 +14,7 @@ import {
 } from "drizzle-orm/pg-core";
 import type { GameConfig } from "@/lib/game-config";
 
-// Milestone 1 tables only. Trade reports and computed values arrive in M4/M5.
+// Trade reports and computed values arrive in release 2 (M4/M5).
 // Serial integer ids: simpler and smaller than UUIDs; public URLs use slugs instead.
 
 export const games = pgTable("games", {
@@ -70,4 +71,20 @@ export const seedValues = pgTable(
     note: text("note"),
   },
   (t) => [index("seed_values_item_set_at").on(t.itemId, t.setAt)],
+);
+
+/**
+ * Anonymous usage counters: one row per (game, event, UTC day) holding a count.
+ * Vercel Analytics custom events need a paid plan, so we count the few actions we
+ * care about here. No IP, user agent or id is stored: there is nothing per-person to store.
+ */
+export const usageCounts = pgTable(
+  "usage_counts",
+  {
+    gameId: integer("game_id").notNull().references(() => games.id),
+    event: text("event").notNull(), // one of USAGE_EVENTS in src/lib/usage.ts
+    day: date("day", { mode: "string" }).notNull(), // "2026-12-19", UTC
+    count: integer("count").notNull().default(0),
+  },
+  (t) => [uniqueIndex("usage_counts_game_event_day").on(t.gameId, t.event, t.day)],
 );

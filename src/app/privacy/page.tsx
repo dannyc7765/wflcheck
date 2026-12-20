@@ -39,6 +39,16 @@ export default function PrivacyPage() {
           your browsing. What you type into search stays on your device and is never sent to us.
         </p>
       </section>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-semibold">Feature counters</h2>
+        <p>
+          To learn which tools are useful, we keep a daily tally of how many times the calculator, the
+          trade checker and the share button are used. Each tally is just a number per day, like
+          &ldquo;shares on Dec 19: 42&rdquo;. Nothing about you is attached to it: no IP address, no
+          device details, no items or text.
+        </p>
+      </section>
       <p className="text-sm opacity-80">
         If we add trade reporting later, this page will explain exactly what is stored before the
         feature goes live.
