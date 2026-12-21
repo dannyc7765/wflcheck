@@ -13,16 +13,32 @@ test("calculator: add, swap sides, clear", async ({ page }) => {
   await give.locator("input[type=search]").fill("moon");
   await give.locator("li button").filter({ hasText: /^Moon/ }).first().tap();
   await expect(give.getByRole("button", { name: "Remove Moon" })).toBeVisible();
-  await expect(page.locator("section[aria-live]")).toBeVisible();
+  // One side is still empty: a small hint, not a verdict panel full of zeros.
+  await expect(page.getByRole("status")).toHaveText("Add what you get \u2191 to see W, F or L");
+  await expect(page.getByTestId("verdict-tile")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("approximate");
+  await expect(page.locator("main")).not.toContainText(/C\$ 0(?!\d)/);
+  await expect(get.getByRole("heading")).toHaveText("You get\u2014");
 
   await page.getByRole("button", { name: /Swap sides/ }).tap();
+  await expect(page.getByRole("status")).toHaveText("Add what you give \u2191 to see W, F or L");
   await expect(give.getByRole("button", { name: "Remove Moon" })).toBeHidden();
   await expect(get.getByRole("button", { name: "Remove Moon" })).toBeVisible();
 
   await page.getByRole("button", { name: "Clear" }).tap();
   await expect(page.getByRole("button", { name: /^Remove / })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Clear" })).toBeHidden();
-  await expect(page.locator("section[aria-live]")).toBeHidden();
+  await expect(page.getByRole("status")).toHaveCount(0);
+});
+
+test("both sides filled but one has no price: the full 'No verdict yet' tile", async ({ page }) => {
+  await open(page, "/nflu/calc?give=moon");
+  const get = side(page, "You get");
+  await get.locator("input[type=search]").fill("1st down cook");
+  await get.locator("li button").filter({ hasText: /^1st Down Cook/ }).first().tap();
+  await expect(page.getByTestId("verdict-tile")).toHaveText("?");
+  await expect(page.getByText("No verdict yet")).toBeVisible();
+  await expect(page.locator("main")).not.toContainText(/C\$ 0(?!\d)/);
 });
 
 test("item page button opens the calculator with that item on the give side", async ({ page }) => {

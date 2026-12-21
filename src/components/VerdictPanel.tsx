@@ -9,7 +9,8 @@ import { VerdictTile } from "./VerdictTile";
 
 /**
  * The answer: a big W / F / L, both totals, the difference, one line of explanation,
- * the warnings from verdict.ts, and the share buttons.
+ * the warnings from verdict.ts, and the share buttons. While one side is still empty
+ * there is nothing to answer yet, so it's only a small hint.
  */
 export function VerdictPanel({
   gameSlug,
@@ -17,12 +18,14 @@ export function VerdictPanel({
   trade,
   give,
   get,
+  sides,
 }: {
   gameSlug: string;
   verdict: Verdict;
   trade: Trade;
   give: { name: string; qty: number }[];
   get: { name: string; qty: number }[];
+  sides: "above" | "below"; // where the item lists are, for the hint's arrow
 }) {
   const [copied, setCopied] = useState<"link" | "text" | null>(null);
   const [fallback, setFallback] = useState<string | null>(null);
@@ -46,7 +49,16 @@ export function VerdictPanel({
     }
   }
 
-  const total = (n: number, count: number) => (count > 0 && n === 0 ? "No price data" : formatCoins(n));
+  if (missing) {
+    return (
+      <p role="status" className="rounded-2xl border-2 border-dashed border-line p-4 text-center font-semibold text-muted">
+        Add what you {missing} <span aria-hidden>{sides === "above" ? "\u2191" : "\u2193"}</span> to see W, F or L
+      </p>
+    );
+  }
+
+  // Both sides have items here, so a total of 0 means none of them has a price.
+  const total = (n: number) => (n === 0 ? "No price data" : formatCoins(n));
 
   return (
     // overflow-hidden keeps the confetti inside the panel (no sideways scroll at 375px).
@@ -57,17 +69,17 @@ export function VerdictPanel({
           {v.verdict ? VERDICT_WORD[v.verdict] : "No verdict yet"}
           {v.diff !== null && <span className="ml-3 text-muted">{formatDiff(v.diff)}</span>}
         </p>
-        <p className="mt-1 text-sm text-balance text-muted">{missing ? `Add what you ${missing} to see W, F or L.` : explainVerdict(v, formatCoins)}</p>
+        <p className="mt-1 text-sm text-balance text-muted">{explainVerdict(v, formatCoins)}</p>
       </div>
 
       <dl className="grid grid-cols-2 gap-2 text-center">
         <div className="rounded-xl bg-raised p-2">
           <dt className="text-sm text-muted">You give</dt>
-          <dd className="text-lg font-bold tabular-nums">{total(v.giveTotal, give.length)}</dd>
+          <dd className="text-lg font-bold tabular-nums">{total(v.giveTotal)}</dd>
         </div>
         <div className="rounded-xl bg-raised p-2">
           <dt className="text-sm text-muted">You get</dt>
-          <dd className="text-lg font-bold tabular-nums">{total(v.getTotal, get.length)}</dd>
+          <dd className="text-lg font-bold tabular-nums">{total(v.getTotal)}</dd>
         </div>
       </dl>
 

@@ -931,3 +931,11 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - A path per item would add 720 near-identical pages to the build. A share URL needs both sides filled.
 - **Tradeoffs:**
   - Opening such a link directly shows an empty calculator for a moment, until the JavaScript has loaded. From the item page button it's immediate.
+
+## 44. No verdict panel until both sides have an item
+*Launch redesign, after review*
+
+- **Decision:** while one side is empty, the calculator and checker show a small dashed hint ("Add what you get ↑ to see W, F or L"). An empty side's total is "—". The full "No verdict yet" panel appears only when both sides have items but one side has no priced item.
+- **Alternatives:** always show the panel, with "?" and "C$ 0".
+- **Why:** the button on item pages (#43) lands people on a half-filled calculator. A huge "?" there looks like an error, and "C$ 0" says something untrue: nothing has been added yet, which isn't the same as worthless (#17).
+- **Tradeoffs:** the page grows when the second item is added.

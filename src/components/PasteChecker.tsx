@@ -223,7 +223,7 @@ export function PasteChecker({ gameSlug, shortName, items }: { gameSlug: string;
             </p>
           ) : (
             trade.give.length + trade.get.length > 0 && (
-              <VerdictPanel gameSlug={gameSlug} verdict={verdict} trade={trade} give={give} get={get} />
+              <VerdictPanel gameSlug={gameSlug} verdict={verdict} trade={trade} give={give} get={get} sides="below" />
             )
           )}
 

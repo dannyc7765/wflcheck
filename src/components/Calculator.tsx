@@ -51,7 +51,7 @@ export function Calculator({ gameSlug, items, initial }: { gameSlug: string; ite
       <section className="space-y-3 rounded-2xl bg-surface/60 p-3">
         <h2 className="flex items-baseline justify-between gap-2">
           <span className="font-display text-2xl font-bold">{title}</span>
-          <span className="font-bold tabular-nums">{lines.length > 0 && total > 0 ? formatCoins(total) : ""}</span>
+          <span className="font-bold tabular-nums">{lines.length === 0 ? "\u2014" : total > 0 ? formatCoins(total) : "No price data"}</span>
         </h2>
         {lines.length > 0 && (
           <ul className="space-y-2">
@@ -121,7 +121,7 @@ export function Calculator({ gameSlug, items, initial }: { gameSlug: string; ite
         )}
       </div>
       {sideCard("get", "You get")}
-      {!empty && <VerdictPanel gameSlug={gameSlug} verdict={verdict} trade={trade} give={give} get={get} />}
+      {!empty && <VerdictPanel gameSlug={gameSlug} verdict={verdict} trade={trade} give={give} get={get} sides="above" />}
     </div>
   );
 }
