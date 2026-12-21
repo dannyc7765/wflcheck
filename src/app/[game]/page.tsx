@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ValueList } from "@/components/ValueList";
 import { getGame, getGames, getListItems } from "@/db/queries";
-import { APPROX_NOTE } from "@/lib/site";
 
 // Prerender one value list per game at build time.
 // Cache Components requires at least one entry, hence the placeholder for an empty DB.
@@ -33,9 +32,7 @@ export default async function GamePage({ params }: PageProps<"/[game]">) {
     <div className="space-y-4">
       <div>
         <h1 className="font-display text-4xl font-bold">{game.shortName} values</h1>
-        <p className="mt-1 text-sm text-muted">
-          Each price is the item&rsquo;s average auction sale (RAP) in the game, in coins. {APPROX_NOTE}
-        </p>
+        <p className="mt-1 text-sm text-muted">Prices are in-game average auction sales (RAP).</p>
       </div>
       <ValueList gameSlug={game.slug} items={listItems} categories={game.categories} />
     </div>

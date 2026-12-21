@@ -11,6 +11,7 @@ test("the homepage is the paste checker", async ({ page }) => {
   await open(page, "/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/W, F or L\?\s*Find out in 1 second\./);
   await expect(page.locator("textarea")).toBeInViewport();
+  await expect(page.locator("textarea")).toHaveAttribute("placeholder", "Paste a trade post here\u2026");
   await expect(page.getByText("We never ask for your Roblox login.")).toBeInViewport();
   await expect(page.getByRole("navigation", { name: "NFLU tools" }).getByRole("link", { name: "Checker" })).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("list", { name: "Top 10 by RAP" }).getByRole("listitem")).toHaveCount(10);

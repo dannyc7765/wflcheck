@@ -139,3 +139,13 @@ export function sideItems<T extends { slug: string; name: string; value: number 
     return item ? [{ item, qty: l.qty, name: item.name, rap: item.value, approx: item.approx }] : [];
   });
 }
+
+/** The calculator with one item already on the give side (item pages link to it, DECISIONS.md #43). */
+export function calculatorPath(gameSlug: string, giveSlug: string): string {
+  return `/${gameSlug}/calc?give=${encodeURIComponent(giveSlug)}`;
+}
+
+/** The trade a calculator link starts with, or undefined for a missing or unknown item. */
+export function tradeFromGive(give: string | null, items: { slug: string }[]): Trade | undefined {
+  return items.some((i) => i.slug === give) ? { give: [{ slug: give!, qty: 1 }], get: [] } : undefined;
+}

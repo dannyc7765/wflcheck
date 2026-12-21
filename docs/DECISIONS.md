@@ -557,6 +557,8 @@ One entry per meaningful technical choice. Each says what was decided, what else
 ## 26. Search: typo matches only when nothing matches properly; one "approx." sentence
 *Launch polish. Supersedes part of #8.*
 
+> **Updated by #43:** the value list intro no longer shows the approx. sentence. Item pages and the tappable marker do.
+
 - **Decision:**
   - `filterItems` drops typo-only matches (rank 1) whenever any item matches exactly, by name start or by word prefix (rank 2 or above).
     - "hang" now lists Neighborly Hang (alias) and Ice Cube Hanging Mouthguard (prefix). Zeus Handheld Thunderbolt and the two Vanguard items, which are only one edit away ("hand", "vang"), are no longer listed.
@@ -911,3 +913,21 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Alternatives:** a static PNG for the homepage.
 - **Why:** the homepage is now the link people will post, and it had no preview image. Drawing it from the same tokens and tile means it can't drift from the site.
 - **Tradeoffs:** the homepage image is rendered by a function and cached by the CDN for a day, instead of being a static file.
+
+## 43. Item pages lead into the calculator: `/nflu/calc?give=<item>`
+*Launch redesign, after review*
+
+- **Decision:**
+  - Every item page has a "Check a trade with <item>" button that opens the calculator with the item on the give side.
+  - The item is a query parameter, read in the browser with `useSearchParams` inside `<Suspense>`. An unknown item gives an empty calculator.
+  - The paste box placeholder is an instruction, not a sample trade, and a test keeps it that way. The value list intro is one line.
+- **Alternatives:**
+  - a path such as `/nflu/calc/moon`
+  - reading `searchParams` in the server page
+  - reusing the share URL
+- **Why:**
+  - Item pages are where search visitors land, and they had no next step.
+  - Reading `searchParams` on the server would make `/calc` render on every visit. In the browser, it stays one cached page (#4).
+  - A path per item would add 720 near-identical pages to the build. A share URL needs both sides filled.
+- **Tradeoffs:**
+  - Opening such a link directly shows an empty calculator for a moment, until the JavaScript has loaded. From the item page button it's immediate.

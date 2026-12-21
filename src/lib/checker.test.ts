@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { EXAMPLES, initialChecker, itemsToCount, optionParts, pickItem, rowStatus, runCheck } from "./checker";
 import { parseItemCsv } from "./item-import";
 import { buildIndex } from "./parser";
-import { USER_FACING_TRADES } from "./samples";
+import { PASTE_PLACEHOLDER, SAMPLE_TRADE, USER_FACING_TRADES } from "./samples";
 import { computeVerdict, type TradeItem } from "./verdict";
 
 const categories: string[] = JSON.parse(readFileSync("data/games/nflu.json", "utf8")).categories;
@@ -94,5 +94,11 @@ describe("itemsToCount (Most checked today)", () => {
 
   it("never counts the example trades", () => {
     for (const ex of EXAMPLES) expect(itemsToCount(` ${ex} `, ["moon"], new Set())).toBeUndefined();
+  });
+});
+
+describe("paste box placeholder", () => {
+  it.each([...USER_FACING_TRADES, SAMPLE_TRADE])("is not the sample trade: %s", (trade) => {
+    expect(PASTE_PLACEHOLDER.toLowerCase()).not.toContain(trade.toLowerCase());
   });
 });

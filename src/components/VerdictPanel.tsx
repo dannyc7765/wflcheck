@@ -28,6 +28,7 @@ export function VerdictPanel({
   const [fallback, setFallback] = useState<string | null>(null);
   const path = tradePath(gameSlug, trade);
   const v = verdict;
+  const missing = give.length === 0 ? "give" : get.length === 0 ? "get" : null;
 
   async function copy(kind: "link" | "text") {
     if (!path) return;
@@ -56,7 +57,7 @@ export function VerdictPanel({
           {v.verdict ? VERDICT_WORD[v.verdict] : "No verdict yet"}
           {v.diff !== null && <span className="ml-3 text-muted">{formatDiff(v.diff)}</span>}
         </p>
-        <p className="mt-1 text-sm text-balance text-muted">{explainVerdict(v, formatCoins)}</p>
+        <p className="mt-1 text-sm text-balance text-muted">{missing ? `Add what you ${missing} to see W, F or L.` : explainVerdict(v, formatCoins)}</p>
       </div>
 
       <dl className="grid grid-cols-2 gap-2 text-center">

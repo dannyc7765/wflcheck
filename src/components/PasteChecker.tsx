@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { EXAMPLES, initialChecker, itemsToCount, optionParts, pickItem, rowStatus, runCheck, updateRow, type Row } from "@/lib/checker";
 import { buildIndex } from "@/lib/parser";
-import { SAMPLE_TRADE } from "@/lib/samples";
+import { PASTE_PLACEHOLDER } from "@/lib/samples";
 import type { ListItem } from "@/lib/search";
 import { mergeLines, sideItems, tradePath, type Trade } from "@/lib/share";
 import { LOGIN_PROMISE } from "@/lib/site";
@@ -189,7 +189,7 @@ export function PasteChecker({ gameSlug, shortName, items }: { gameSlug: string;
               setState((st) => ({ ...st, text: value }));
             }}
             rows={2}
-            placeholder={SAMPLE_TRADE}
+            placeholder={PASTE_PLACEHOLDER}
             className="field block text-lg"
           />
           <p className="text-sm text-muted">🔒 {LOGIN_PROMISE}</p>

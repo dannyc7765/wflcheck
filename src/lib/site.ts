@@ -14,8 +14,8 @@ export const LOGIN_PROMISE = "We never ask for your Roblox login.";
 export const TRUST_MESSAGE = `${LOGIN_PROMISE} No account needed.`;
 
 /**
- * The one explanation of "approx." prices: item pages, the tooltip on every "approx."
- * marker and the value list intro all show exactly this sentence (DECISIONS.md #26).
+ * The one explanation of "approx." prices: item pages and the note behind every "approx."
+ * marker show exactly this sentence (DECISIONS.md #26).
  * Approx. = read from a low-res screenshot, or a floor/very low sale (see APPROX_FLAGS).
  */
 export const APPROX_NOTE =

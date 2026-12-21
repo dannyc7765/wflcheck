@@ -20,7 +20,7 @@ Live: **[wflcheck.com](https://wflcheck.com)** (first game: NFL Universe Footbal
 - **Fair** means the bigger side is worth at most **10%** more. It's measured bigger ÷ smaller, so both traders get the same answer ([#20](docs/DECISIONS.md)). Lopsided trades read "4.6x", not "+360%" ([#33](docs/DECISIONS.md)).
 
 ## Testing
-- **243 unit tests** (Vitest) cover the parser, verdicts, catalog build and import diff. Many run against the real 720-item catalog, so a data change that breaks a real Discord post fails CI.
+- **250 unit tests** (Vitest) cover the parser, verdicts, catalog build and import diff. Many run against the real 720-item catalog, so a data change that breaks a real Discord post fails CI.
 - **End-to-end** (Playwright, WebKit at 375px) against a local production build and a throwaway Postgres. Any CSP violation or failed script fails the test.
 - **GitHub Actions** runs lint → typecheck → unit → e2e on every push.
 

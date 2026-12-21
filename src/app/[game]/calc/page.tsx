@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Calculator } from "@/components/Calculator";
+import { CalculatorFromUrl } from "@/components/CalculatorFromUrl";
 import { getGame, getGames, getListItems } from "@/db/queries";
 
 export async function generateStaticParams() {
@@ -37,7 +39,10 @@ export default async function CalcPage({ params }: PageProps<"/[game]/calc">) {
           .
         </p>
       </div>
-      <Calculator gameSlug={game.slug} items={items} />
+      {/* The fallback is the cached page's HTML: an empty calculator, until the URL is read. */}
+      <Suspense fallback={<Calculator gameSlug={game.slug} items={items} />}>
+        <CalculatorFromUrl gameSlug={game.slug} items={items} />
+      </Suspense>
     </div>
   );
 }

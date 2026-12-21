@@ -5,6 +5,7 @@ import { getGame, getGameItems, getGames, getItem } from "@/db/queries";
 import { categoryLabel } from "@/lib/game-config";
 import { ItemCard } from "@/components/ItemCard";
 import { formatCoins } from "@/lib/coins";
+import { calculatorPath } from "@/lib/share";
 import { APPROX_NOTE } from "@/lib/site";
 
 /**
@@ -66,6 +67,10 @@ export default async function ItemPage({ params }: PageProps<"/[game]/items/[slu
               }`}
         </p>
       </ItemCard>
+
+      <Link href={calculatorPath(game.slug, item.slug)} className="btn btn-action font-display min-h-14 w-full py-2 text-center text-xl font-bold">
+        Check a trade with {item.name} &rarr;
+      </Link>
 
       {item.communityRange && (
         <div className="rounded-xl border-2 border-dashed border-line p-4 text-sm">

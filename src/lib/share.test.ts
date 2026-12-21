@@ -8,7 +8,7 @@ import {
   sideLabel,
   tradePath,
   tradeTitle,
-} from "./share";
+  calculatorPath, tradeFromGive } from "./share";
 import { computeVerdict } from "./verdict";
 
 const known = new Set(["griddy", "moon", "neighborly-hang", "grey-evil", ...Array.from({ length: 10 }, (_, i) => `x${i}`)]);
@@ -83,5 +83,20 @@ describe("share text", () => {
         "https://wflcheck.com/nflu/t/griddy+griddy+moon/neighborly-hang",
       ].join("\n"),
     );
+  });
+});
+
+describe("calculator links from item pages", () => {
+  const items = [{ slug: "moon" }, { slug: "griddy" }];
+
+  it("puts the item on the give side", () => {
+    const url = new URL(calculatorPath("nflu", "moon"), "https://example.com");
+    expect(url.pathname).toBe("/nflu/calc");
+    expect(tradeFromGive(url.searchParams.get("give"), items)).toEqual({ give: [{ slug: "moon", qty: 1 }], get: [] });
+  });
+
+  it("starts empty for a missing or unknown item", () => {
+    expect(tradeFromGive(null, items)).toBeUndefined();
+    expect(tradeFromGive("nope", items)).toBeUndefined();
   });
 });

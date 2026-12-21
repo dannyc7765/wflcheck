@@ -101,11 +101,11 @@ export function ValueList({
           </label>
           <label>
             <span className="sr-only">Minimum value</span>
-            <input type="text" value={minValue} onChange={filter(setMinValue)} placeholder="Min 500k" className="field" />
+            <input type="text" value={minValue} onChange={filter(setMinValue)} placeholder="Min C$" className="field" />
           </label>
           <label>
             <span className="sr-only">Maximum value</span>
-            <input type="text" value={maxValue} onChange={filter(setMaxValue)} placeholder="Max 2m" className="field" />
+            <input type="text" value={maxValue} onChange={filter(setMaxValue)} placeholder="Max C$" className="field" />
           </label>
         </div>
       </div>
