@@ -2,12 +2,27 @@
 
 How to run, test, import data and change the schema. The project overview is in the [README](../README.md).
 
-Before any production import: take a backup (`pg_dump -Fc` into `backups/`, which is gitignored), then run the importer with `--dry-run` and read the diff.
+## Databases: dev by default, production only on purpose
+- `DATABASE_URL` in `.env` always points at a **Neon dev branch** (a copy of production). Everything local (dev server, scripts, migrations) uses it, so local testing never writes to the live site. Never change it to production.
+- On Vercel, `DATABASE_URL` is split by environment: Production uses the production branch, Preview uses the dev branch.
+- `PROD_DATABASE_URL` in `.env` holds the production string. No code reads it. To touch production, get approval first, then override `DATABASE_URL` for that **one command only** (dotenv never overwrites a variable that is already set):
+
+```bash
+PROD=$(grep '^PROD_DATABASE_URL=' .env | cut -d= -f2-)
+
+# 1. backup first (backups/ is gitignored)
+pg_dump -Fc -f "backups/prod-$(date +%Y%m%d-%H%M).dump" "$PROD"
+# 2. preview the diff (runs in a READ ONLY transaction), then import
+DATABASE_URL="$PROD" npm run db:import -- nflu data/nflu-items.csv --dry-run
+DATABASE_URL="$PROD" npm run db:import -- nflu data/nflu-items.csv --remove-missing
+```
+
+The importer prints the database host first: check it before reading the diff.
 
 ## Local development
 ```bash
 npm install
-cp .env.example .env        # then fill in DATABASE_URL (a Neon dev branch, never production) and ADMIN_TOKEN
+cp .env.example .env        # then fill in DATABASE_URL (the Neon dev branch) and ADMIN_TOKEN
 npm run db:migrate          # create tables
 npm run db:setup            # create the games from data/games/*.json
 npm run db:import -- nflu data/nflu-items.csv --dry-run

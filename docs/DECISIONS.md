@@ -780,3 +780,19 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Tradeoffs:**
   - Scrolling the whole list takes taps.
   - Rows past 100 aren't in the initial HTML, but every item page is in the sitemap, so search engines still find them.
+
+## 36. Local work uses a Neon dev branch; production only by explicit one-command override
+- **Decision:**
+  - `DATABASE_URL` in `.env` points at a Neon dev branch (a copy of production), and Vercel Preview deployments use the same branch.
+  - The production string lives in `PROD_DATABASE_URL`, which no code reads. A production backup or import overrides `DATABASE_URL` for that one command, after approval (docs/OPERATIONS.md).
+- **Alternatives considered:**
+  - one database for everything, which is how the pre-launch usage counters got polluted by local testing
+  - a `--prod` flag in each script
+  - a local Docker Postgres for development
+- **Why:**
+  - A wrong default is what causes accidents. With dev as the default, forgetting does no harm, and touching production takes deliberate typing.
+  - A Neon branch is a copy-on-write copy of real data, so local and preview behave like production. Docker would need re-seeding and drift.
+  - A per-script flag means each new script has to remember to add it.
+- **Tradeoffs:**
+  - The dev branch drifts from production until it is reset from the parent in Neon.
+  - The override line is easy to mistype. The importer prints the host it connects to, so check it.
