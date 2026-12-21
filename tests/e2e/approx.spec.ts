@@ -6,7 +6,7 @@ import { APPROX_NOTE } from "../../src/lib/site";
 test("approx. marker opens and closes its note", async ({ page }) => {
   await open(page, "/nflu/items/moon");
   const marker = page.getByRole("button", { name: /approx/ }).first();
-  // Only the approx note: the trust banner is also role="note".
+  // Only the approx note, whatever else has role="note".
   const note = page.getByRole("note").filter({ hasText: APPROX_NOTE });
   const url = page.url();
 

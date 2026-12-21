@@ -6,6 +6,7 @@ import {
   integer,
   jsonb,
   pgTable,
+  primaryKey,
   serial,
   smallint,
   text,
@@ -101,4 +102,22 @@ export const usageCounts = pgTable(
     count: integer("count").notNull().default(0),
   },
   (t) => [uniqueIndex("usage_counts_game_event_day").on(t.gameId, t.event, t.day)],
+);
+
+/**
+ * How many paste checks each item appeared in, per UTC hour (DECISIONS.md #41): the
+ * source of "Most checked today". Hours, not days, so "today" can be the last 24 hours
+ * instead of resetting at midnight UTC (early evening in the US, when players are online).
+ * Totals only: nothing says who checked, or which items were checked together.
+ */
+export const itemUsageCounts = pgTable(
+  "item_usage_counts",
+  {
+    itemId: integer("item_id")
+      .notNull()
+      .references(() => items.id, { onDelete: "cascade" }),
+    hour: timestamp("hour", { withTimezone: true, mode: "string" }).notNull(),
+    count: integer("count").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.itemId, t.hour] }), index("item_usage_counts_hour").on(t.hour)],
 );

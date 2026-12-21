@@ -11,8 +11,8 @@ export default async function AdminPage() {
   const games = await getGames();
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Admin: import items</h1>
-      <p className="text-sm opacity-80">
+      <h1 className="font-display text-4xl font-bold">Admin: import items</h1>
+      <p className="text-sm text-muted">
         CSV columns: <code>name, category, value, demand, exist_count, aliases</code>. Separate aliases
         with <code>|</code>. The whole file is checked first; if any line is wrong, nothing is imported.
       </p>

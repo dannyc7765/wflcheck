@@ -4,9 +4,9 @@
 
 **Paste a Roblox trade post from Discord, get Win / Fair / Lose in a second. Free, no login.**
 
-Live: **[wflcheck.com](https://wflcheck.com/nflu/check)** (first game: NFL Universe Football, 720 items)
+Live: **[wflcheck.com](https://wflcheck.com)** (first game: NFL Universe Football, 720 items)
 
-<img src="docs/images/paste-checker.png" alt="The paste checker on a phone: 'grey evil 4 neighbourly hang' is parsed, the typo is fixed, and the verdict is Win +33%" width="320">
+<img src="docs/images/paste-checker.png" alt="The paste checker on a phone: 'grey evil 4 neighbourly hang' is parsed, and the verdict is Win +33%" width="320">
 
 ## Architecture
 - **Next.js 16 + TypeScript on Vercel.** Every public read is a `"use cache"` function. Pages are prerendered and served from Vercel's CDN, so a Discord traffic spike mostly never reaches the database ([#4](docs/DECISIONS.md#4-cache-everything-public-at-the-cdn-use-cache--tags)).
@@ -20,7 +20,7 @@ Live: **[wflcheck.com](https://wflcheck.com/nflu/check)** (first game: NFL Unive
 - **Fair** means the bigger side is worth at most **10%** more. It's measured bigger ÷ smaller, so both traders get the same answer ([#20](docs/DECISIONS.md)). Lopsided trades read "4.6x", not "+360%" ([#33](docs/DECISIONS.md)).
 
 ## Testing
-- **185 unit tests** (Vitest) cover the parser, verdicts, catalog build and import diff. Many run against the real 720-item catalog, so a data change that breaks a real Discord post fails CI.
+- **243 unit tests** (Vitest) cover the parser, verdicts, catalog build and import diff. Many run against the real 720-item catalog, so a data change that breaks a real Discord post fails CI.
 - **End-to-end** (Playwright, WebKit at 375px) against a local production build and a throwaway Postgres. Any CSP violation or failed script fails the test.
 - **GitHub Actions** runs lint → typecheck → unit → e2e on every push.
 

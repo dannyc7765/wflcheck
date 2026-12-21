@@ -181,6 +181,8 @@ One entry per meaningful technical choice. Each says what was decided, what else
 ## 10. Server-side usage counters instead of analytics custom events
 *Before milestone 2*
 
+> **Superseded in part by #41:** paste checks also count the matched items, and those counts are shown on the site.
+
 - **Decision:**
   - A `usage_counts` table with one row per game, event and UTC day, holding a count.
   - `POST /api/<game>/usage` with `{"event": "calculator_use" | "paste_check" | "share"}` adds 1 in a single atomic upsert (`ON CONFLICT DO UPDATE SET count = count + 1`).
@@ -241,6 +243,8 @@ One entry per meaningful technical choice. Each says what was decided, what else
 
 ## 13. Game-agnostic brand: WFLCheck at wflcheck.com
 *Before launch*
+
+> **Superseded in part by #37:** the homepage is no longer a hub of games. The brand and the `/<game>/...` URLs still stand.
 
 - **Decision:**
   - The site is called WFLCheck, after the community's own word for a trade check ("W/F/L?").
@@ -481,6 +485,8 @@ One entry per meaningful technical choice. Each says what was decided, what else
 
 ## 23. Paste checker UI: parse on "Check", one correction dropdown per phrase, ambiguity blocks the verdict
 *Milestone 3 (paste checker)*
+
+> **Superseded in part by #40:** the verdict is now above the item rows, not below them, and the page scrolls to it.
 
 - **Decision:**
   - `/nflu/check` parses when the user presses **Check trade** (or taps an example), not on every keystroke.
@@ -764,6 +770,9 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - Adding any third-party script later means editing the policy, which is deliberate.
 
 ## 35. Value list renders 100 rows at a time
+
+> **Updated by #39:** the rows are now cards. The 100-at-a-time limit still stands.
+
 *Launch readiness: Lighthouse mobile performance on /nflu was 85 (Total Blocking Time 600 ms)*
 
 - **Decision:** the value list renders the first 100 matching rows, plus a "Show 100 more" button. Search and filters still run over every item in the browser. Changing a filter starts again from the top. The limit is `PAGE_SIZE` in `ValueList.tsx`.
@@ -796,3 +805,109 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Tradeoffs:**
   - The dev branch drifts from production until it is reset from the parent in Neon.
   - The override line is easy to mistype. The importer prints the host it connects to, so check it.
+
+## 37. The homepage is the paste checker
+*Launch redesign. Supersedes the hub part of #13.*
+
+- **Decision:**
+  - `wflcheck.com` shows the paste box straight away. Checker, Calculator and Values are tabs under the header on every page.
+  - `/nflu/check` renders the same component and has a canonical tag pointing at `/`.
+  - The big green login banner is now one lock line under the paste box. The safety page is unchanged and linked in the header.
+- **Alternatives:**
+  - keep the hub with one card per game
+  - redirect `/nflu/check` to `/`
+- **Why:**
+  - With one game, the hub was a page whose only job was to be tapped through. Visitors arrive from Discord with a trade in hand.
+  - Canonical instead of a redirect: links already posted keep working, search engines index one page, and when game #2 arrives `/nflu/check` is already the right address again.
+- **Tradeoffs:**
+  - The homepage uses the first game in the database. A second game needs a way to choose, which is a product decision for then, not now.
+
+## 38. Visual identity: one dark theme, colour only where it means something
+*Launch redesign*
+
+- **Decision:**
+  - Dark navy only, no light mode. Bright colour is kept for rarity, verdicts and the main button.
+  - All colours are CSS tokens in `globals.css`. `src/lib/theme.ts` holds the same values for the OG images, and `theme.test.ts` fails if the two differ or if any text drops below WCAG AA contrast.
+  - Oswald (bold, condensed) for headings, item names and labels, through `next/font`. Body text stays on the phone's system font.
+  - Inspired by the game's trade screen, but no logos or game art.
+- **Alternatives:**
+  - keep light and dark modes
+  - Bebas Neue
+  - a web font for body text too
+  - a component library
+- **Why:**
+  - Two themes means designing and contrast-checking every rarity colour twice. Players know the game's dark screens.
+  - Bebas Neue has no lowercase letters, which makes long item names harder to read. Oswald has the same look with lowercase and several weights in one file.
+  - `next/font` downloads the font at build time and serves it from our own domain, so the CSP stays `font-src 'self'` and no visitor's browser contacts Google.
+  - A contrast test catches a bad colour in CI, before anyone has to notice it on a phone.
+- **Tradeoffs:**
+  - No light mode for people who prefer it.
+  - The OG images can't use the web font file (Satori needs a static TTF), so `assets/Oswald-Bold.ttf` is a second copy of the font, with its licence next to it.
+  - Token values exist in two files. The test keeps them equal.
+
+## 39. One ItemCard component everywhere; value list as an inventory grid
+*Launch redesign*
+
+- **Decision:**
+  - `ItemCard` draws an item in the checker, calculator, value list, homepage rows and item page. The frame, glow and label colour come from a `data-rarity` attribute. Slots hold the parts that differ (remove button, quantity, correction dropdown).
+  - The value list is a two-column grid with 8 rarity chips and a RAP / A–Z sort. Search, category and price range are kept.
+  - Category, demand, exist count and community price moved off the list and onto the item page.
+- **Alternatives:**
+  - a separate card for each page
+  - a sideways-scrolling chip row
+  - multi-select rarities
+- **Why:**
+  - One component means a rarity looks the same everywhere, and a fix lands everywhere.
+  - Eight chips fit a 4×2 grid at 375px, so every rarity is visible without discovering a hidden scroll.
+  - The list data sent to the browser lost three fields per item that only the old rows used.
+- **Tradeoffs:**
+  - Fewer details per item in the list.
+  - A–Z overrides match quality while searching. That's what the button says it does.
+  - In the sideways card rows "approx." is plain text, not the button from #27: a scrolling row would cut the note off. The item page one tap away explains it.
+
+## 40. Verdict reveal: CSS only, and the page scrolls to the answer
+*Launch redesign. Supersedes the layout part of #23.*
+
+- **Decision:**
+  - A huge W, F or L tile pops in over 380 ms, with 18 confetti pieces on a W only. Both are plain CSS animations.
+  - The verdict sits above the item rows, and each check scrolls to it.
+  - With "reduce motion" on there is no animation, no confetti and no smooth scrolling. An e2e test checks this.
+- **Alternatives:**
+  - a confetti library (canvas)
+  - leaving the verdict below the rows
+- **Why:**
+  - The answer is what people came for. Below the rows it was often two screens down.
+  - 18 `<span>`s and one keyframe rule do the job with no dependency and no JavaScript per frame.
+  - Confetti directions are fixed, not random, so the server and browser render the same HTML on share pages.
+- **Tradeoffs:**
+  - The animation replays only when the letter changes, so checking a second winning trade doesn't celebrate again.
+
+## 41. "Most checked today": anonymous per-item counters
+*Launch redesign. Extends #10 and #24.*
+
+- **Decision:**
+  - A paste check also sends the slugs of the items it matched. `item_usage_counts` holds one number per item per UTC hour.
+  - The homepage shows the top 8 of the last 24 hours, refreshed every 15 minutes. An item needs 5 checks, and the section stays hidden with fewer than 4 such items.
+  - Example trades never count. Each item counts once per visit.
+  - The privacy page explains the tally.
+- **Alternatives:**
+  - daily buckets, like `usage_counts`
+  - Vercel Analytics page views
+  - a hand-picked "popular" list
+- **Why:**
+  - Midnight UTC is early evening in the US. With daily buckets the list would empty just as players come online. Hours allow a rolling 24 hours.
+  - Everyone taps the examples, so counting them would fill the list with our own samples.
+  - Only real item slugs can be stored, so pasted text and usernames can't get in, and nothing links items to each other or to a person.
+  - Rows are written in id order, so two simultaneous checks of the same items can't deadlock.
+- **Tradeoffs:**
+  - These counts are public now, so someone could push an item up the list. The rate limit slows that, only real items can appear, and the list never affects values or verdicts.
+  - The table grows by at most 720 rows an hour. Old rows can be deleted at any time.
+  - It needs a migration on production **before** the code is deployed, or the build fails (the old site stays up).
+
+## 42. Share images in the new look, plus one for the homepage
+*Launch redesign. Restyles the card from #22 and #25.*
+
+- **Decision:** the trade card uses the dark theme, item cards with rarity frames and a larger W/F/L tile. Every other page now shares a card with giant W, F and L tiles.
+- **Alternatives:** a static PNG for the homepage.
+- **Why:** the homepage is now the link people will post, and it had no preview image. Drawing it from the same tokens and tile means it can't drift from the site.
+- **Tradeoffs:** the homepage image is rendered by a function and cached by the CDN for a day, instead of being a static file.

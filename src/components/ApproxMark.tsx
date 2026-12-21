@@ -3,19 +3,24 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { APPROX_NOTE } from "@/lib/site";
 
+const EDGE = 16; // keep the note at least this far from the screen edges
+
+/** The marker as plain text, for cards in a sideways-scrolling row (the row would cut the note off). */
+export function ApproxText() {
+  return <span className="text-xs text-muted">approx.</span>;
+}
+
 /**
  * The "approx." marker as a real button: a `title` tooltip never shows on phones,
  * where most visitors are. Tap (or Enter/Space) shows APPROX_NOTE in a small popover;
  * a second tap, a tap outside, or Escape closes it.
  *
  * It must not sit inside another link or button (invalid HTML, and the tap would
- * trigger the row). Rows that contain it use a "stretched" link instead: see ValueList.
+ * trigger the row). Cards that contain it use a "stretched" link instead: see ItemCard.
  * Don't put it inside an element with `opacity` (or `transform`) either: that creates a
  * stacking context which traps the note under later rows. Fade text with a colour like
- * `text-foreground/80` instead.
+ * `text-muted` instead.
  */
-const EDGE = 16; // keep the note at least this far from the screen edges
-
 export function ApproxMark() {
   const [open, setOpen] = useState(false);
   const [shift, setShift] = useState(0);
@@ -68,9 +73,9 @@ export function ApproxMark() {
           setOpen((o) => !o);
         }}
         // Small text, but padded to a usable tap area.
-        className="-my-2 rounded px-1 py-2 text-xs font-normal underline decoration-dotted underline-offset-2"
+        className="-my-2 rounded py-2 text-xs font-normal text-muted underline decoration-dotted underline-offset-2"
       >
-        <span className="rounded bg-black/10 px-1 py-0.5 dark:bg-white/15">approx.</span>
+        approx.
       </button>
       {open && (
         <span
@@ -78,7 +83,7 @@ export function ApproxMark() {
           id={noteId}
           role="note"
           style={{ transform: `translateX(${shift}px)` }}
-          className="absolute top-full left-0 z-30 mt-1 block w-64 max-w-[calc(100vw-2rem)] rounded-lg border border-black/15 bg-background p-3 text-left text-sm font-normal whitespace-normal shadow-lg dark:border-white/25"
+          className="absolute top-full left-0 z-30 mt-1 block w-64 max-w-[calc(100vw-2rem)] rounded-lg border-2 border-line bg-raised p-3 text-left text-sm font-normal whitespace-normal shadow-lg"
         >
           {APPROX_NOTE}
         </span>

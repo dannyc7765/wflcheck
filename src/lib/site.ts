@@ -9,7 +9,9 @@ export const OFFICIAL_DOMAIN = "wflcheck.com";
 
 export const SITE_TAGLINE = "Win, Fair or Lose? Free trade values for Roblox games.";
 
-export const TRUST_MESSAGE = "We never ask for your Roblox login. No account needed.";
+/** The site's most important sentence: the community assumes every link is a cookie logger. */
+export const LOGIN_PROMISE = "We never ask for your Roblox login.";
+export const TRUST_MESSAGE = `${LOGIN_PROMISE} No account needed.`;
 
 /**
  * The one explanation of "approx." prices: item pages, the tooltip on every "approx."

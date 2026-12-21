@@ -28,10 +28,10 @@ export default async function CalcPage({ params }: PageProps<"/[game]/calc">) {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold">{game.shortName} W/F/L calculator</h1>
-        <p className="mt-1 text-sm opacity-80">
+        <h1 className="font-display text-4xl font-bold">W/F/L calculator</h1>
+        <p className="mt-1 text-sm text-muted">
           Add what you give and what you get. Got a trade post?{" "}
-          <Link href={`/${game.slug}/check`} className="font-semibold underline">
+          <Link href="/" className="font-semibold text-foreground underline">
             Paste it instead
           </Link>
           .

@@ -4,29 +4,28 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 /**
- * Per-game tabs, sticky under the site header: the paste checker and the calculator
- * come first because they're the product; the value list is the reference.
+ * The site's three tools as tabs, sticky at the top. The paste checker is the homepage.
  * Client component only for the active-tab highlight (usePathname).
  */
 export function GameNav({ gameSlug, shortName }: { gameSlug: string; shortName: string }) {
   const pathname = usePathname();
+  const values = `/${gameSlug}`;
   const tabs = [
-    { href: `/${gameSlug}/check`, label: "Paste check" },
-    { href: `/${gameSlug}/calc`, label: "Calculator" },
-    { href: `/${gameSlug}`, label: "Values" },
+    { href: "/", label: "Checker", active: pathname === "/" || pathname === `/${gameSlug}/check` },
+    { href: `/${gameSlug}/calc`, label: "Calculator", active: pathname === `/${gameSlug}/calc` },
+    { href: values, label: "Values", active: pathname === values || pathname.startsWith(`${values}/items/`) },
   ];
-  const active = (href: string) =>
-    href === `/${gameSlug}` ? pathname === href || pathname.startsWith(`${href}/items/`) : pathname === href;
 
   return (
-    <nav aria-label={`${shortName} tools`} className="sticky top-0 z-10 -mx-4 mb-4 border-b border-black/10 bg-background px-4 dark:border-white/15">
-      <ul className="grid grid-cols-3 gap-1 py-2 text-center text-sm font-semibold">
+    <nav aria-label={`${shortName} tools`} className="sticky top-0 z-20 border-b-2 border-line bg-background">
+      <ul className="mx-auto grid max-w-3xl grid-cols-3 px-4 text-center">
         {tabs.map((t) => (
           <li key={t.href}>
             <Link
               href={t.href}
-              aria-current={active(t.href) ? "page" : undefined}
-              className={`flex min-h-11 items-center justify-center rounded-lg px-2 ${active(t.href) ? "bg-foreground text-background" : "hover:bg-black/5 dark:hover:bg-white/10"}`}
+              aria-current={t.active ? "page" : undefined}
+              // -mb-0.5: the active tab's bar sits on top of the nav's bottom line.
+              className={`font-display -mb-0.5 flex min-h-12 items-center justify-center border-b-4 text-lg font-semibold tracking-wide uppercase ${t.active ? "border-foreground" : "border-transparent text-muted hover:text-foreground"}`}
             >
               {t.label}
             </Link>

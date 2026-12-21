@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ToolButtons } from "@/components/ToolButtons";
-import { TrustBanner } from "@/components/TrustBanner";
 import { ValueList } from "@/components/ValueList";
 import { getGame, getGames, getListItems } from "@/db/queries";
 import { APPROX_NOTE } from "@/lib/site";
@@ -32,17 +30,11 @@ export default async function GamePage({ params }: PageProps<"/[game]">) {
   const listItems = await getListItems(gameSlug);
 
   return (
-    <div className="space-y-5">
-      <section className="space-y-3">
-        <h1 className="text-2xl font-bold">Is your {game.shortName} trade a W, F or L?</h1>
-        <ToolButtons gameSlug={game.slug} />
-      </section>
-      <TrustBanner />
+    <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-bold">{game.shortName} value list</h2>
-        <p className="mt-1 text-sm opacity-80">
-          Values for {game.name} cosmetics, in coins: each price is the item&rsquo;s average auction
-          sale in the game. {APPROX_NOTE}
+        <h1 className="font-display text-4xl font-bold">{game.shortName} values</h1>
+        <p className="mt-1 text-sm text-muted">
+          Each price is the item&rsquo;s average auction sale (RAP) in the game, in coins. {APPROX_NOTE}
         </p>
       </div>
       <ValueList gameSlug={game.slug} items={listItems} categories={game.categories} />

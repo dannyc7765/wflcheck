@@ -46,13 +46,17 @@ export function ItemPicker({
         placeholder={placeholder}
         autoComplete="off"
         autoFocus={autoFocus}
-        className="min-h-11 w-full rounded-lg border border-black/20 bg-transparent px-3 py-2 text-base dark:border-white/25"
+        className="field"
       />
       {query.trim() !== "" && (
-        <ul className="mt-1 divide-y divide-black/10 rounded-lg border border-black/15 dark:divide-white/15 dark:border-white/20">
+        <ul className="mt-1 divide-y divide-line rounded-xl border-2 border-line bg-surface">
           {results.map((item) => (
             // Stretched button (::after overlay) so the "approx." button isn't nested inside it.
-            <li key={item.slug} className="relative flex min-h-12 items-center gap-2 px-3 py-2 hover:bg-black/5 dark:hover:bg-white/10">
+            <li
+              key={item.slug}
+              data-rarity={item.rarity ?? ""}
+              className="relative flex min-h-12 items-center gap-2 border-l-4 border-l-(--rarity) px-3 py-2 hover:bg-raised"
+            >
               <button
                 type="button"
                 onClick={() => {
@@ -62,14 +66,14 @@ export function ItemPicker({
                 className="flex min-w-0 flex-1 items-center justify-between gap-3 text-left after:absolute after:inset-0"
               >
                 <span className="min-w-0 truncate font-medium">{item.name}</span>
-                <span className="shrink-0 text-sm tabular-nums opacity-80">
+                <span className="shrink-0 text-sm text-muted tabular-nums">
                   {item.value === null ? "no price" : formatCoins(item.value)}
                 </span>
               </button>
               {item.approx && <ApproxMark />}
             </li>
           ))}
-          {results.length === 0 && <li className="px-3 py-3 text-sm opacity-70">No items found.</li>}
+          {results.length === 0 && <li className="px-3 py-3 text-sm text-muted">No items found.</li>}
         </ul>
       )}
     </div>

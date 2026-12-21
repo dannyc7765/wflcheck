@@ -1,4 +1,5 @@
 import { formatCoins } from "./coins";
+import { EXAMPLES } from "./samples";
 import { parseTrade, type ParserIndex, type Phrase } from "./parser";
 
 /**
@@ -7,7 +8,7 @@ import { parseTrade, type ParserIndex, type Phrase } from "./parser";
  * the text that was checked, and each check gets fresh row keys.
  */
 
-export { EXAMPLES } from "./samples";
+export { EXAMPLES };
 
 /** A parsed phrase plus what the user did to it. `key` is unique per check. */
 export type Row = Phrase & { key: string; dismissed: boolean };
@@ -68,4 +69,16 @@ export function optionParts(item: { name: string; value: number | null; approx: 
     name: item.name,
     price: item.value === null ? "no price data" : `${formatCoins(item.value)}${item.approx ? " approx." : ""}`,
   };
+}
+
+/**
+ * Which of a check's items count towards "Most checked today" (DECISIONS.md #41).
+ * Not the example trades: they'd always win, because everyone taps them. And each item
+ * once per visit (`counted` remembers them), so pressing Check ten times counts once.
+ */
+export function itemsToCount(text: string, slugs: string[], counted: Set<string>): string[] | undefined {
+  if (EXAMPLES.includes(text.trim())) return undefined;
+  const fresh = [...new Set(slugs)].filter((s) => !counted.has(s));
+  for (const s of fresh) counted.add(s);
+  return fresh.length > 0 ? fresh : undefined;
 }

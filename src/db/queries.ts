@@ -1,9 +1,10 @@
-import { asc, desc, eq } from "drizzle-orm";
+import { asc, desc, eq, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import type { GameConfig } from "@/lib/game-config";
 import { compareByValue, type ListItem } from "@/lib/search";
+import { pickMostChecked } from "@/lib/usage";
 import { getDb } from "./index";
-import { games, itemAliases, items, seedValues } from "./schema";
+import { games, itemAliases, items, itemUsageCounts, seedValues } from "./schema";
 
 /**
  * All public reads go through these cached functions ("use cache").
@@ -36,6 +37,9 @@ export async function getGame(gameSlug: string): Promise<GameConfig | null> {
 }
 
 export type ItemDetail = ListItem & {
+  communityRange: string | null; // community asking price, limited data
+  demand: number | null;
+  existCount: number | null;
   creator: string | null;
   itemType: string | null;
   communitySources: number;
@@ -130,11 +134,30 @@ export async function getListItems(gameSlug: string): Promise<ListItem[]> {
     value: i.value,
     approx: i.approx,
     rarity: i.rarity,
-    communityRange: i.communityRange,
-    demand: i.demand,
-    existCount: i.existCount,
     aliases: i.aliases,
   }));
+}
+
+/**
+ * "Most checked today": items by paste checks in the last 24 hours, empty when there
+ * isn't enough data (the page then hides the section). Refreshed every 15 minutes: the
+ * homepage stays a cached page, and the database sees a few queries an hour, not one per visit.
+ */
+export async function getMostChecked(gameSlug: string): Promise<ListItem[]> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 900, expire: 86_400 });
+  cacheTag(gameTag(gameSlug));
+  const total = sql<number>`sum(${itemUsageCounts.count})::int`;
+  const counts = await getDb()
+    .select({ slug: items.slug, count: total })
+    .from(itemUsageCounts)
+    .innerJoin(items, eq(items.id, itemUsageCounts.itemId))
+    .innerJoin(games, eq(games.id, items.gameId))
+    .where(sql`${games.slug} = ${gameSlug} and ${itemUsageCounts.hour} > now() - interval '24 hours'`)
+    .groupBy(items.slug)
+    .orderBy(desc(total))
+    .limit(50);
+  return pickMostChecked(counts, await getListItems(gameSlug));
 }
 
 /** Newest "seen in-game" date across a game's prices, for "values as of ...". */

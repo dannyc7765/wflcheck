@@ -80,6 +80,12 @@ The calculator, paste checker and share button each send `POST /api/<game>/usage
 select day, event, count from usage_counts order by day desc, event;
 ```
 
+A paste check also names the items it matched. `item_usage_counts` holds one number per item per hour, for "Most checked today" on the homepage (docs/DECISIONS.md #41):
+```sql
+select i.name, sum(c.count) from item_usage_counts c join items i on i.id = c.item_id
+where c.hour > now() - interval '24 hours' group by i.name order by 2 desc limit 20;
+```
+
 ## How caching works (why a traffic spike is cheap)
 - All public reads go through the functions in `src/db/queries.ts`, which are marked `"use cache"`.
 - Their results are baked into prerendered pages and served from Vercel's CDN, so visitors almost never reach the database.
@@ -90,3 +96,4 @@ select day, event, count from usage_counts order by day desc, event;
 2. Run `npm run db:generate`, which writes a SQL migration to `drizzle/`.
 3. Run `npm run db:migrate`.
 4. Commit the migration.
+5. Before the code reaches production, run the migration there too, with approval (see "Databases" above): `DATABASE_URL="$PROD" npm run db:migrate`.

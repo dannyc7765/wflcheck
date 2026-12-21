@@ -1,25 +1,161 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens (DECISIONS.md #38). One dark theme, no light mode: the site should feel
+ * like the game's own screens. Colour carries meaning, so it is kept for rarity, verdicts
+ * and the main button; everything else is navy and white.
+ * Values are mirrored in src/lib/theme.ts for the OG images; theme.test.ts checks both the
+ * copy and WCAG AA contrast.
+ */
+@theme {
+  --color-background: #0a1024;
+  --color-surface: #141c3a;
+  --color-raised: #1e294f;
+  --color-line: #33416f;
+  --color-foreground: #f5f7ff;
+  --color-muted: #b6c0df;
+  --color-action: #2a63f6;
+
+  --color-win: #34e27a;
+  --color-fair: #ffd426;
+  --color-lose: #e0263c;
+  --color-notice: #ffc861;
+  --color-danger: #ff8f9b;
+
+  --color-diamond: #5cc8ff;
+  --color-amethyst: #c593ff;
+  --color-ruby: #ff5f6f;
+  --color-gold: #ffc93c;
+  --color-silver: #c3cbdc;
+  --color-bronze: #d18d59;
+  --color-custom: #e7b93e;
+
+  --animate-pop: pop 380ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-display: var(--font-oswald), "Arial Narrow", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Any element with data-rarity gets --rarity; no attribute match = the neutral line colour. */
+[data-rarity] { --rarity: var(--color-muted); }
+[data-rarity="Diamond"] { --rarity: var(--color-diamond); }
+[data-rarity="Amethyst"] { --rarity: var(--color-amethyst); }
+[data-rarity="Ruby"] { --rarity: var(--color-ruby); }
+[data-rarity="Gold"] { --rarity: var(--color-gold); }
+[data-rarity="Silver"] { --rarity: var(--color-silver); }
+[data-rarity="Bronze"] { --rarity: var(--color-bronze); }
+[data-rarity="Custom"] { --rarity: var(--color-custom); }
+
+html {
+  color-scheme: dark;
+  background: var(--color-background);
+}
+
+/* Body text stays on the system font: nothing to download, and familiar on every phone. */
+body {
+  color: var(--color-foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-diamond);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* An item card: the rarity is the frame, the glow at the top and the label. */
+  .item-card {
+    border: 2px solid var(--rarity);
+    border-radius: 0.75rem;
+    background: linear-gradient(color-mix(in srgb, var(--rarity) 26%, var(--color-surface)), var(--color-surface) 70%);
+  }
+  /* Custom is its own tier: a darker navy card with a double gold frame, so it never reads as Gold. */
+  .item-card[data-rarity="Custom"] {
+    background: #060a18;
+    box-shadow: inset 0 0 0 3px #060a18, inset 0 0 0 4px var(--rarity);
+  }
+
+  /* Chunky game-style button: a solid lower edge that disappears while pressed. */
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    padding-inline: 1rem;
+    background: var(--color-raised);
+    box-shadow: 0 3px 0 var(--color-line);
+    font-weight: 600;
+  }
+  .btn:active {
+    box-shadow: none;
+    translate: 0 3px;
+  }
+  .btn-action {
+    background: var(--color-action);
+    box-shadow: 0 4px 0 #173fae;
+    color: #fff;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 2px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem; /* under 16px, iOS zooms the page when the field gets focus */
+  }
+  /* Native picker, own look: Safari otherwise draws its grey control over the theme. */
+  select.field {
+    appearance: none;
+    padding-right: 2rem;
+    background: var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23b6c0df' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 0.75rem;
+    text-overflow: ellipsis;
+  }
+  .field::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
   }
 }
 
-/* System font stack: zero font download, fastest first paint on phones. */
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+/*
+ * Verdict reveal (DECISIONS.md #40). Confetti only exists inside the no-preference query,
+ * so with "reduce motion" on it is never drawn at all.
+ */
+@keyframes pop {
+  from { transform: scale(0.4); opacity: 0; }
+}
+
+.confetti {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .confetti {
+    display: block;
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    opacity: 0;
+    animation: confetti 1100ms cubic-bezier(0.15, 0.6, 0.4, 1) 120ms;
+  }
+}
+
+@keyframes confetti {
+  0% { transform: translate(-50%, -50%) rotate(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)); opacity: 0; }
+}
+
+/* Sideways card rows: the next card peeks in, which already says "scroll me". */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getGame, getGameItems, getGames, getItem } from "@/db/queries";
 import { categoryLabel } from "@/lib/game-config";
-import { Price, RarityBadge } from "@/components/ItemBadges";
+import { ItemCard } from "@/components/ItemCard";
 import { formatCoins } from "@/lib/coins";
 import { APPROX_NOTE } from "@/lib/site";
 
@@ -42,6 +42,7 @@ export default async function ItemPage({ params }: PageProps<"/[game]/items/[slu
 
   // Only facts we actually know are shown: unknown demand or exist counts are hidden, not "Unknown".
   const facts: [string, string][] = [];
+  facts.push(["Category", categoryLabel(item.category)]);
   if (item.itemType) facts.push(["Type", item.itemType.charAt(0).toUpperCase() + item.itemType.slice(1)]);
   if (item.creator) facts.push(["Made by", item.creator]);
   if (item.demand !== null) facts.push(["Demand", `${item.demand} / 5`]);
@@ -51,63 +52,49 @@ export default async function ItemPage({ params }: PageProps<"/[game]/items/[slu
   }
 
   return (
-    <article className="space-y-5">
-      <Link href={`/${game.slug}`} className="text-sm underline">
-        &larr; All {game.shortName} values
+    <article className="space-y-4">
+      <Link href={`/${game.slug}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-muted underline">
+        All {game.shortName} values
       </Link>
 
-      <header className="space-y-1">
-        <p className="flex items-center gap-2 text-sm opacity-80">
-          <span>
-            {game.shortName} · {categoryLabel(item.category)}
-          </span>
-          <RarityBadge rarity={item.rarity} />
-        </p>
-        <h1 className="text-2xl font-bold">{item.name} value</h1>
-      </header>
-
-      <div className="space-y-2 rounded-xl border border-black/15 p-5 dark:border-white/20">
-        <p className="text-sm opacity-70">Average auction sale (RAP)</p>
-        <Price value={item.value} approx={item.approx} size="lg" />
-        <p className="text-xs opacity-70">
+      <ItemCard item={item} size="lg">
+        <p className="text-sm">
           {item.value === null
             ? "This item has no recorded sales yet, so it has no price. It isn't counted in trade totals."
-            : item.approx
-              ? APPROX_NOTE
-              : `Seen in-game${item.observedAt ? ` on ${formatDate(item.observedAt)}` : ""}.`}
+            : `Average auction sale (RAP) in ${game.shortName}. ${
+                item.approx ? APPROX_NOTE : `Seen in-game${item.observedAt ? ` on ${formatDate(item.observedAt)}` : ""}.`
+              }`}
         </p>
-      </div>
+      </ItemCard>
 
       {item.communityRange && (
-        <div className="rounded-xl border border-dashed border-black/20 p-4 text-sm dark:border-white/25">
-          <p className="opacity-70">Community asking price (limited data)</p>
+        <div className="rounded-xl border-2 border-dashed border-line p-4 text-sm">
+          <p className="text-muted">Community asking price (limited data)</p>
           <p className="text-xl font-semibold">{item.communityRange}</p>
-          <p className="mt-1 text-xs opacity-70">
+          <p className="mt-1 text-xs text-muted">
             What {item.communitySources === 1 ? "one trader is" : `${item.communitySources} traders are`} asking on
             Discord, on the community&rsquo;s own scale. It is not in coins and not used in verdicts.
           </p>
         </div>
       )}
 
-      {facts.length > 0 && (
-        <dl className="grid grid-cols-2 gap-4 text-sm">
-          {facts.map(([label, value]) => (
-            <div key={label}>
-              <dt className="opacity-70">{label}</dt>
-              <dd className="font-semibold">{value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      <dl className="grid grid-cols-2 gap-2 text-sm">
+        {facts.map(([label, value]) => (
+          <div key={label} className="rounded-xl bg-surface p-3">
+            <dt className="text-muted">{label}</dt>
+            <dd className="font-semibold break-words">{value}</dd>
+          </div>
+        ))}
+      </dl>
 
       {item.aliases.length > 0 && (
         <p className="text-sm">
-          <span className="opacity-70">Also called: </span>
+          <span className="text-muted">Also called: </span>
           {item.aliases.join(", ")}
         </p>
       )}
 
-      <p className="text-sm opacity-80">
+      <p className="text-sm text-muted">
         Prices come from the game&rsquo;s own average auction sale, read from screenshots. Once trade
         reporting launches, community values will be built from real completed trades.
       </p>

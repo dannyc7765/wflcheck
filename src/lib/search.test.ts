@@ -16,9 +16,6 @@ const items: ListItem[] = catalog.rows.map((r) => ({
   value: r.rap,
   approx: r.approx,
   rarity: r.rarity,
-  communityRange: r.communityRange,
-  demand: r.demand,
-  existCount: r.existCount,
   aliases: r.aliases,
 }));
 const names = (query: string) => filterItems(items, { query }).map((i) => i.name);

@@ -5,7 +5,7 @@ import { importCsvAction, type ImportState } from "./actions";
 
 export function ImportForm({ gameSlugs }: { gameSlugs: string[] }) {
   const [state, formAction, pending] = useActionState<ImportState, FormData>(importCsvAction, null);
-  const inputClass = "w-full rounded-lg border border-black/20 bg-transparent px-3 py-2 dark:border-white/25";
+  const inputClass = "field";
 
   return (
     <form action={formAction} className="space-y-4">
@@ -28,7 +28,7 @@ export function ImportForm({ gameSlugs }: { gameSlugs: string[] }) {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-foreground px-5 py-2 font-semibold text-background disabled:opacity-50"
+        className="btn btn-action disabled:opacity-50"
       >
         {pending ? "Importing…" : "Import"}
       </button>
@@ -36,7 +36,7 @@ export function ImportForm({ gameSlugs }: { gameSlugs: string[] }) {
       {state && (
         <div
           role="status"
-          className={`rounded-lg p-3 text-sm ${state.ok ? "bg-green-600/15" : "bg-red-600/15"}`}
+          className={`rounded-lg p-3 text-sm bg-raised ${state.ok ? "text-win" : "text-danger"}`}
         >
           {state.messages.map((m, i) => (
             <p key={i}>{m}</p>

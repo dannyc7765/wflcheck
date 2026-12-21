@@ -7,7 +7,7 @@ import { LEGACY_HOST, legacyHostRedirects } from "./legacy-redirect";
 import { parseItemCsv } from "./item-import";
 import { normalize, slugify } from "./normalize";
 import { filterItems, type ListItem } from "./search";
-import { parseUsageBody, utcDay } from "./usage";
+import { MOST_CHECKED, parseUsageBody, pickMostChecked, utcDay, utcHour } from "./usage";
 
 describe("normalize", () => {
   it.each([
@@ -50,9 +50,6 @@ const item = (name: string, value: number | null, category = "emotes", aliases: 
   value,
   approx: false,
   rarity: null,
-  communityRange: null,
-  demand: null,
-  existCount: null,
   aliases: aliases.map(normalize),
 });
 
@@ -66,6 +63,29 @@ const items: ListItem[] = [
 ];
 
 const names = (list: ListItem[]) => list.map((i) => i.name);
+
+describe("filterItems: rarity and sort", () => {
+  const list = [
+    { ...item("Ruby Cape", 5), rarity: "Ruby" },
+    { ...item("Angel Wings", null), rarity: "Diamond" },
+    { ...item("Zebra Cape", 90), rarity: "Diamond" },
+    { ...item("Mystery Cape", 7), rarity: null },
+  ];
+
+  it("keeps one rarity, or all of them", () => {
+    expect(names(filterItems(list, { rarity: "Diamond" }))).toEqual(["Zebra Cape", "Angel Wings"]);
+    expect(filterItems(list, { rarity: "" })).toHaveLength(4);
+  });
+
+  it("sorts by RAP by default (no price last), or by name", () => {
+    expect(names(filterItems(list, {}))).toEqual(["Zebra Cape", "Mystery Cape", "Ruby Cape", "Angel Wings"]);
+    expect(names(filterItems(list, { sort: "name" }))).toEqual(["Angel Wings", "Mystery Cape", "Ruby Cape", "Zebra Cape"]);
+  });
+
+  it("A\u2013Z also applies to search results, over match quality", () => {
+    expect(names(filterItems(list, { query: "cape", sort: "name" }))).toEqual(["Mystery Cape", "Ruby Cape", "Zebra Cape"]);
+  });
+});
 
 describe("filterItems", () => {
   it("finds items by abbreviated word prefixes", () => {
@@ -297,7 +317,12 @@ describe("parseUsageBody", () => {
     ['{"event":"paste_check"}', "paste_check"],
     ['{"event":"share"}', "share"],
   ])("accepts %s", (body, expected) => {
-    expect(parseUsageBody(body)).toBe(expected);
+    expect(parseUsageBody(body)).toEqual({ event: expected });
+  });
+
+  it("accepts the matched item slugs of a paste check", () => {
+    const body = { event: "paste_check", items: ["moon", "neighborly-hang"] };
+    expect(parseUsageBody(JSON.stringify(body))).toEqual(body);
   });
 
   it.each([
@@ -306,7 +331,10 @@ describe("parseUsageBody", () => {
     ["a missing event", "{}"],
     ["invalid JSON", "event=share"],
     ["an empty body", ""],
-    ["an oversized body", JSON.stringify({ event: "share", pad: "x".repeat(300) })],
+    ["an oversized body", JSON.stringify({ event: "share", pad: "x".repeat(2000) })],
+    ["items on another event", '{"event":"share","items":["moon"]}'],
+    ["free text as an item", '{"event":"paste_check","items":["my moon for hang, add me Bob_123"]}'],
+    ["too many items", JSON.stringify({ event: "paste_check", items: Array(17).fill("moon") })],
   ])("rejects %s", (_label, body) => {
     expect(parseUsageBody(body)).toBeNull();
   });
@@ -363,5 +391,33 @@ describe("legacyHostRedirects", () => {
         permanent: true,
       },
     ]);
+  });
+});
+
+describe("utcHour", () => {
+  it("rounds down to the hour in UTC", () => {
+    expect(utcHour(new Date("2026-12-19T23:59:59.999Z"))).toBe("2026-12-19T23:00:00.000Z");
+  });
+});
+
+describe("pickMostChecked", () => {
+  const list = Array.from({ length: 12 }, (_, i) => ({ slug: `item-${i}`, name: `Item ${String(i).padStart(2, "0")}` }));
+  const counts = (n: number, count: number) => list.slice(0, n).map((i) => ({ slug: i.slug, count }));
+
+  it("shows the top 8, most checked first", () => {
+    const result = pickMostChecked(list.map((i, n) => ({ slug: i.slug, count: 10 + n })), list);
+    expect(result).toHaveLength(MOST_CHECKED.show);
+    expect(result[0].slug).toBe("item-11");
+  });
+
+  it("is empty (section hidden) with too few items or too few checks", () => {
+    expect(pickMostChecked([], list)).toEqual([]);
+    expect(pickMostChecked(counts(MOST_CHECKED.minItems - 1, 100), list)).toEqual([]);
+    expect(pickMostChecked(counts(12, MOST_CHECKED.minChecks - 1), list)).toEqual([]);
+    expect(pickMostChecked(counts(MOST_CHECKED.minItems, MOST_CHECKED.minChecks), list)).toHaveLength(MOST_CHECKED.minItems);
+  });
+
+  it("skips items that no longer exist", () => {
+    expect(pickMostChecked([{ slug: "removed", count: 99 }, ...counts(4, 9)], list).map((i) => i.slug)).not.toContain("removed");
   });
 });

@@ -1,6 +1,6 @@
 /**
  * Every sample trade the site shows a user: the "Try:" buttons, the placeholder,
- * the home button, the page description and the parser's hints. Kept in one place
+ * the page descriptions and the parser's hints. Kept in one place
  * so one test (checker.test.ts) can make sure each of them ends in a real verdict.
  * Samples use only priced items; a sample ending in "No verdict yet" teaches
  * users the tool doesn't work.
@@ -13,7 +13,7 @@ export const EXAMPLES = [
   "ts zeus thunder + muscles lf moon",
 ];
 
-/** The sample quoted in the page description, placeholder, home button and "No items found" hint. */
+/** The sample quoted in the page description, placeholder and "No items found" hint. */
 export const SAMPLE_TRADE = EXAMPLES[0];
 
 /** The short sample in the "Only found one side" hint. */

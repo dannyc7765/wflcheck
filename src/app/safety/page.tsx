@@ -9,11 +9,11 @@ export const metadata: Metadata = {
 export default function SafetyPage() {
   return (
     <article className="space-y-6">
-      <h1 className="text-2xl font-bold">Trade safely</h1>
+      <h1 className="font-display text-4xl font-bold">Trade safely</h1>
       <p className="font-semibold">{TRUST_MESSAGE}</p>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold">Spot fake login links (cookie loggers)</h2>
+        <h2 className="font-display text-2xl font-semibold">Spot fake login links (cookie loggers)</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>
             The only real Roblox site is <strong>roblox.com</strong>. Look-alikes such as
@@ -30,7 +30,7 @@ export default function SafetyPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold">Use a middleman for big trades</h2>
+        <h2 className="font-display text-2xl font-semibold">Use a middleman for big trades</h2>
         <p>
           In the official NFLU Discord, moderators act as middlemen. Ask for one there instead of going
           first with a stranger.
@@ -38,7 +38,7 @@ export default function SafetyPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold">Got scammed?</h2>
+        <h2 className="font-display text-2xl font-semibold">Got scammed?</h2>
         <p>
           Report it through a <strong>#support ticket</strong> in the official NFLU Discord server. Include
           screenshots and the trader&rsquo;s username.
@@ -46,7 +46,7 @@ export default function SafetyPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold">No real-money trading</h2>
+        <h2 className="font-display text-2xl font-semibold">No real-money trading</h2>
         <p>
           Trading items for real money is banned in the community and is not supported here. Values on
           this site are trade values only, never prices.

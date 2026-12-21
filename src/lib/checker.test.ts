@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { EXAMPLES, initialChecker, optionParts, pickItem, rowStatus, runCheck } from "./checker";
+import { EXAMPLES, initialChecker, itemsToCount, optionParts, pickItem, rowStatus, runCheck } from "./checker";
 import { parseItemCsv } from "./item-import";
 import { buildIndex } from "./parser";
 import { USER_FACING_TRADES } from "./samples";
@@ -81,5 +81,18 @@ describe("optionParts (bug 3: price must stay readable at 375px)", () => {
       price: "C$ 6.49M approx.",
     });
     expect(optionParts({ name: "Griddy", value: null, approx: false }).price).toBe("no price data");
+  });
+});
+
+describe("itemsToCount (Most checked today)", () => {
+  it("counts each item once per visit", () => {
+    const counted = new Set<string>();
+    expect(itemsToCount("moon for hang", ["moon", "hang", "moon"], counted)).toEqual(["moon", "hang"]);
+    expect(itemsToCount("moon for griddy", ["moon", "griddy"], counted)).toEqual(["griddy"]);
+    expect(itemsToCount("moon for griddy", ["moon", "griddy"], counted)).toBeUndefined();
+  });
+
+  it("never counts the example trades", () => {
+    for (const ex of EXAMPLES) expect(itemsToCount(` ${ex} `, ["moon"], new Set())).toBeUndefined();
   });
 });

@@ -52,16 +52,16 @@ export default async function TradePage({ params }: { params: Params }) {
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-sm opacity-70">Shared {game.shortName} trade check</p>
-        <h1 className="text-xl font-bold">{tradeTitle(verdict.verdict, giveItems, getItems)}</h1>
-        <p className="mt-1 text-sm opacity-80">
+        <p className="text-sm text-muted">Shared {game.shortName} trade check</p>
+        <h1 className="font-display text-2xl font-bold">{tradeTitle(verdict.verdict, giveItems, getItems)}</h1>
+        <p className="mt-1 text-sm text-muted">
           Using current values{asOf ? ` (prices seen in-game ${new Date(asOf).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })})` : ""}. Edit it below to try your own.
         </p>
       </div>
       <Calculator gameSlug={game.slug} items={items} initial={decoded.trade} />
       <p className="text-center">
-        <Link href={`/${game.slug}/check`} className="inline-block min-h-11 py-2 font-semibold underline">
-          Check your own trade post →
+        <Link href="/" className="inline-block min-h-11 py-2 font-semibold underline">
+          Check your own trade
         </Link>
       </p>
     </div>

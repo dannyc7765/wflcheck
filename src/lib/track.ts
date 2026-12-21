@@ -1,14 +1,16 @@
-import type { UsageEvent } from "./usage";
+import { MAX_COUNTED_ITEMS, type UsageEvent } from "./usage";
 
 /**
  * Fire-and-forget usage counter (DECISIONS.md #10). sendBeacon never blocks the UI and
  * survives the page closing; it posts text/plain, which the route parses itself.
- * Nothing about the visitor is sent: only the event name.
+ * Nothing about the visitor is sent: only the event name and, for a paste check, which
+ * items were matched (for "Most checked today", DECISIONS.md #41). Never the pasted text.
  */
-export function track(gameSlug: string, event: UsageEvent): void {
+export function track(gameSlug: string, event: UsageEvent, itemSlugs?: string[]): void {
   if (typeof navigator === "undefined") return;
   const url = `/api/${gameSlug}/usage`;
-  const body = JSON.stringify({ event });
+  const items = itemSlugs && [...new Set(itemSlugs)].slice(0, MAX_COUNTED_ITEMS);
+  const body = JSON.stringify({ event, items });
   try {
     if (navigator.sendBeacon?.(url, body)) return;
     void fetch(url, { method: "POST", body, keepalive: true }).catch(() => {});

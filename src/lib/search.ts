@@ -9,17 +9,16 @@ export type ListItem = {
   value: number | null; // RAP in coins; null = no recorded sales yet
   approx: boolean; // low-confidence price, shown with an "approx." marker
   rarity: string | null;
-  communityRange: string | null; // community asking price, limited data
-  demand: number | null;
-  existCount: number | null;
   aliases: string[]; // already normalized
 };
 
 export type ItemFilter = {
   query?: string;
   category?: string; // "" or undefined = all
+  rarity?: string; // "" or undefined = all
   minValue?: number;
   maxValue?: number;
+  sort?: "rap" | "name"; // default "rap": best matches first, then highest price
 };
 
 /**
@@ -71,7 +70,7 @@ export function compareByValue(a: Pick<ListItem, "value" | "name">, b: Pick<List
 }
 
 /**
- * Filter by query, category and value range; best matches first, then highest value.
+ * Filter by query, category, rarity and value range; best matches first, then highest value.
  * A value range only keeps items that have a price. Typo-only matches are dropped when
  * any item matches exactly or by word prefix (DECISIONS.md #26).
  */
@@ -81,6 +80,7 @@ export function filterItems(items: ListItem[], filter: ItemFilter): ListItem[] {
 
   for (const item of items) {
     if (filter.category && item.category !== filter.category) continue;
+    if (filter.rarity && item.rarity !== filter.rarity) continue;
     if (filter.minValue !== undefined && (item.value === null || item.value < filter.minValue)) continue;
     if (filter.maxValue !== undefined && (item.value === null || item.value > filter.maxValue)) continue;
     const score = matchScore(item, query);
@@ -92,6 +92,10 @@ export function filterItems(items: ListItem[], filter: ItemFilter): ListItem[] {
   // Vanguard ("vang"), which are one edit away. "invsible" still finds Invisible Sturdy.
   const strong = scored.some((s) => s.score >= 2);
   const shown = strong ? scored.filter((s) => s.score >= 2) : scored;
-  shown.sort((a, b) => b.score - a.score || compareByValue(a.item, b.item));
+  shown.sort((a, b) =>
+    filter.sort === "name"
+      ? a.item.name.localeCompare(b.item.name)
+      : b.score - a.score || compareByValue(a.item, b.item),
+  );
   return shown.map((s) => s.item);
 }

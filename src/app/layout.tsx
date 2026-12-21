@@ -1,8 +1,16 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
+import { Oswald } from "next/font/google";
 import Link from "next/link";
+import { GameNav } from "@/components/GameNav";
+import { getGames } from "@/db/queries";
 import { DISCLAIMER, SITE_NAME, siteUrl } from "@/lib/site";
+import { THEME } from "@/lib/theme";
 import "./globals.css";
+
+// next/font downloads the font at build time and serves it from this origin, so the CSP
+// stays font-src 'self' and no visitor's browser talks to Google.
+const oswald = Oswald({ subsets: ["latin"], weight: "variable", variable: "--font-oswald" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -11,39 +19,40 @@ export const metadata: Metadata = {
   description:
     "Free item values and W/F/L trade checks for Roblox trading games, starting with NFL Universe Football (NFLU). No login needed.",
   openGraph: { siteName: SITE_NAME, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: THEME.background };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // One game for now, so its tools are the site's main navigation (DECISIONS.md #37).
+  const [game] = await getGames();
+
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className={`h-full antialiased ${oswald.variable}`}>
       <body className="flex min-h-full flex-col">
-        <header className="border-b border-black/10 dark:border-white/15">
-          <nav className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-3">
-            <Link href="/" className="font-bold">
-              {SITE_NAME}
-            </Link>
-            <div className="flex gap-4 text-sm">
-              <Link href="/" className="hover:underline">
-                Games
-              </Link>
-              <Link href="/safety" className="hover:underline">
-                Safety
-              </Link>
-            </div>
-          </nav>
+        <header className="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-4 pt-2">
+          <Link href="/" className="font-display flex min-h-11 items-center text-2xl font-bold tracking-wide uppercase">
+            <span className="text-win">W</span>
+            <span className="text-fair">F</span>
+            <span className="text-ruby">L</span>
+            Check
+          </Link>
+          <Link href="/safety" className="flex min-h-11 items-center text-sm font-semibold text-muted hover:text-foreground">
+            Stay safe
+          </Link>
         </header>
+        {game && <GameNav gameSlug={game.slug} shortName={game.shortName} />}
 
-        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">{children}</main>
+        <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-5">{children}</main>
 
-        <footer className="border-t border-black/10 px-4 py-6 text-center text-xs opacity-80 dark:border-white/15">
+        <footer className="mt-6 border-t border-line px-4 py-6 text-center text-xs text-muted">
           <p>{DISCLAIMER}</p>
-          <p className="mt-2 flex justify-center gap-4">
-            <Link href="/safety" className="underline">
+          <p className="mt-1 flex justify-center gap-4">
+            <Link href="/safety" className="inline-flex min-h-11 items-center underline">
               Safety
             </Link>
-            <Link href="/privacy" className="underline">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center underline">
               Privacy
             </Link>
           </p>
