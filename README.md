@@ -6,7 +6,7 @@
 
 Live: **[wflcheck.com](https://wflcheck.com)** (first game: NFL Universe Football, 720 items)
 
-<img src="docs/images/paste-checker.png" alt="The paste checker on a phone: 'grey evil 4 neighbourly hang' is parsed, and the verdict is Win +33%" width="320">
+<img src="docs/images/paste-checker.png" alt="The homepage on a phone after checking a trade: a huge green W, Win +33%, both totals, and the first item as a ruby-red card" width="320">
 
 ## Architecture
 - **Next.js 16 + TypeScript on Vercel.** Every public read is a `"use cache"` function. Pages are prerendered and served from Vercel's CDN, so a Discord traffic spike mostly never reaches the database ([#4](docs/DECISIONS.md#4-cache-everything-public-at-the-cdn-use-cache--tags)).

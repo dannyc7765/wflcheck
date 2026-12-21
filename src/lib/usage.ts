@@ -1,3 +1,4 @@
+import { MAX_COUNTED_ITEMS } from "./track";
 import { z } from "./zod";
 
 /**
@@ -6,9 +7,6 @@ import { z } from "./zod";
  */
 export const USAGE_EVENTS = ["calculator_use", "paste_check", "share"] as const;
 export type UsageEvent = (typeof USAGE_EVENTS)[number];
-
-/** Different items counted per paste check: more than any real trade post names. */
-export const MAX_COUNTED_ITEMS = 16;
 
 const usageBodySchema = z
   .object({

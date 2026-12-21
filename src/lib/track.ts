@@ -1,4 +1,7 @@
-import { MAX_COUNTED_ITEMS, type UsageEvent } from "./usage";
+import type { UsageEvent } from "./usage"; // type only: usage.ts pulls in Zod, which the browser doesn't need
+
+/** Different items counted per paste check: more than any real trade post names. */
+export const MAX_COUNTED_ITEMS = 16;
 
 /**
  * Fire-and-forget usage counter (DECISIONS.md #10). sendBeacon never blocks the UI and
