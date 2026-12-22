@@ -87,7 +87,7 @@ What you've decided so far: you'll hand-build the seed list, the stack is TypeSc
 - **trade_report_items**: `report_id, side (give | get), item_id, qty`
 - **computed_values**: `item_id, value, trade_value, confidence, n_reports, n_sources, label, computed_at`. This is what the site displays.
 - **rate_limits**: `fingerprint, bucket (e.g. "report:2026-12-18"), count`
-- **usage_counts**: `game_id, event (calculator_use | paste_check | share), day, count`. One row per game, event and UTC day; nothing about the visitor. *(Built before M2.)*
+- **usage_counts**: `game_id, event (calculator_use | paste_check | share | discord_wfl | discord_value), day, count`. One row per game, event and UTC day; nothing about the visitor. *(Built before M2.)*
 
 **Relationships:**
 - A game has many items.
@@ -242,12 +242,15 @@ Run once a day for each item X, using **yesterday's published values** for all o
    - sharing from the checker
    - counts `paste_check`
 4. **Launch checklist, then go public.**
-   - custom domain connected, `NEXT_PUBLIC_SITE_URL` set
-   - the catalog imported (512 items, RAP from in-game screenshots), with the flagged entries reviewed
-   - a short "How values are set" page: RAP is the game's average auction sale, "approx." marks low-confidence prices, and community values come from trade reports in release 2
-   - test a share link in a private Discord server: the card shows both sides and the verdict
-   - Lighthouse mobile ≥ 90; load test (check for `x-vercel-cache: HIT`)
-   - **then contact the mods and launch.**
+   - ✅ custom domain connected, `NEXT_PUBLIC_SITE_URL` set
+   - ✅ the catalog imported (720 items, RAP from in-game screenshots)
+   - ☐ the 91 flagged entries reviewed against the game (list: `data/nflu-catalog-report.md`)
+   - ✅ a short "How values are set" page (`/how-values-work`): RAP is the game's average auction sale, "approx." marks low-confidence prices, and community values come from trade reports in release 2
+   - ✅ also added: `/admin/stats`, a "trades checked" line on the homepage, and a Discord bot endpoint
+   - ☐ the Discord bot connected (steps: `docs/BOT.md`)
+   - ☐ test a share link in a private Discord server: the card shows both sides and the verdict
+   - ☐ Lighthouse mobile ≥ 90; load test (check for `x-vercel-cache: HIT`)
+   - ☐ **then contact the mods and launch.**
 
 ### Release 2: trade data (right after launch)
 5. **M4 — Trade reports.** Report API, Turnstile, fingerprint, rate limits, dedupe, the admin review queue, and a "Report this trade" button in the calculator and the checker. Reports are stored but don't change values yet. The privacy page is updated **before** this goes live.

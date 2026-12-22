@@ -11,8 +11,9 @@ Live: **[wflcheck.com](https://wflcheck.com)** (first game: NFL Universe Footbal
 ## Architecture
 - **Next.js 16 + TypeScript on Vercel.** Every public read is a `"use cache"` function. Pages are prerendered and served from Vercel's CDN, so a Discord traffic spike mostly never reaches the database ([#4](docs/DECISIONS.md#4-cache-everything-public-at-the-cdn-use-cache--tags)).
 - **Neon Postgres + Drizzle.** Prices are append-only history, and migrations only ever add columns ([#19](docs/DECISIONS.md)).
-- **The parser runs in the browser.** It's a pure function: the pasted text never leaves the device. It does exact names first, then prefix and typo matching, and asks the user when several items fit ([#21](docs/DECISIONS.md)).
-- **No accounts.** One admin token for imports ([#7](docs/DECISIONS.md)). Security headers include a static CSP, kept static so the CDN caching still works ([#34](docs/DECISIONS.md)).
+- **The parser runs in the browser.** It's a pure function: text pasted on the site never leaves the device. It does exact names first, then prefix and typo matching, and asks the user when several items fit ([#21](docs/DECISIONS.md)).
+- **Discord bot without a bot server.** Discord posts `/wfl` and `/value` to a signed HTTP endpoint in this app, which reuses the same parser and verdict code ([#46](docs/DECISIONS.md), [setup](docs/BOT.md)).
+- **No accounts.** One admin token for imports and stats ([#7](docs/DECISIONS.md)). Security headers include a static CSP, kept static so the CDN caching still works ([#34](docs/DECISIONS.md)).
 
 ## How verdicts work
 - **Value = RAP**, the game's own average auction sale in coins, transcribed from in-game screenshots. It's neutral and anyone can check it in-game. Community asking prices were too thin to trust ([#18](docs/DECISIONS.md)).
@@ -20,7 +21,7 @@ Live: **[wflcheck.com](https://wflcheck.com)** (first game: NFL Universe Footbal
 - **Fair** means the bigger side is worth at most **10%** more. It's measured bigger ÷ smaller, so both traders get the same answer ([#20](docs/DECISIONS.md)). Lopsided trades read "4.6x", not "+360%" ([#33](docs/DECISIONS.md)).
 
 ## Testing
-- **250 unit tests** (Vitest) cover the parser, verdicts, catalog build and import diff. Many run against the real 720-item catalog, so a data change that breaks a real Discord post fails CI.
+- **293 unit tests** (Vitest) cover the parser, verdicts, catalog build, import diff and Discord bot. Many run against the real 720-item catalog, so a data change that breaks a real Discord post fails CI.
 - **End-to-end** (Playwright, WebKit at 375px) against a local production build and a throwaway Postgres. Any CSP violation or failed script fails the test.
 - **GitHub Actions** runs lint → typecheck → unit → e2e on every push.
 

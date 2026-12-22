@@ -15,6 +15,9 @@ declare global {
  * that blocks a script or style breaks CI instead of the live site (DECISIONS.md #34).
  */
 export async function open(page: Page, path: string) {
+  // A test that opens a second page: leave the first one before listening, or its scripts,
+  // cancelled by the navigation, would be reported as failures of the new page.
+  if (page.url() !== "about:blank") await page.goto("about:blank");
   await page.addInitScript(() => {
     window.__cspViolations = [];
     document.addEventListener("securitypolicyviolation", (e) => {
@@ -32,6 +35,13 @@ export async function open(page: Page, path: string) {
     }
   });
   const response = await page.goto(path, { waitUntil: "networkidle" });
+  // On a busy machine the network can be idle before React has run. React marks each element
+  // it has hydrated with a __reactFiber$... property.
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll("main button, main input, main textarea")].every((el) =>
+      Object.keys(el).some((k) => k.startsWith("__reactFiber")),
+    ),
+  );
   const violations = await page.evaluate(() => window.__cspViolations ?? []);
   if (violations.length > 0) throw new Error(`CSP violations on ${path}:\n${violations.join("\n")}`);
   if (failed.length > 0) throw new Error(`Scripts failed to load on ${path}:\n${failed.join("\n")}`);
