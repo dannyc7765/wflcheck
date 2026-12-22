@@ -50,11 +50,20 @@ export default function PrivacyPage() {
         <p>
           When you check a trade, we also add 1 to an hourly tally for each item found in it, like
           &ldquo;Moon: 12 checks&rdquo;. That makes the &ldquo;Most checked today&rdquo; list. The text
-          you paste stays on your device and is never sent to us.
+          you paste here on the site stays on your device and is never sent to us.
         </p>
         <p>
           Nothing about you is attached to any tally: no IP address, no device details, no text, and
           not which items were in the same trade.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="font-display text-2xl font-semibold">The Discord bot</h2>
+        <p>
+          If you use our bot&rsquo;s /wfl or /value command, Discord sends us what you typed, together with
+          your Discord user ID, username and the server and channel you&rsquo;re in. We use only the text, to
+          write the reply, and store none of it. We add 1 to a daily tally of how often each command is used.
         </p>
       </section>
       <p className="text-sm text-muted">

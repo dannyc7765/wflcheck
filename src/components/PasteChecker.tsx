@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { EXAMPLES, initialChecker, itemsToCount, optionParts, pickItem, rowStatus, runCheck, updateRow, type Row } from "@/lib/checker";
+import { EXAMPLES, initialChecker, itemsToCount, optionParts, pickItem, rowStatus, runCheck, tradeFromPhrases, updateRow, type Row } from "@/lib/checker";
 import { buildIndex } from "@/lib/parser";
 import { PASTE_PLACEHOLDER } from "@/lib/samples";
 import type { ListItem } from "@/lib/search";
-import { mergeLines, sideItems, tradePath, type Trade } from "@/lib/share";
+import { sideItems, tradePath } from "@/lib/share";
 import { LOGIN_PROMISE } from "@/lib/site";
 import { track } from "@/lib/track";
 import { computeVerdict } from "@/lib/verdict";
@@ -48,10 +48,7 @@ export function PasteChecker({ gameSlug, shortName, items }: { gameSlug: string;
     if (slugs.length > 0) track(gameSlug, "paste_check", itemsToCount(input, slugs, counted.current));
   }
 
-  const trade: Trade = {
-    give: mergeLines((rows ?? []).filter((r) => r.side === "give" && r.slug).map((r) => ({ slug: r.slug!, qty: r.qty }))),
-    get: mergeLines((rows ?? []).filter((r) => r.side === "get" && r.slug).map((r) => ({ slug: r.slug!, qty: r.qty }))),
-  };
+  const trade = tradeFromPhrases(rows ?? []);
   const give = sideItems(trade.give, bySlug);
   const get = sideItems(trade.get, bySlug);
   const verdict = computeVerdict(give, get);

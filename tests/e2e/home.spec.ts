@@ -17,6 +17,7 @@ test("the homepage is the paste checker", async ({ page }) => {
   await expect(page.getByRole("list", { name: "Top 10 by RAP" }).getByRole("listitem")).toHaveCount(10);
   // A fresh database has no checks, so there is nothing honest to show.
   await expect(page.getByRole("heading", { name: "Most checked today" })).toHaveCount(0);
+  await expect(page.getByText(/trades checked/)).toHaveCount(0);
 
   // An empty check does nothing but point at the box.
   await page.getByRole("button", { name: "Check trade" }).tap();

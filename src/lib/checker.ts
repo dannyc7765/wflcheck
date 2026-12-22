@@ -1,5 +1,6 @@
 import { formatCoins } from "./coins";
 import { EXAMPLES } from "./samples";
+import { mergeLines, type Trade } from "./share";
 import { parseTrade, type ParserIndex, type Phrase } from "./parser";
 
 /**
@@ -61,6 +62,13 @@ export function rowStatus(r: Row): { tone: "ok" | "pick" | "none"; label: string
   }
   if (r.kind === "ambiguous" && !r.dismissed) return { tone: "pick", label: `${r.candidates.length} items fit: pick one` };
   return { tone: "none", label: "Not matched: not counted" };
+}
+
+/** The matched items as a trade. Phrases without an item are left out. */
+export function tradeFromPhrases(phrases: Pick<Phrase, "side" | "slug" | "qty">[]): Trade {
+  const lines = (side: Phrase["side"]) =>
+    mergeLines(phrases.flatMap((p) => (p.side === side && p.slug ? [{ slug: p.slug, qty: p.qty }] : [])));
+  return { give: lines("give"), get: lines("get") };
 }
 
 /** Name and price as separate strings, so the UI can put the price on its own line. */

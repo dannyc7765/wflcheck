@@ -105,13 +105,13 @@ export function tradeTitle(
 
 /**
  * The "Copy text" summary for Discord. Short, plain text, no markdown tricks, ends with
- * the link (Discord unfurls it into the preview card).
+ * the link (Discord unfurls it into the preview card). The bot adds its own link.
  */
 export function discordText(
   v: Verdict,
   give: { name: string; qty: number }[],
   get: { name: string; qty: number }[],
-  url: string,
+  url?: string,
 ): string {
   const total = (n: number, side: { name: string }[]) =>
     side.length > 0 && n === 0 ? "no price data" : formatCoins(n);
@@ -125,7 +125,7 @@ export function discordText(
     `Get: ${sideLabel(get)} (${total(v.getTotal, get)})`,
   ];
   if (v.unpriced.length > 0) lines.push(`Not counted (no price yet): ${v.unpriced.join(", ")}`);
-  lines.push(url);
+  if (url) lines.push(url);
   return lines.join("\n");
 }
 
