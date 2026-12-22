@@ -249,7 +249,7 @@ Run once a day for each item X, using **yesterday's published values** for all o
    - ✅ also added: `/admin/stats`, a "trades checked" line on the homepage, and a Discord bot endpoint
    - ☐ the Discord bot connected (steps: `docs/BOT.md`)
    - ☐ test a share link in a private Discord server: the card shows both sides and the verdict
-   - ☐ Lighthouse mobile ≥ 90; load test (check for `x-vercel-cache: HIT`)
+   - ✅ Lighthouse mobile ≥ 90; load test (check for `x-vercel-cache: HIT`): scores in the README
    - ☐ **then contact the mods and launch.**
 
 ### Release 2: trade data (right after launch)

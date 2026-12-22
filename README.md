@@ -25,6 +25,16 @@ Live: **[wflcheck.com](https://wflcheck.com)** (first game: NFL Universe Footbal
 - **End-to-end** (Playwright, WebKit at 375px) against a local production build and a throwaway Postgres. Any CSP violation or failed script fails the test.
 - **GitHub Actions** runs lint → typecheck → unit → e2e on every push.
 
+## Performance
+Lighthouse 13.9.1, mobile, one run per page against the live site on Dec 22, 2026:
+
+| Page | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| [Homepage](https://wflcheck.com) | 98 | 100 | 100 | 100 |
+| [Item page](https://wflcheck.com/nflu/items/moon) | 99 | 100 | 100 | 100 |
+
+Load test the same day (autocannon, 20 connections, 5,000 requests each to the value list and an item page): all 10,000 answered 200 with `x-vercel-cache: HIT`.
+
 ## Key decisions
 Every choice is logged with its alternatives and tradeoffs in [docs/DECISIONS.md](docs/DECISIONS.md). Good starting points:
 - RAP over community values (#18)
