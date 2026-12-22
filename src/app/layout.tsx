@@ -49,6 +49,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="mt-6 border-t border-line px-4 py-6 text-center text-xs text-muted">
           <p>{DISCLAIMER}</p>
           <p className="mt-1 flex justify-center gap-4">
+            <Link href="/how-values-work" className="inline-flex min-h-11 items-center underline">
+              How values are set
+            </Link>
             <Link href="/safety" className="inline-flex min-h-11 items-center underline">
               Safety
             </Link>

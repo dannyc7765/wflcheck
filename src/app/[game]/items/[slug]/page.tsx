@@ -101,7 +101,10 @@ export default async function ItemPage({ params }: PageProps<"/[game]/items/[slu
 
       <p className="text-sm text-muted">
         Prices come from the game&rsquo;s own average auction sale, read from screenshots. Once trade
-        reporting launches, community values will be built from real completed trades.
+        reporting launches, community values will be built from real completed trades.{" "}
+        <Link href="/how-values-work" className="inline-block py-2 font-semibold text-foreground underline">
+          How values are set
+        </Link>
       </p>
     </article>
   );
