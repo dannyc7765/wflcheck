@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getGames } from "@/db/queries";
 import { ImportForm } from "./ImportForm";
 
@@ -17,6 +18,9 @@ export default async function AdminPage() {
         with <code>|</code>. The whole file is checked first; if any line is wrong, nothing is imported.
       </p>
       <ImportForm gameSlugs={games.map((g) => g.slug)} />
+      <Link href="/admin/stats" className="inline-flex min-h-11 items-center font-semibold underline">
+        Usage stats
+      </Link>
     </div>
   );
 }

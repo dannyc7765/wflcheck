@@ -1,5 +1,5 @@
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
-import type { UsageEvent } from "@/lib/usage";
+import type { UsageEvent } from "@/lib/usage-events";
 import { getDb } from "./index";
 import { games, items, itemUsageCounts, usageCounts } from "./schema";
 

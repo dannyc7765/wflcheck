@@ -1,4 +1,4 @@
-import type { UsageEvent } from "./usage"; // type only: usage.ts pulls in Zod, which the browser doesn't need
+import type { SiteEvent } from "./usage-events";
 
 /** Different items counted per paste check: more than any real trade post names. */
 export const MAX_COUNTED_ITEMS = 16;
@@ -9,7 +9,7 @@ export const MAX_COUNTED_ITEMS = 16;
  * Nothing about the visitor is sent: only the event name and, for a paste check, which
  * items were matched (for "Most checked today", DECISIONS.md #41). Never the pasted text.
  */
-export function track(gameSlug: string, event: UsageEvent, itemSlugs?: string[]): void {
+export function track(gameSlug: string, event: SiteEvent, itemSlugs?: string[]): void {
   if (typeof navigator === "undefined") return;
   const url = `/api/${gameSlug}/usage`;
   const items = itemSlugs && [...new Set(itemSlugs)].slice(0, MAX_COUNTED_ITEMS);
@@ -23,7 +23,7 @@ export function track(gameSlug: string, event: UsageEvent, itemSlugs?: string[])
 }
 
 /** Count an event at most once per browser tab session (e.g. "used the calculator"). */
-export function trackOncePerSession(gameSlug: string, event: UsageEvent): void {
+export function trackOncePerSession(gameSlug: string, event: SiteEvent): void {
   const key = `wfl:${gameSlug}:${event}`;
   try {
     if (sessionStorage.getItem(key)) return;

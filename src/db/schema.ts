@@ -97,7 +97,7 @@ export const usageCounts = pgTable(
   "usage_counts",
   {
     gameId: integer("game_id").notNull().references(() => games.id),
-    event: text("event").notNull(), // one of USAGE_EVENTS in src/lib/usage.ts
+    event: text("event").notNull(), // one of USAGE_EVENTS in src/lib/usage-events.ts
     day: date("day", { mode: "string" }).notNull(), // "2026-12-19", UTC
     count: integer("count").notNull().default(0),
   },

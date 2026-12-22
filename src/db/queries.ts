@@ -1,10 +1,11 @@
-import { asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import type { GameConfig } from "@/lib/game-config";
 import { compareByValue, type ListItem } from "@/lib/search";
+import { TRADE_EVENTS } from "@/lib/stats";
 import { pickMostChecked } from "@/lib/usage";
 import { getDb } from "./index";
-import { games, itemAliases, items, itemUsageCounts, seedValues } from "./schema";
+import { games, itemAliases, items, itemUsageCounts, seedValues, usageCounts } from "./schema";
 
 /**
  * All public reads go through these cached functions ("use cache").
@@ -158,6 +159,19 @@ export async function getMostChecked(gameSlug: string): Promise<ListItem[]> {
     .orderBy(desc(total))
     .limit(50);
   return pickMostChecked(counts, await getListItems(gameSlug));
+}
+
+/** All-time trades checked, for the homepage line. Same 15-minute refresh as "Most checked today". */
+export async function getTradesChecked(gameSlug: string): Promise<number> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 900, expire: 86_400 });
+  cacheTag(gameTag(gameSlug));
+  const [row] = await getDb()
+    .select({ total: sql<number>`coalesce(sum(${usageCounts.count}), 0)::int` })
+    .from(usageCounts)
+    .innerJoin(games, eq(games.id, usageCounts.gameId))
+    .where(and(eq(games.slug, gameSlug), inArray(usageCounts.event, [...TRADE_EVENTS])));
+  return row.total;
 }
 
 /** Newest "seen in-game" date across a game's prices, for "values as of ...". */

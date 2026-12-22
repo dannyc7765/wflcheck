@@ -1,16 +1,10 @@
 import { MAX_COUNTED_ITEMS } from "./track";
+import { SITE_EVENTS } from "./usage-events";
 import { z } from "./zod";
-
-/**
- * The only actions we count. An allowlist means a request can't create arbitrary
- * event names (or smuggle text) into the database.
- */
-export const USAGE_EVENTS = ["calculator_use", "paste_check", "share"] as const;
-export type UsageEvent = (typeof USAGE_EVENTS)[number];
 
 const usageBodySchema = z
   .object({
-    event: z.enum(USAGE_EVENTS),
+    event: z.enum(SITE_EVENTS),
     // Item slugs only, so pasted text (which has spaces, capitals, usernames...) can't get in.
     // The database query then drops any slug that isn't a real item (src/db/usage.ts).
     items: z.array(z.string().regex(/^[a-z0-9-]{1,80}$/)).max(MAX_COUNTED_ITEMS).optional(),

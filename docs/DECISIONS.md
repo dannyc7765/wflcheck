@@ -939,3 +939,9 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Alternatives:** always show the panel, with "?" and "C$ 0".
 - **Why:** the button on item pages (#43) lands people on a half-filled calculator. A huge "?" there looks like an error, and "C$ 0" says something untrue: nothing has been added yet, which isn't the same as worthless (#17).
 - **Tradeoffs:** the page grows when the second item is added.
+
+## 45. `/admin/stats` and "N trades checked"
+*Launch checklist*
+
+- **Decision:** the stats page asks for the admin token on each load and reads live. "Trades checked" is `calculator_use + paste_check + discord_wfl`, days are UTC, and "7 days" includes today. The homepage line is cached for 15 minutes and hidden until the total passes 500.
+- **Why / tradeoff:** no login session to build or steal, at the cost of retyping the token. Calculator uses count once per browser session, so the total errs low, but taps on the example trades are in it because older counts can't be separated.

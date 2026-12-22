@@ -75,7 +75,7 @@ You can import a CSV in two ways:
 3. Re-import the CSV through `/admin`. The import refreshes both the items and the game config on the live site, so new category filters appear immediately.
 
 ## Usage counters
-The calculator, paste checker and share button each send `POST /api/<game>/usage` with `{"event": "calculator_use" | "paste_check" | "share"}`. Each request adds 1 to a per-day counter in the `usage_counts` table. Nothing about the visitor is stored. To read the counters, open Neon's SQL editor and run:
+The calculator, paste checker and share button each send `POST /api/<game>/usage` with `{"event": "calculator_use" | "paste_check" | "share"}`. Each request adds 1 to a per-day counter in the `usage_counts` table. Nothing about the visitor is stored. To read the counters, open `/admin/stats` and enter the admin token, or run this in Neon's SQL editor:
 ```sql
 select day, event, count from usage_counts order by day desc, event;
 ```

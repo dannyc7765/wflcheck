@@ -1,27 +1,15 @@
 "use server";
 
-import { createHash, timingSafeEqual } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { getDb } from "@/db";
 import { importItems } from "@/db/import-items";
 import { gameTag } from "@/db/queries";
 import { games } from "@/db/schema";
+import { isValidToken } from "@/lib/admin-token";
 import { parseItemCsv } from "@/lib/item-import";
 
 export type ImportState = { ok: boolean; messages: string[] } | null;
-
-/**
- * Constant-time token check. Hashing both sides first makes them equal length,
- * which timingSafeEqual requires, without leaking the real token's length.
- */
-function isValidToken(given: string): boolean {
-  const expected = process.env.ADMIN_TOKEN;
-  if (!expected || expected.length < 16) return false; // refuse to run with a weak/missing token
-  const a = createHash("sha256").update(given).digest();
-  const b = createHash("sha256").update(expected).digest();
-  return timingSafeEqual(a, b);
-}
 
 export async function importCsvAction(_prev: ImportState, formData: FormData): Promise<ImportState> {
   // No accounts: the token is sent with each import. A 64-hex-char random token

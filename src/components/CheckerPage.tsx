@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { getListItems, getMostChecked } from "@/db/queries";
+import { getListItems, getMostChecked, getTradesChecked } from "@/db/queries";
 import type { GameConfig } from "@/lib/game-config";
 import { compareByValue } from "@/lib/search";
+import { tradesCheckedLabel } from "@/lib/stats";
 import { ItemRow } from "./ItemRow";
 import { PasteChecker } from "./PasteChecker";
 
@@ -9,7 +10,12 @@ const tile = "inline-flex size-[1.35em] items-center justify-center rounded-lg";
 
 /** The homepage. /nflu/check renders the same thing, so links already shared keep working. */
 export async function CheckerPage({ game }: { game: GameConfig }) {
-  const [items, mostChecked] = await Promise.all([getListItems(game.slug), getMostChecked(game.slug)]);
+  const [items, mostChecked, tradesChecked] = await Promise.all([
+    getListItems(game.slug),
+    getMostChecked(game.slug),
+    getTradesChecked(game.slug),
+  ]);
+  const checkedLabel = tradesCheckedLabel(tradesChecked);
   const topByRap = items.filter((i) => i.value !== null).sort(compareByValue).slice(0, 10);
 
   return (
@@ -21,6 +27,7 @@ export async function CheckerPage({ game }: { game: GameConfig }) {
           <span className={`${tile} bg-lose`}>L</span>?{" "}
           <span className="block text-2xl font-semibold">Find out in 1 second.</span>
         </h1>
+        {checkedLabel && <p className="font-semibold text-muted">{checkedLabel}</p>}
         <PasteChecker gameSlug={game.slug} shortName={game.shortName} items={items} />
       </div>
       {mostChecked.length > 0 && <ItemRow title="Most checked today" gameSlug={game.slug} items={mostChecked} />}
