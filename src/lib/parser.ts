@@ -1,3 +1,4 @@
+import { fuzzyWordMatch } from "./fuzzy";
 import { normalize } from "./normalize";
 import { compareByValue, matchScore, type ListItem } from "./search";
 import { ONE_SIDE_SAMPLE, SAMPLE_TRADE } from "./samples";
@@ -62,6 +63,9 @@ const NOISE = new Set([
   ...MONEY,
 ]);
 
+/** Shown when "20x moon" can't be counted. The bot refuses such trades: it has no stepper to fix them. */
+export const TOO_MANY_NOTICE = `Quantities over ${MAX_QTY} aren't supported, so they're counted as 1. Set the number below.`;
+
 const MAX_WINDOW = 6; // longest name, in words, the matcher tries
 const MAX_CANDIDATES = 8;
 
@@ -114,10 +118,13 @@ function qtyOf(token: string): { n: number; style: "x" | "bare" } | null {
 /** Prebuilt lookups, so parsing a post is a few thousand cheap comparisons. */
 export function buildIndex(items: ParserItem[]) {
   const exact = new Map<string, string[]>(); // normalized name/alias -> slugs
+  const wordItems = new Map<string, Set<ParserItem>>(); // every word in a name or alias -> its items
   for (const item of items) {
-    for (const term of [normalize(item.name), ...item.aliases]) {
+    // The tokenizer reads "&" as "and", so "Blue & Red Viper" is also indexed as "blue and red viper".
+    for (const term of [normalize(item.name), normalize(item.name.replace(/&/g, " and ")), ...item.aliases]) {
       const slugs = exact.get(term) ?? [];
       if (!slugs.includes(item.slug)) exact.set(term, [...slugs, item.slug]);
+      for (const w of term.split(" ")) wordItems.set(w, (wordItems.get(w) ?? new Set()).add(item));
     }
   }
   const categoryWords = new Set<string>(["hair", "accessory", "emote", "trail", "wing", "cape", "cleat", "visor", "goggle", "hat"]);
@@ -125,9 +132,32 @@ export function buildIndex(items: ParserItem[]) {
     categoryWords.add(item.category);
     categoryWords.add(item.category.replace(/s$/, ""));
   }
-  return { items, exact, categoryWords };
+  return { exact, categoryWords, wordItems };
 }
 export type ParserIndex = ReturnType<typeof buildIndex>;
+
+/** The index plus the word lookups already done for this post. */
+type Lookup = ParserIndex & { hits: Map<string, Set<ParserItem>> };
+
+/**
+ * Items that could match all these words: the only ones worth scoring. Each word is compared
+ * with the catalog's distinct words once per post, instead of with every item in every window.
+ * Without this, a wordy 500-character post took seconds, and Discord allows the bot three.
+ */
+function itemsWithWords(index: Lookup, words: string[]): ParserItem[] {
+  const sets = words.map((word) => {
+    let hit = index.hits.get(word);
+    if (!hit) {
+      hit = new Set();
+      for (const [w, items] of index.wordItems) {
+        if (w.startsWith(word) || fuzzyWordMatch(word, w)) for (const i of items) hit.add(i);
+      }
+      index.hits.set(word, hit);
+    }
+    return hit;
+  });
+  return [...sets[0]].filter((i) => sets.every((s) => s.has(i)));
+}
 
 /**
  * Items for a window of words that isn't an exact name.
@@ -135,12 +165,12 @@ export type ParserIndex = ReturnType<typeof buildIndex>;
  * if several items fit at that level, it's ambiguous and the user picks.
  */
 function fuzzyCandidates(
-  index: ParserIndex,
+  index: Lookup,
   words: string[],
 ): { kind: MatchKind; candidates: string[]; level: "prefix" | "typo" } | null {
   const query = words.join(" ");
   const scored: { item: ParserItem; score: number }[] = [];
-  for (const item of index.items) {
+  for (const item of itemsWithWords(index, words)) {
     const score = matchScore(item as ListItem, query);
     if (score > 0) scored.push({ item, score });
   }
@@ -179,7 +209,7 @@ function isFourAsFor(tokens: string[], i: number): boolean {
   return tokens[i - 1] !== "+" && tokens[i + 1] !== "+" && !qtyOf(tokens[i + 1]);
 }
 
-function scan(tokens: string[], index: ParserIndex): Element[] {
+function scan(tokens: string[], index: Lookup): Element[] {
   const out: Element[] = [];
   let i = 0;
   while (i < tokens.length) {
@@ -257,7 +287,7 @@ function scan(tokens: string[], index: ParserIndex): Element[] {
  * longest first. Typo-level matches never beat an exact name.
  */
 function longerPrefixMatch(
-  index: ParserIndex,
+  index: Lookup,
   tokens: string[],
   i: number,
   exactEnd: number,
@@ -276,11 +306,11 @@ function longerPrefixMatch(
 }
 
 /** Ranked suggestions for an unmatched phrase: the best fuzzy hits for any of its words. */
-function suggest(index: ParserIndex, text: string): string[] {
+function suggest(index: Lookup, text: string): string[] {
   const seen = new Set<string>();
   for (const w of [text, ...text.split(" ")]) {
     if (w.length < 3) continue;
-    const scored = index.items
+    const scored = itemsWithWords(index, w.split(" "))
       .map((item) => ({ item, score: matchScore(item as ListItem, w) }))
       .filter((s) => s.score > 0)
       .sort((a, b) => b.score - a.score || compareByValue(a.item, b.item));
@@ -292,7 +322,8 @@ function suggest(index: ParserIndex, text: string): string[] {
 
 export function parseTrade(text: string, index: ParserIndex): ParsedTrade {
   const tokens = tokenize(text);
-  const elements = scan(tokens, index);
+  const lookup: Lookup = { ...index, hits: new Map() };
+  const elements = scan(tokens, lookup);
   const notices: string[] = [];
   if (tokens.some((t) => MONEY.has(t)) || text.includes("$")) {
     notices.push("Real-money and Robux trades aren't supported. Only the items are compared.");
@@ -312,7 +343,7 @@ export function parseTrade(text: string, index: ParserIndex): ParsedTrade {
   const flushWords = () => {
     if (words.length === 0) return;
     const t = words.join(" ");
-    phrases.push({ text: t, side, qty: 1, kind: "none", slug: null, candidates: suggest(index, t) });
+    phrases.push({ text: t, side, qty: 1, kind: "none", slug: null, candidates: suggest(lookup, t) });
     words = [];
   };
   const endChunk = () => {
@@ -334,6 +365,7 @@ export function parseTrade(text: string, index: ParserIndex): ParsedTrade {
         break;
       }
       case "qty":
+        if (el.style === "x" && el.n > MAX_QTY && !notices.includes(TOO_MANY_NOTICE)) notices.push(TOO_MANY_NOTICE);
         if (el.n < 1 || el.n > MAX_QTY) break; // "12" after an item is a value quote
         if (el.style === "x" && lastItem && !lastItemHadQty && words.length === 0) {
           lastItem.qty = el.n;

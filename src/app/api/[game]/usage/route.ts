@@ -14,8 +14,9 @@ const limiter = new FixedWindowLimiter(USAGE_LIMIT_PER_MINUTE, 60_000);
  * POST /api/nflu/usage with body {"event":"calculator_use"} adds 1 to today's counter.
  * A paste check can also name the matched items, for "Most checked today".
  * Nothing about the visitor is stored. The IP is only used, in memory, for the rate limit.
- * Anyone could still inflate these numbers slowly. The worst that does is push a real item
- * up the "Most checked today" row: they're never used in values or verdicts (DECISIONS.md #41).
+ * Anyone could still inflate these numbers slowly. That can push a real item
+ * up "Most checked today" and raise the homepage's "N trades checked" (DECISIONS.md #41, #45).
+ * They're never used in values or verdicts.
  */
 export async function POST(request: Request, ctx: RouteContext<"/api/[game]/usage">) {
   if (!limiter.hit(clientIp(request.headers))) {

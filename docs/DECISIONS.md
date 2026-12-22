@@ -944,15 +944,17 @@ One entry per meaningful technical choice. Each says what was decided, what else
 *Launch checklist*
 
 - **Decision:** the stats page asks for the admin token on each load and reads live. "Trades checked" is `calculator_use + paste_check + discord_wfl`, days are UTC, and "7 days" includes today. The homepage line is cached for 15 minutes and hidden until the total passes 500.
-- **Why / tradeoff:** no login session to build or steal, at the cost of retyping the token. Calculator uses count once per browser session, so the total errs low, but taps on the example trades are in it because older counts can't be separated.
+- **Why / tradeoff:** no login session to build or steal, at the cost of retyping the token. A paste check now counts only with items on both sides, and the same text once per visit. The total is still a tally of uses, not of different trades, and includes taps on the examples.
+- **Accepted risk:** the usage route is open to anyone (#10), so a script could raise the public number by up to 20 a minute per address. Compare it with Vercel Analytics before quoting it.
 
 ## 46. Discord bot as an HTTP endpoint, not a bot process
 *Launch checklist*
 
 - **Decision:** Discord posts each slash command to `/api/discord/interactions`, checked with Node's built-in Ed25519. It reuses the site's parser, verdict and search, and answers in the same response. Rejected: a discord.js gateway bot (needs an always-on server) and a signature library (one `verify` call does it).
 - **Replies:** a verdict is public; questions and errors are visible only to the sender. The public reply counts unrecognised words but never repeats them, so nobody can make the bot say something.
-- **Counting:** `/wfl` and `/value` are their own events in `usage_counts`, written after the reply is sent, and the public usage route refuses them. Only commands that matched an item count, like paste checks.
-- **Tradeoff:** Discord allows 3 seconds. A cold function plus a sleeping Neon could come close; if that shows up in practice, switch to a deferred reply.
+- **Counting:** `/wfl` and `/value` are their own events in `usage_counts`, written after the reply is sent, and the public usage route refuses them. Only commands that got an answer count, not follow-up questions or errors.
+- **3-second limit:** the catalog comes from a `"use cache: remote"` entry shared by all instances, and the parser looks each word up once instead of scoring every item for every phrase (a 500-character post took 6 to 12 seconds before). If the first call after the cache expires still times out, switch to a deferred reply.
+- **More than 10 of one item:** the bot refuses instead of guessing, because it has no stepper to correct the count.
 - **Tests:** the fixtures use the example payload from Discord's docs (no live bot existed to record from), signed with a test key, plus an official RFC 8032 vector.
 
 ## 47. "How values are set" lives at `/how-values-work`

@@ -1,8 +1,9 @@
 import { USAGE_EVENTS, type UsageEvent } from "./usage-events";
 
 /**
- * Events that mean "someone got a trade checked" (DECISIONS.md #45). calculator_use counts
- * once per browser session, so the total is an undercount, never an overcount.
+ * Events that mean "someone got a trade checked" (DECISIONS.md #45). It's a tally
+ * of uses, not of different trades: calculator_use counts once per browser session however
+ * many trades were tried, and two visits checking the same trade count twice.
  */
 export const TRADE_EVENTS = ["calculator_use", "paste_check", "discord_wfl"] as const satisfies UsageEvent[];
 

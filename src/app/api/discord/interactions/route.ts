@@ -1,5 +1,5 @@
 import { after } from "next/server";
-import { getGames, getListItems } from "@/db/queries";
+import { getBotGame } from "@/db/queries";
 import { incrementUsage } from "@/db/usage";
 import { isPublicKey, messageResponse, parseInteraction, valueReply, verifySignature, wflReply } from "@/lib/discord";
 import { siteUrl } from "@/lib/site";
@@ -13,7 +13,7 @@ const REPLIES = new Map([
 /**
  * Discord calls this for every slash command (DECISIONS.md #46, setup in docs/BOT.md).
  * No bot process: Discord posts, we answer in the response. It must arrive within 3 seconds,
- * so items come from the cache and counting happens after the reply is sent.
+ * so items come from the shared cache and counting happens after the reply is sent.
  */
 export async function POST(request: Request) {
   const publicKey = process.env.DISCORD_PUBLIC_KEY?.trim();
@@ -34,9 +34,9 @@ export async function POST(request: Request) {
   if (!makeReply) return new Response("Unknown command", { status: 400 });
 
   // One game for now, like the homepage (DECISIONS.md #37).
-  const [game] = await getGames();
+  const game = await getBotGame();
   if (!game) return new Response("No games yet", { status: 503 });
-  const reply = makeReply(interaction.input, { slug: game.slug, items: await getListItems(game.slug) }, siteUrl());
+  const reply = makeReply(interaction.input, game, siteUrl());
 
   const { event } = reply;
   if (event) {

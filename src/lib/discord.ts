@@ -3,9 +3,9 @@ import { tradeFromPhrases } from "./checker";
 import { formatCoins } from "./coins";
 import { categoryLabel } from "./game-config";
 import { normalize } from "./normalize";
-import { buildIndex, parseTrade } from "./parser";
+import { buildIndex, parseTrade, TOO_MANY_NOTICE } from "./parser";
 import { filterItems, matchScore, type ListItem } from "./search";
-import { discordText, sideItems, tradePath } from "./share";
+import { discordText, MAX_QTY, sideItems, tradePath } from "./share";
 import type { UsageEvent } from "./usage-events";
 import { computeVerdict } from "./verdict";
 import { z } from "./zod";
@@ -95,7 +95,7 @@ export function parseInteraction(body: string): Interaction | null {
 export type Reply = {
   content: string;
   ephemeral: boolean; // only the person who typed the command sees it
-  event: UsageEvent | null; // what to count; null = the command didn't find anything
+  event: UsageEvent | null; // what to count; null = the command got no answer
 };
 
 export function messageResponse(reply: Reply) {
@@ -123,7 +123,6 @@ export function wflReply(text: string, game: { slug: string; items: ListItem[] }
   }
   const { phrases, notices } = parseTrade(text, buildIndex(game.items));
   const bySlug = new Map(game.items.map((i) => [i.slug, i]));
-  const event: UsageEvent | null = phrases.some((p) => p.slug) ? "discord_wfl" : null;
   const unmatched = phrases.filter((p) => p.kind === "none");
   const unclear = phrases.filter((p) => p.kind === "ambiguous");
 
@@ -132,7 +131,14 @@ export function wflReply(text: string, game: { slug: string; items: ListItem[] }
       const options = p.candidates.slice(0, 5).flatMap((s) => bySlug.get(s) ?? []);
       return `\u201C${p.text}\u201D could be:\n${options.map(priceLine).join("\n")}`;
     });
-    return { content: [...questions, "Send /wfl again with the full name."].join("\n"), ephemeral: true, event };
+    return { content: [...questions, "Send /wfl again with the full name."].join("\n"), ephemeral: true, event: null };
+  }
+
+  // The site has a stepper to correct a number. Here a wrong count would just be a wrong public verdict.
+  const copies = (p: (typeof phrases)[number]) =>
+    phrases.reduce((n, q) => (q.side === p.side && q.slug === p.slug ? n + q.qty : n), 0);
+  if (notices.includes(TOO_MANY_NOTICE) || phrases.some((p) => p.slug && copies(p) > MAX_QTY)) {
+    return { content: `I can only count up to ${MAX_QTY} of one item per side.`, ephemeral: true, event: null };
   }
 
   const trade = tradeFromPhrases(phrases);
@@ -141,7 +147,7 @@ export function wflReply(text: string, game: { slug: string; items: ListItem[] }
   if (give.length === 0 || get.length === 0) {
     const lines = [...notices];
     if (unmatched.length > 0) lines.push(`Not recognised: ${unmatched.map((p) => `\u201C${p.text}\u201D`).join(", ")}`);
-    return { content: lines.join("\n"), ephemeral: true, event };
+    return { content: lines.join("\n"), ephemeral: true, event: null };
   }
 
   const verdict = computeVerdict(give, get);
@@ -155,7 +161,7 @@ export function wflReply(text: string, game: { slug: string; items: ListItem[] }
   const path = tradePath(game.slug, trade);
   // Many copies of long names make a link that no longer fits: the site's front page instead.
   const link = path && summary.length + baseUrl.length + path.length < MAX_MESSAGE ? `${baseUrl}${path}` : baseUrl;
-  return { content: `${summary.slice(0, MAX_MESSAGE - link.length - 1)}\n${link}`, ephemeral: false, event };
+  return { content: `${summary.slice(0, MAX_MESSAGE - link.length - 1)}\n${link}`, ephemeral: false, event: "discord_wfl" };
 }
 
 /** /value: one item by name, alias or close spelling, with the site's own search. */
@@ -172,7 +178,7 @@ export function valueReply(query: string, game: { slug: string; items: ListItem[
     return {
       content: `${matches.length} items match. Send /value again with the full name:\n${matches.slice(0, 5).map(priceLine).join("\n")}${more}`,
       ephemeral: true,
-      event: "discord_value",
+      event: null,
     };
   }
   const [item] = matches;

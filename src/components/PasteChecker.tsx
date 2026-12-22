@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { EXAMPLES, initialChecker, itemsToCount, optionParts, pickItem, rowStatus, runCheck, tradeFromPhrases, updateRow, type Row } from "@/lib/checker";
+import { EXAMPLES, initialChecker, isNewTradeCheck, itemsToCount, optionParts, pickItem, rowStatus, runCheck, tradeFromPhrases, updateRow, type Row } from "@/lib/checker";
 import { buildIndex } from "@/lib/parser";
 import { PASTE_PLACEHOLDER } from "@/lib/samples";
 import type { ListItem } from "@/lib/search";
@@ -30,6 +30,7 @@ export function PasteChecker({ gameSlug, shortName, items }: { gameSlug: string;
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const counted = useRef(new Set<string>()); // items already counted during this visit
+  const checked = useRef(new Set<string>()); // and texts
 
   const index = useMemo(() => buildIndex(items), [items]);
   const bySlug = useMemo(() => new Map(items.map((i) => [i.slug, i])), [items]);
@@ -45,7 +46,7 @@ export function PasteChecker({ gameSlug, shortName, items }: { gameSlug: string;
     setState(next);
     setSearching(null);
     const slugs = next.rows!.flatMap((r) => r.slug ?? []);
-    if (slugs.length > 0) track(gameSlug, "paste_check", itemsToCount(input, slugs, counted.current));
+    if (isNewTradeCheck(input, tradeFromPhrases(next.rows!), checked.current)) track(gameSlug, "paste_check", itemsToCount(input, slugs, counted.current));
   }
 
   const trade = tradeFromPhrases(rows ?? []);

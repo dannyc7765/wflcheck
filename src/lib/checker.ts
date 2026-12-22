@@ -80,6 +80,17 @@ export function optionParts(item: { name: string; value: number | null; approx: 
 }
 
 /**
+ * Does this check count as a trade checked (DECISIONS.md #45)? Only with an item on both
+ * sides, and the same text once per visit (`seen` remembers it).
+ */
+export function isNewTradeCheck(text: string, trade: Trade, seen: Set<string>): boolean {
+  const key = text.trim().toLowerCase();
+  if (trade.give.length === 0 || trade.get.length === 0 || seen.has(key)) return false;
+  seen.add(key);
+  return true;
+}
+
+/**
  * Which of a check's items count towards "Most checked today" (DECISIONS.md #41).
  * Not the example trades: they'd always win, because everyone taps them. And each item
  * once per visit (`counted` remembers them), so pressing Check ten times counts once.

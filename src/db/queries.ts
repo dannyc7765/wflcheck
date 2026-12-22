@@ -140,6 +140,21 @@ export async function getListItems(gameSlug: string): Promise<ListItem[]> {
 }
 
 /**
+ * The first game and its items, for the Discord bot. "remote" is a cache shared by all server
+ * instances: plain "use cache" keeps request-time results in one instance's memory, so a quiet
+ * bot would query a sleeping database on most calls and miss Discord's 3 seconds.
+ */
+export async function getBotGame(): Promise<{ slug: string; items: ListItem[] } | null> {
+  "use cache: remote";
+  cacheLife("days");
+  cacheTag("games");
+  const [game] = await getGames();
+  if (!game) return null;
+  cacheTag(gameTag(game.slug));
+  return { slug: game.slug, items: await getListItems(game.slug) };
+}
+
+/**
  * "Most checked today": items by paste checks in the last 24 hours, empty when there
  * isn't enough data (the page then hides the section). Refreshed every 15 minutes: the
  * homepage stays a cached page, and the database sees a few queries an hour, not one per visit.

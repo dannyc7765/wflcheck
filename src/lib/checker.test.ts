@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { EXAMPLES, initialChecker, itemsToCount, optionParts, pickItem, rowStatus, runCheck } from "./checker";
+import { EXAMPLES, initialChecker, isNewTradeCheck, itemsToCount, optionParts, pickItem, rowStatus, runCheck } from "./checker";
 import { parseItemCsv } from "./item-import";
 import { buildIndex } from "./parser";
 import { PASTE_PLACEHOLDER, SAMPLE_TRADE, USER_FACING_TRADES } from "./samples";
@@ -82,6 +82,15 @@ describe("optionParts (bug 3: price must stay readable at 375px)", () => {
     });
     expect(optionParts({ name: "Griddy", value: null, approx: false }).price).toBe("no price data");
   });
+});
+
+it("a trade counts as checked once per visit, and only with an item on both sides", () => {
+  const seen = new Set<string>();
+  const line = [{ slug: "moon", qty: 1 }];
+  expect(isNewTradeCheck("moon", { give: line, get: [] }, seen)).toBe(false);
+  expect(isNewTradeCheck("Moon for hang", { give: line, get: line }, seen)).toBe(true);
+  expect(isNewTradeCheck(" moon for hang ", { give: line, get: line }, seen)).toBe(false);
+  expect(isNewTradeCheck("hang for moon", { give: line, get: line }, seen)).toBe(true);
 });
 
 describe("itemsToCount (Most checked today)", () => {

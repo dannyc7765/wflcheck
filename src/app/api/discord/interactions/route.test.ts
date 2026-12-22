@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { payload, signedHeaders, TEST_PUBLIC_KEY } from "../../../../../tests/discord-signer";
 
-const db = vi.hoisted(() => ({ getGames: vi.fn(), getListItems: vi.fn(), incrementUsage: vi.fn() }));
-vi.mock("@/db/queries", () => ({ getGames: db.getGames, getListItems: db.getListItems }));
+const db = vi.hoisted(() => ({ getBotGame: vi.fn(), incrementUsage: vi.fn() }));
+vi.mock("@/db/queries", () => ({ getBotGame: db.getBotGame }));
 vi.mock("@/db/usage", () => ({ incrementUsage: db.incrementUsage }));
 vi.mock("next/server", () => ({ after: (fn: () => unknown) => fn() }));
 
@@ -14,8 +14,10 @@ const post = (body: string, headers = signedHeaders(body)) => POST(new Request("
 beforeEach(() => {
   vi.stubEnv("DISCORD_PUBLIC_KEY", TEST_PUBLIC_KEY);
   vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://example.com");
-  db.getGames.mockResolvedValue([{ slug: "nflu" }]);
-  db.getListItems.mockResolvedValue([item("grey-evil", "Grey Evil", 100), item("neighborly-hang", "Neighborly Hang", 150)]);
+  db.getBotGame.mockResolvedValue({
+    slug: "nflu",
+    items: [item("grey-evil", "Grey Evil", 100), item("neighborly-hang", "Neighborly Hang", 150)],
+  });
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -25,7 +27,7 @@ afterEach(() => {
 it.each(["", "not-a-key"])("503 when the key is %j, without touching the database", async (key) => {
   vi.stubEnv("DISCORD_PUBLIC_KEY", key);
   expect((await post(payload("ping"))).status).toBe(503);
-  expect(db.getGames).not.toHaveBeenCalled();
+  expect(db.getBotGame).not.toHaveBeenCalled();
 });
 
 it("401 for a bad or missing signature, and nothing is counted", async () => {

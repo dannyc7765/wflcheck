@@ -71,7 +71,7 @@ describe("/wfl", () => {
   });
 
   it("explains a missing side or no items privately", () => {
-    expect(wfl("moon")).toMatchObject({ ephemeral: true, content: expect.stringMatching(/one side/), event: "discord_wfl" });
+    expect(wfl("moon")).toMatchObject({ ephemeral: true, content: expect.stringMatching(/one side/), event: null });
     expect(wfl("qqqqzz")).toMatchObject({ ephemeral: true, content: expect.stringMatching(/No items found/), event: null });
     expect(wfl("")).toMatchObject({ ephemeral: true, content: expect.stringMatching(/No items found/), event: null });
   });
@@ -84,10 +84,26 @@ describe("/wfl", () => {
   });
 
   it("says when a price is missing or approximate", () => {
-    const unpriced = items.find((i) => i.value === null && wfl(`${i.name} + moon for moon`).event && !wfl(`${i.name} + moon for moon`).ephemeral)!;
+    const unpriced = items.find((i) => i.value === null && !wfl(`${i.name} + moon for moon`).ephemeral)!;
     expect(wfl(`${unpriced.name} + moon for moon`).content).toContain(`Not counted (no price yet): ${unpriced.name}`);
     const approx = items.find((i) => i.approx && !wfl(`${i.name} for ${i.name}`).ephemeral)!;
     expect(wfl(`${approx.name} for ${approx.name}`).content).toContain("2 prices are approximate.");
+  });
+
+  it("understands every full item name in the catalog", () => {
+    const wrong = items.filter((i) => !wfl(`${i.name} for moon`).content.includes(`\nGive: ${i.name} (`));
+    expect(wrong.map((i) => i.name)).toEqual([]);
+  });
+
+  it.each(["20x moon for grey evil", "moon x12 for grey evil", "10x moon + moon for grey evil"])("refuses a count it can't show: %s", (t) => {
+    expect(wfl(t)).toMatchObject({ ephemeral: true, event: null, content: expect.stringMatching(/up to 10/) });
+  });
+
+  it("answers wordy posts well inside Discord's 3 seconds", () => {
+    const words = "hello everyone today selling some really cool stuff from last season because leaving game soon and wanting honest offers ";
+    const start = performance.now();
+    wfl(words.repeat(5).slice(0, 500));
+    expect(performance.now() - start).toBeLessThan(1000);
   });
 
   it("always fits in one Discord message and still ends in a link", () => {
@@ -109,7 +125,7 @@ describe("/value", () => {
   });
   it("lists the options when several match", () => {
     const r = value("zeus");
-    expect(r).toMatchObject({ ephemeral: true, event: "discord_value" });
+    expect(r).toMatchObject({ ephemeral: true, event: null });
     expect(r.content).toMatch(/^\d+ items match/);
   });
   it.each(["", "!!!", "qqqqzz"])("%j finds nothing and isn't counted", (q) => {

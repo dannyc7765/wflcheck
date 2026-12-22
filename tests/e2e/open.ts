@@ -36,9 +36,9 @@ export async function open(page: Page, path: string) {
   });
   const response = await page.goto(path, { waitUntil: "networkidle" });
   // On a busy machine the network can be idle before React has run. React marks each element
-  // it has hydrated with a __reactFiber$... property.
+  // it has hydrated with a __reactFiber$... property (except a form's hidden $ACTION_ inputs).
   await page.waitForFunction(() =>
-    [...document.querySelectorAll("main button, main input, main textarea")].every((el) =>
+    [...document.querySelectorAll("main button, main input:not([type=hidden]), main textarea")].every((el) =>
       Object.keys(el).some((k) => k.startsWith("__reactFiber")),
     ),
   );
