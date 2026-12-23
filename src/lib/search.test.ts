@@ -41,6 +41,56 @@ describe("search on the real catalog: typo matches only when nothing matches pro
   });
 });
 
+describe("common misspellings and nicknames on the real catalog", () => {
+  it.each([
+    // spaces in the wrong place
+    ["olympuswings", "Olympus Wings"],
+    ["greyevil", "Grey Evil"],
+    ["neighborlyhang", "Neighborly Hang"],
+    ["smithnicks", "Smith Knicks"],
+    ["lavascene", "Lava Scene Hair"],
+    ["moneyhop", "Money Hop Switch"],
+    ["birdistheword", "Bird Is The Word"],
+    ["skate board", "Don't Care Skateboard"],
+    ["neck beard", "Black Neckbeard"],
+    ["goodnight", "Good Night"],
+    // spelling
+    ["nieghborly hang", "Neighborly Hang"],
+    ["neighbourly hang", "Neighborly Hang"],
+    ["olypmus", "Olympus Wings"],
+    ["void delicasies", "Void Delicacies"],
+    ["griddie", "Griddy"],
+    ["duck floatie", "Duck Floaty"],
+    ["musles", "Muscles"],
+    ["gray evil", "Grey Evil"],
+    // nicknames and short forms
+    ["pb&j", "PBNJ"],
+    ["pb and j", "PBNJ"],
+    ["pbj", "PBNJ"],
+    ["hang", "Neighborly Hang"],
+    ["lava", "Lava Scene Hair"],
+    ["goopie", "Chaser Goopie"],
+    ["ttl", "Take The L"],
+    ["og valkyrie", "OG Valk"],
+    ["black valkyrie", "Blackvalk"],
+  ])('"%s" finds %s first', (query, name) => expect(names(query)[0]).toBe(name));
+
+  it("xmas and Christmas, gray and grey, valk and valkyrie are the same word", () => {
+    expect(names("xmas hat")).toEqual(expect.arrayContaining(["Christmas Tree Hat", "Merry Christmas Tree Hat"]));
+    expect(names("christmas backplate")).toContain("Xmas Graffiti Backplate");
+    expect(names("gray").sort()).toEqual(names("grey").sort());
+    expect(names("valkyrie").sort()).toEqual(names("valk").sort());
+  });
+
+  it("the & in a name can be typed as and", () => {
+    expect(names("blue and red viper")).toEqual(["Blue & Red Viper"]);
+  });
+
+  it("still finds nothing for words that aren't items", () => {
+    for (const q of ["asdfgh", "robux", "free items"]) expect(names(q)).toEqual([]);
+  });
+});
+
 describe('"approx." wording', () => {
   it("is one sentence", () => {
     expect(APPROX_NOTE).toMatch(/^[A-Z].*\.$/);

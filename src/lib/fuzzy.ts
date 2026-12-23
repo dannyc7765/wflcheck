@@ -40,6 +40,8 @@ export function allowedTypos(word: string): number {
   return 0;
 }
 
+const foldEnding = (word: string) => word.replace(/(ie|ey)$/, "y");
+
 /**
  * Does a typed word match a word in an item name, allowing a few typos?
  * It's checked against the whole word ("olympis" ~ "olympus") and against the
@@ -48,6 +50,8 @@ export function allowedTypos(word: string): number {
 export function fuzzyWordMatch(typed: string, word: string): boolean {
   const max = allowedTypos(typed);
   if (max === 0) return false;
+  // "griddie" = "griddy", "floatie" = "floaty": one sound, but two edits.
+  if (foldEnding(typed) === foldEnding(word)) return true;
   return (
     editDistance(typed, word) <= max ||
     editDistance(typed, word.slice(0, typed.length)) <= max

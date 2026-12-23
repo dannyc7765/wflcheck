@@ -1,6 +1,6 @@
 import { fuzzyWordMatch } from "./fuzzy";
 import { normalize } from "./normalize";
-import { compareByValue, matchScore, type ListItem } from "./search";
+import { compareByValue, matchScore, startsWord, type ListItem } from "./search";
 import { ONE_SIDE_SAMPLE, SAMPLE_TRADE } from "./samples";
 import { MAX_QTY } from "./share";
 
@@ -150,7 +150,7 @@ function itemsWithWords(index: Lookup, words: string[]): ParserItem[] {
     if (!hit) {
       hit = new Set();
       for (const [w, items] of index.wordItems) {
-        if (w.startsWith(word) || fuzzyWordMatch(word, w)) for (const i of items) hit.add(i);
+        if (startsWord(word, w) || fuzzyWordMatch(word, w)) for (const i of items) hit.add(i);
       }
       index.hits.set(word, hit);
     }

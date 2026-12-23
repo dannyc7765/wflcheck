@@ -1,4 +1,4 @@
-import { fuzzyWordMatch } from "./fuzzy";
+import { allowedTypos, editDistance, fuzzyWordMatch } from "./fuzzy";
 import { normalize } from "./normalize";
 
 /** The shape the value list needs. Kept minimal so it is cheap to send to the browser. */
@@ -22,10 +22,46 @@ export type ItemFilter = {
 };
 
 /**
+ * Words players use for each other. Only for words that appear in many items: a nickname
+ * of one item is an alias in the catalog instead (DECISIONS.md #49).
+ */
+const SAME_WORD = [
+  ["grey", "gray"],
+  ["christmas", "xmas"],
+  ["valkyrie", "valk"],
+];
+
+/** Does the typed word start this word of an item's name, in any of its spellings? */
+export function startsWord(typed: string, word: string): boolean {
+  if (word.startsWith(typed)) return true;
+  const spellings = SAME_WORD.find((group) => group.includes(typed));
+  return spellings !== undefined && spellings.some((s) => word.startsWith(s));
+}
+
+/**
+ * Spaces in the wrong place: "olympuswings", "sun glasses", "pb&j". Compares without spaces,
+ * from the start of any word. 2 = fits, 1 = the whole name fits with a typo, 0 = no.
+ * The typo case needs a different number of words: with the same number, the spaces are
+ * right and the stricter per-word rule decides.
+ */
+function spacingScore(queryWords: string[], termWords: string[]): number {
+  const typed = queryWords.join("");
+  if (typed.length < 3) return 0;
+  for (let i = 0; i < termWords.length; i++) {
+    if (termWords.slice(i).join("").startsWith(typed)) return 2;
+  }
+  if (queryWords.length === termWords.length) return 0;
+  const whole = termWords.join("");
+  const typos = allowedTypos(typed);
+  return Math.abs(whole.length - typed.length) <= typos && editDistance(typed, whole) <= typos ? 1 : 0;
+}
+
+/**
  * How well one item matches a normalized query. 0 = no match.
  *   4: query equals the name or an alias exactly ("pbnj")
  *   3: name or alias starts with the query ("olymp" -> "olympus wings")
- *   2: every query word is the start of some word in one term ("stur", "wings olymp")
+ *   2: every query word is the start of some word in one term ("stur", "wings olymp"),
+ *      or it fits once spaces are ignored ("olympuswings")
  *   1: same, but some words only match with a small typo ("olympis", "invsible")
  *
  * Why word-prefix matching: traders abbreviate by chopping words ("olymp", "invis"),
@@ -34,7 +70,9 @@ export type ItemFilter = {
  */
 export function matchScore(item: ListItem, normalizedQuery: string): number {
   if (!normalizedQuery) return 1;
-  const queryWords = normalizedQuery.split(" ");
+  // "and" is optional: names are stored with "&" removed ("Black & Silver" -> "black silver").
+  const words = normalizedQuery.split(" ");
+  const queryWords = words.length > 1 ? words.filter((w) => w !== "and") : words;
   const terms = [normalize(item.name), ...item.aliases];
 
   let best = 0;
@@ -47,7 +85,7 @@ export function matchScore(item: ListItem, normalizedQuery: string): number {
     const termWords = term.split(" ");
     let usedTypo = false;
     const allWordsMatch = queryWords.every((q) => {
-      if (termWords.some((t) => t.startsWith(q))) return true;
+      if (termWords.some((t) => startsWord(q, t))) return true;
       if (termWords.some((t) => fuzzyWordMatch(q, t))) {
         usedTypo = true;
         return true;
@@ -55,6 +93,7 @@ export function matchScore(item: ListItem, normalizedQuery: string): number {
       return false;
     });
     if (allWordsMatch) best = Math.max(best, usedTypo ? 1 : 2);
+    if (best < 2) best = Math.max(best, spacingScore(queryWords, termWords));
   }
   return best;
 }

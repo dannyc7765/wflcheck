@@ -989,3 +989,22 @@ One entry per meaningful technical choice. Each says what was decided, what else
   - `/nflu` HTML grew from 26 KB to 57 KB compressed.
   - The "NFLU / Football Universe" sentence is written for this game. A second game needs its own.
   - Better pages don't guarantee a ranking. Search Console will show whether it worked.
+
+## 49. Search ignores misplaced spaces and knows three word pairs
+*Launch checklist. Extends #8 and #26.*
+
+- **Decision:**
+  - A query also matches with its spaces removed, from the start of any word: "olympuswings", "neck beard", "pb&j". It ranks like a word-prefix match.
+  - Three pairs count as the same word: grey/gray, Christmas/xmas, Valkyrie/valk. "And" is optional ("blue and red viper"). A final "-ie" or "-ey" equals "-y" ("griddie").
+  - The paste checker shares the word pairs and endings, but not the space rule.
+- **Alternatives:**
+  - an alias per misspelling in the catalog
+  - allowing two typos in shorter words
+  - Fuse.js
+- **Why:**
+  - Joined and split words were the biggest gap: 15 of the 88 searches I tried found nothing only because of a space. One rule fixes them for all 720 items, where aliases would need a row each and a production import.
+  - More typos per word would also match wrong items ("gold" for "good"), and the checker would show them.
+  - A word pair is for words in many items. A nickname for one item stays an alias, because an alias can only point to one item (#29).
+- **Tradeoffs:**
+  - The word pairs are a hand-kept list in code. Move them into the game config when a second game needs its own.
+  - Joined words in the paste checker still show as "Not matched", with the item search one tap away.
