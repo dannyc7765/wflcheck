@@ -35,8 +35,8 @@ export default function SafetyPage() {
       <section className="space-y-2">
         <h2 className="font-display text-2xl font-semibold">Use a middleman for big trades</h2>
         <p>
-          In the official NFLU Discord, moderators act as middlemen. Ask for one there instead of going
-          first with a stranger. Never use a middleman the other trader picks, because they could be working
+          Don&rsquo;t go first with a stranger. Before a big trade, check the rules in the official NFLU Discord
+          to see if moderators can be the middleman. Never use a middleman the other trader picks, because they could be working
           together.
         </p>
       </section>

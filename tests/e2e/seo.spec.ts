@@ -107,13 +107,14 @@ for (const height of [812, 553]) {
 }
 
 test("the guide and the safety page both warn about a middleman the other trader picks", async ({ page }) => {
-  const warning = "Never use a middleman the other trader picks, because they could be working together.";
-  await page.goto("/nflu/how-to-trade");
-  await expect(page.locator("main")).toContainText(
-    `Don\u2019t go first with a stranger. For a big trade, ask a moderator in the official NFLU Discord to be the middleman. ${warning}`,
-  );
-  await page.goto("/safety");
-  await expect(page.locator("main")).toContainText(warning);
+  // "check the rules": nobody has confirmed that moderators still act as middlemen.
+  const advice =
+    "Don\u2019t go first with a stranger. Before a big trade, check the rules in the official NFLU Discord to see if moderators can be the middleman. " +
+    "Never use a middleman the other trader picks, because they could be working together.";
+  for (const path of ["/nflu/how-to-trade", "/safety"]) {
+    await page.goto(path);
+    await expect(page.locator("main")).toContainText(advice);
+  }
 });
 
 test("the homepage explains itself below the tool, and the guide links on", async ({ page }) => {

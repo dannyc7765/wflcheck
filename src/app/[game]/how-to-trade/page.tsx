@@ -130,8 +130,8 @@ export default async function HowToTradePage({ params }: PageProps<"/[game]/how-
         <ul className="list-disc space-y-1 pl-5">
           <li>Never give anyone your Roblox password, cookie or a code.</li>
           <li>
-            Don&rsquo;t go first with a stranger. For a big trade, ask a moderator in the official {game.shortName}{" "}
-            Discord to be the middleman. Never use a middleman the other trader picks, because they could be working
+            Don&rsquo;t go first with a stranger. Before a big trade, check the rules in the official{" "}
+            {game.shortName} Discord to see if moderators can be the middleman. Never use a middleman the other trader picks, because they could be working
             together.
           </li>
           <li>Don&rsquo;t trade items for real money. It&rsquo;s banned in the community.</li>
