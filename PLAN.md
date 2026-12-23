@@ -246,6 +246,7 @@ Run once a day for each item X, using **yesterday's published values** for all o
    - ✅ the catalog imported (720 items, RAP from in-game screenshots)
    - ☐ the 91 flagged entries reviewed against the game (list: `data/nflu-catalog-report.md`)
    - ✅ a short "How values are set" page (`/how-values-work`): RAP is the game's average auction sale, "approx." marks low-confidence prices, and community values come from trade reports in release 2
+   - ✅ search-friendly titles, a trading guide (`/nflu/how-to-trade`), an A–Z item index and structured data (DECISIONS.md #48, #49)
    - ✅ also added: `/admin/stats`, a "trades checked" line on the homepage, and a Discord bot endpoint
    - ☐ the Discord bot connected (steps: `docs/BOT.md`)
    - ☐ test a share link in a private Discord server: the card shows both sides and the verdict

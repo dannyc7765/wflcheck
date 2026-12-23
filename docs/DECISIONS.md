@@ -747,6 +747,8 @@ One entry per meaningful technical choice. Each says what was decided, what else
 - **Tradeoffs:** two formats for one number. The switch happens far from the 10% band, so no verdict sits near it.
 
 ## 34. Security headers: a static CSP set in next.config, checked by every e2e test
+
+> **Updated by #48:** `dangerouslySetInnerHTML` is now used in one place, `JsonLd.tsx`, for structured data with `<` escaped.
 *Launch readiness*
 
 - **Decision:**
@@ -774,6 +776,8 @@ One entry per meaningful technical choice. Each says what was decided, what else
 ## 35. Value list renders 100 rows at a time
 
 > **Updated by #39:** the rows are now cards. The 100-at-a-time limit still stands.
+>
+> **Updated by #48:** an A–Z index under the cards links to every item, so the sitemap is no longer the only way to find items past 100.
 
 *Launch readiness: Lighthouse mobile performance on /nflu was 85 (Total Blocking Time 600 ms)*
 
@@ -961,3 +965,27 @@ One entry per meaningful technical choice. Each says what was decided, what else
 *Launch checklist*
 
 - **Decision:** one page for the whole site, with its counts and dates read from the catalog, so it can't go stale after an import. A per-game page can come with a second game.
+
+## 48. Search visibility: plain words, one job per page, real links
+*Launch checklist. Keeps the brand and trademark rules of #13.*
+
+- **Decision:**
+  - Titles, descriptions and headings live in `src/lib/seo.ts` and use the game's full name. Each page answers one question: `/` is a trade good, `/nflu` what are items worth, `/nflu/calc` add it up myself, `/nflu/how-to-trade` how does trading work.
+  - The homepage explains itself in a short section below the tool. "Football Universe" is mentioned once, there.
+  - Item pages open with one sentence built from the item's own price, type and date, and link to items within the 10% fair band and to the next four of the same type.
+  - `/nflu` ends with an A–Z index: every item is a plain `<a>` inside a `<details>` per letter.
+  - Structured data is WebSite and WebApplication on the homepage, and a BreadcrumbList wherever a breadcrumb is visible. No ratings, because there are none.
+  - `/privacy` and `/nflu/calc` joined the sitemap, and `/safety` and `/privacy` got canonical links.
+- **Alternatives:**
+  - a landing page per search phrase ("nflu values", "nflu w or l")
+  - a page per item type or per letter
+  - raising the 100-card limit, or numbered pages of cards
+- **Why:**
+  - Pages made only for a search phrase are what Google calls doorway pages, and they would compete with the real ones. Google already matches "nflu" and misspellings to good pages.
+  - "Next four of the same type, A to Z, wrapping round" links every item from another item. "The four best" would leave most items without a link. A test checks this on the real catalog.
+  - The index uses `<a>`, not `next/link`: 720 prefetching client links would undo #35. Lighthouse mobile on `/nflu`, local production build: 99, with 120 ms blocking time.
+  - One component draws the visible breadcrumb and its structured data, so they can't disagree.
+- **Tradeoffs:**
+  - `/nflu` HTML grew from 26 KB to 57 KB compressed.
+  - The "NFLU / Football Universe" sentence is written for this game. A second game needs its own.
+  - Better pages don't guarantee a ranking. Search Console will show whether it worked.

@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getGame, getGameItems, getGames, getItem } from "@/db/queries";
-import { categoryLabel } from "@/lib/game-config";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ItemCard } from "@/components/ItemCard";
-import { formatCoins } from "@/lib/coins";
+import { ItemRow } from "@/components/ItemRow";
+import { categoryLabel } from "@/lib/game-config";
+import { sameTypeItems, similarValueItems } from "@/lib/related";
+import { formatDay, itemCopy, itemSummary } from "@/lib/seo";
 import { calculatorPath } from "@/lib/share";
 import { APPROX_NOTE } from "@/lib/site";
 
@@ -26,11 +29,8 @@ export async function generateMetadata({ params }: PageProps<"/[game]/items/[slu
   const { game: gameSlug, slug } = await params;
   const [game, item] = await Promise.all([getGame(gameSlug), getItem(gameSlug, slug)]);
   if (!game || !item) return {};
-  return {
-    title: `${item.name} value (${game.shortName})`,
-    description: `${item.name} ${item.value !== null ? `sells for about ${formatCoins(item.value)} (average auction sale)` : "has no recorded sales yet"} in ${game.name} (${game.shortName}). ${item.rarity ? `${item.rarity} ` : ""}${categoryLabel(item.category)}. Free value list, no login needed.`,
-    alternates: { canonical: `/${game.slug}/items/${item.slug}` },
-  };
+  const { title, description } = itemCopy(game, item);
+  return { title, description, alternates: { canonical: `/${game.slug}/items/${item.slug}` } };
 }
 
 export default async function ItemPage({ params }: PageProps<"/[game]/items/[slug]">) {
@@ -38,8 +38,10 @@ export default async function ItemPage({ params }: PageProps<"/[game]/items/[slu
   const [game, item] = await Promise.all([getGame(gameSlug), getItem(gameSlug, slug)]);
   if (!game || !item) notFound();
 
-  const formatDate = (iso: string) =>
-    new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+  const all = await getGameItems(gameSlug);
+  const sameType = sameTypeItems(item, all);
+  // An item belongs in one row only, and the type row is the one that has to stay complete.
+  const similar = similarValueItems(item, all.filter((i) => !sameType.includes(i)));
 
   // Only facts we actually know are shown: unknown demand or exist counts are hidden, not "Unknown".
   const facts: [string, string][] = [];
@@ -49,22 +51,23 @@ export default async function ItemPage({ params }: PageProps<"/[game]/items/[slu
   if (item.demand !== null) facts.push(["Demand", `${item.demand} / 5`]);
   if (item.existCount !== null) facts.push(["Exist count", item.existCount.toLocaleString()]);
   if (item.event) {
-    facts.push(["Event", item.obtainableUntil ? `${item.event}, until ${formatDate(item.obtainableUntil)}` : item.event]);
+    facts.push(["Event", item.obtainableUntil ? `${item.event}, until ${formatDay(item.obtainableUntil)}` : item.event]);
   }
 
   return (
     <article className="space-y-4">
-      <Link href={`/${game.slug}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-muted underline">
-        All {game.shortName} values
-      </Link>
+      <Breadcrumbs
+        trail={[
+          { name: `${game.shortName} values`, path: `/${game.slug}` },
+          { name: item.name, path: `/${game.slug}/items/${item.slug}` },
+        ]}
+      />
 
       <ItemCard item={item} size="lg">
         <p className="text-sm">
-          {item.value === null
-            ? "This item has no recorded sales yet, so it has no price. It isn't counted in trade totals."
-            : `Average auction sale (RAP) in ${game.shortName}. ${
-                item.approx ? APPROX_NOTE : `Seen in-game${item.observedAt ? ` on ${formatDate(item.observedAt)}` : ""}.`
-              }`}
+          {itemSummary(game, item)}
+          {item.value === null && " It isn\u2019t counted in trade totals."}
+          {item.approx && ` ${APPROX_NOTE}`}
         </p>
       </ItemCard>
 
@@ -98,6 +101,13 @@ export default async function ItemPage({ params }: PageProps<"/[game]/items/[slu
           {item.aliases.join(", ")}
         </p>
       )}
+
+      {similar.length > 0 && <ItemRow title="Worth about the same" gameSlug={game.slug} items={similar} />}
+      <ItemRow
+        title={item.itemType && sameType.some((i) => i.itemType === item.itemType) ? `Same type: ${item.itemType}` : "More items"}
+        gameSlug={game.slug}
+        items={sameType}
+      />
 
       <p className="text-sm text-muted">
         Prices come from the game&rsquo;s own average auction sale, read from screenshots. Once trade

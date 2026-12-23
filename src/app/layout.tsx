@@ -14,7 +14,7 @@ const oswald = Oswald({ subsets: ["latin"], weight: "variable", variable: "--fon
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  // Page titles read "Moon value (NFLU) | WFLCheck": game-specific first, brand last.
+  // Page titles read "Moon value in NFL Universe Football | WFLCheck": game first, brand last.
   title: { default: `${SITE_NAME}: Win, Fair or Lose trade checker`, template: `%s | ${SITE_NAME}` },
   description:
     "Free item values and W/F/L trade checks for Roblox trading games, starting with NFL Universe Football (NFLU). No login needed.",
@@ -48,7 +48,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
         <footer className="mt-6 border-t border-line px-4 py-6 text-center text-xs text-muted">
           <p>{DISCLAIMER}</p>
-          <p className="mt-1 flex justify-center gap-4">
+          <p className="mt-1 flex flex-wrap justify-center gap-x-4">
+            {game && (
+              <Link href={`/${game.slug}/how-to-trade`} className="inline-flex min-h-11 items-center underline">
+                How to trade
+              </Link>
+            )}
             <Link href="/how-values-work" className="inline-flex min-h-11 items-center underline">
               How values are set
             </Link>

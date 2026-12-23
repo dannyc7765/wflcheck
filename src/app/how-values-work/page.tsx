@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { getGameItems, getGames, getValuesAsOf } from "@/db/queries";
 import { APPROX_NOTE } from "@/lib/site";
 import { FAIR_BAND } from "@/lib/verdict";
@@ -18,6 +19,7 @@ export default async function HowValuesWorkPage() {
 
   return (
     <article className="space-y-6">
+      <Breadcrumbs trail={[{ name: "How values are set", path: "/how-values-work" }]} />
       <h1 className="font-display text-4xl font-bold">How values are set</h1>
 
       <section className="space-y-2">

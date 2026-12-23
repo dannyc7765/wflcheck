@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy",
   description: "No accounts, no personal data, no tracking cookies.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

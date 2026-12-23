@@ -3,10 +3,11 @@ import { getListItems, getMostChecked, getTradesChecked } from "@/db/queries";
 import type { GameConfig } from "@/lib/game-config";
 import { compareByValue } from "@/lib/search";
 import { tradesCheckedLabel } from "@/lib/stats";
+import { HomeGuide } from "./HomeGuide";
 import { ItemRow } from "./ItemRow";
 import { PasteChecker } from "./PasteChecker";
 
-const tile = "inline-flex size-[1.35em] items-center justify-center rounded-lg";
+const tile = "inline-block rounded-lg px-[0.25em]";
 
 /** The homepage. /nflu/check renders the same thing, so links already shared keep working. */
 export async function CheckerPage({ game }: { game: GameConfig }) {
@@ -21,11 +22,11 @@ export async function CheckerPage({ game }: { game: GameConfig }) {
   return (
     <div className="space-y-8">
       <div className="space-y-4">
-        <h1 className="font-display text-4xl leading-tight font-bold">
-          <span className={`${tile} bg-win text-background`}>W</span>,{" "}
-          <span className={`${tile} bg-fair text-background`}>F</span> or{" "}
-          <span className={`${tile} bg-lose`}>L</span>?{" "}
-          <span className="block text-2xl font-semibold">Find out in 1 second.</span>
+        {/* The same words as homeCopy().heading, with the three answers in their colours. */}
+        <h1 className="font-display text-3xl leading-tight font-bold">
+          Is your {game.name} trade a <span className={`${tile} bg-win text-background`}>Win</span>,{" "}
+          <span className={`${tile} bg-fair text-background`}>Fair</span> or{" "}
+          <span className={`${tile} bg-lose`}>Lose</span>?
         </h1>
         {checkedLabel && <p className="font-semibold text-muted">{checkedLabel}</p>}
         <PasteChecker gameSlug={game.slug} shortName={game.shortName} items={items} />
@@ -40,6 +41,7 @@ export async function CheckerPage({ game }: { game: GameConfig }) {
           </Link>
         </p>
       </div>
+      <HomeGuide game={game} />
     </div>
   );
 }

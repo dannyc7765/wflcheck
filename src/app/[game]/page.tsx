@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ItemIndex } from "@/components/ItemIndex";
 import { ValueList } from "@/components/ValueList";
 import { getGame, getGames, getListItems } from "@/db/queries";
+import { valuesCopy } from "@/lib/seo";
 
 // Prerender one value list per game at build time.
 // Cache Components requires at least one entry, hence the placeholder for an empty DB.
@@ -13,11 +15,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[game]">): Promise<Metadata> {
   const game = await getGame((await params).game);
   if (!game) return {};
-  return {
-    title: `${game.name} (${game.shortName}) item values`,
-    description: `Free, searchable ${game.shortName} trade value list: emotes, wings, trails, visors and more. No login needed.`,
-    alternates: { canonical: `/${game.slug}` },
-  };
+  const { title, description } = valuesCopy(game, (await getListItems(game.slug)).length);
+  return { title, description, alternates: { canonical: `/${game.slug}` } };
 }
 
 // params is awaited at the top (not inside <Suspense>) so an unknown game returns a real 404.
@@ -31,10 +30,11 @@ export default async function GamePage({ params }: PageProps<"/[game]">) {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="font-display text-4xl font-bold">{game.shortName} values</h1>
+        <h1 className="font-display text-3xl font-bold">{valuesCopy(game, listItems.length).heading}</h1>
         <p className="mt-1 text-sm text-muted">Prices are in-game average auction sales (RAP).</p>
       </div>
       <ValueList gameSlug={game.slug} items={listItems} categories={game.categories} />
+      <ItemIndex gameSlug={game.slug} items={listItems} />
     </div>
   );
 }

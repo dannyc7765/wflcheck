@@ -9,7 +9,7 @@ const tile = (page: Page) => page.getByTestId("verdict-tile");
 
 test("the homepage is the paste checker", async ({ page }) => {
   await open(page, "/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/W, F or L\?\s*Find out in 1 second\./);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Is your NFL Universe Football trade a Win, Fair or Lose?");
   await expect(page.locator("textarea")).toBeInViewport();
   await expect(page.locator("textarea")).toHaveAttribute("placeholder", "Paste a trade post here\u2026");
   await expect(page.getByText("We never ask for your Roblox login.")).toBeInViewport();

@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { OFFICIAL_DOMAIN, SITE_NAME, TRUST_MESSAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Trading safety tips",
   description: "How to spot fake Roblox login links, use middlemen, and report scams when trading NFLU items.",
+  alternates: { canonical: "/safety" },
 };
 
 export default function SafetyPage() {
   return (
     <article className="space-y-6">
+      <Breadcrumbs trail={[{ name: "Safety", path: "/safety" }]} />
       <h1 className="font-display text-4xl font-bold">Trade safely</h1>
       <p className="font-semibold">{TRUST_MESSAGE}</p>
 

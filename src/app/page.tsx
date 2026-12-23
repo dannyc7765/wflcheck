@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { CheckerPage } from "@/components/CheckerPage";
+import { JsonLd } from "@/components/JsonLd";
 import { getGames } from "@/db/queries";
-import { SAMPLE_TRADE } from "@/lib/samples";
+import { homeCopy, siteData } from "@/lib/seo";
+import { SITE_NAME, siteUrl } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [game] = await getGames();
   if (!game) return {};
-  return {
-    title: { absolute: `WFLCheck: is your ${game.shortName} trade a W, F or L?` },
-    description: `Paste a ${game.name} (${game.shortName}) trade post ("${SAMPLE_TRADE}") and get Win, Fair or Lose in a second. Free, no login.`,
-    alternates: { canonical: "/" },
-  };
+  const { title, description } = homeCopy(game);
+  // The layout's "| WFLCheck" template doesn't apply to the page in its own folder.
+  return { title: { absolute: `${title} | ${SITE_NAME}` }, description, alternates: { canonical: "/" } };
 }
 
 /**
@@ -20,5 +20,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const [game] = await getGames();
   if (!game) return <p>No games yet.</p>;
-  return <CheckerPage game={game} />;
+  return (
+    <>
+      <JsonLd data={siteData(siteUrl(), game)} />
+      <CheckerPage game={game} />
+    </>
+  );
 }

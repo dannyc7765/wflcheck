@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { open } from "./open";
 
-for (const path of ["/", "/nflu", "/nflu/calc", "/nflu/check", "/nflu/items/moon", "/nflu/t/moon/neighborly-hang", "/safety"]) {
+for (const path of ["/", "/nflu", "/nflu/calc", "/nflu/check", "/nflu/items/moon", "/nflu/t/moon/neighborly-hang", "/safety", "/nflu/how-to-trade", "/nflu/items/griddy"]) {
   test(`no horizontal scroll at 375px: ${path}`, async ({ page }) => {
     await open(page, path);
     const width = await page.evaluate(() => document.documentElement.scrollWidth);

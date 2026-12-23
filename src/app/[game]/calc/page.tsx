@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { Calculator } from "@/components/Calculator";
 import { CalculatorFromUrl } from "@/components/CalculatorFromUrl";
 import { getGame, getGames, getListItems } from "@/db/queries";
+import { calcCopy } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const games = await getGames();
@@ -14,11 +15,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[game]/calc">): Promise<Metadata> {
   const game = await getGame((await params).game);
   if (!game) return {};
-  return {
-    title: `${game.shortName} trade calculator: Win, Fair or Lose?`,
-    description: `Add both sides of a ${game.name} (${game.shortName}) trade and get an instant W/F/L verdict from in-game auction prices. Free, no login.`,
-    alternates: { canonical: `/${game.slug}/calc` },
-  };
+  const { title, description } = calcCopy(game);
+  return { title, description, alternates: { canonical: `/${game.slug}/calc` } };
 }
 
 export default async function CalcPage({ params }: PageProps<"/[game]/calc">) {
@@ -30,7 +28,7 @@ export default async function CalcPage({ params }: PageProps<"/[game]/calc">) {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="font-display text-4xl font-bold">W/F/L calculator</h1>
+        <h1 className="font-display text-3xl font-bold">{calcCopy(game).heading}</h1>
         <p className="mt-1 text-sm text-muted">
           Add what you give and what you get. Got a trade post?{" "}
           <Link href="/" className="font-semibold text-foreground underline">

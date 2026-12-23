@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckerPage } from "@/components/CheckerPage";
 import { getGame, getGames } from "@/db/queries";
-import { SAMPLE_TRADE } from "@/lib/samples";
+import { homeCopy } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const games = await getGames();
@@ -12,9 +12,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[game]/check">): Promise<Metadata> {
   const game = await getGame((await params).game);
   if (!game) return {};
+  const { title, description } = homeCopy(game);
   return {
-    title: `${game.shortName} trade checker: paste a trade, get W/F/L`,
-    description: `Paste a ${game.shortName} trade post from Discord ("${SAMPLE_TRADE}") and get an instant Win, Fair or Lose. Free, no login.`,
+    title,
+    description,
     // Same content as the homepage: search engines should index only that one.
     alternates: { canonical: "/" },
   };
