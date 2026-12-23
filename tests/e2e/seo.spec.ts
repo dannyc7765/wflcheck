@@ -106,6 +106,16 @@ for (const height of [812, 553]) {
   });
 }
 
+test("the guide and the safety page both warn about a middleman the other trader picks", async ({ page }) => {
+  const warning = "Never use a middleman the other trader picks, because they could be working together.";
+  await page.goto("/nflu/how-to-trade");
+  await expect(page.locator("main")).toContainText(
+    `Don\u2019t go first with a stranger. For a big trade, ask a moderator in the official NFLU Discord to be the middleman. ${warning}`,
+  );
+  await page.goto("/safety");
+  await expect(page.locator("main")).toContainText(warning);
+});
+
 test("the homepage explains itself below the tool, and the guide links on", async ({ page }) => {
   await open(page, "/");
   for (const name of ["What this site does", "How to check a trade", "What W, F and L mean", "What RAP means"]) {
