@@ -4,7 +4,7 @@ import { OFFICIAL_DOMAIN, SITE_NAME, TRUST_MESSAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Trading safety tips",
-  description: "How to spot fake Roblox login links, use middlemen, and report scams when trading NFLU items.",
+  description: "How to spot fake Roblox login links, trade safely, and report scams when trading NFLU items.",
   alternates: { canonical: "/safety" },
 };
 
@@ -33,7 +33,7 @@ export default function SafetyPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display text-2xl font-semibold">Use a middleman for big trades</h2>
+        <h2 className="font-display text-2xl font-semibold">Be careful with big trades</h2>
         <p>
           Don&rsquo;t go first with a stranger. Before a big trade, check the rules in the official NFLU Discord
           to see if moderators can be the middleman. Never use a middleman the other trader picks, because they could be working
